@@ -1,0 +1,69 @@
+/* Gameplay-specific styling */
+
+.puzzle-board {
+    grid-template-rows: repeat(
+        var(--board-size),
+        minmax(0, 1fr)
+    );
+}
+
+.tile {
+    overflow: hidden;
+    padding: 0;
+    cursor: pointer;
+    font-size: clamp(
+        0.65rem,
+        calc(6rem / var(--board-size)),
+        1.8rem
+    );
+
+    transition:
+        background 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.tile:not(:disabled):hover {
+    background: #fff2d5;
+}
+
+.tile.movable:not(:disabled) {
+    box-shadow: inset 0 0 0 2px #b49b63;
+}
+
+.tile:focus-visible {
+    outline: 3px solid white;
+    outline-offset: -4px;
+}
+
+.tile.empty {
+    cursor: default;
+}
+
+.tile:disabled {
+    cursor: default;
+}
+
+.game-message.success {
+    background: #e7f5eb;
+    color: #174d35;
+    border-color: #82b995;
+    font-weight: bold;
+}
+
+.game-message.error {
+    background: #fcebec;
+    color: #84212a;
+    border-color: #df9da3;
+}
+
+@media (max-width: 400px) {
+
+    .tile {
+        font-size: clamp(
+            0.55rem,
+            calc(4rem / var(--board-size)),
+            1.2rem
+        );
+    }
+
+}

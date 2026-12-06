@@ -17,7 +17,11 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     </title>
 
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/game.css">
+
     <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/puzzle-engine.js" defer></script>
+    <script src="assets/js/game.js" defer></script>
 </head>
 
 <body>
