@@ -1,0 +1,17 @@
+# macOS files
+.DS_Store
+
+# Local database credentials
+config/database.local.php
+.env
+
+# Editor settings
+.vscode/
+.idea/
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.bak
