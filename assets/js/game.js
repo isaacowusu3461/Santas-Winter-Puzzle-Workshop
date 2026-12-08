@@ -16,7 +16,118 @@ document.addEventListener("DOMContentLoaded", function () {
     const newGameButton = document.getElementById("new-game-button");
     const boardSize = document.getElementById("board-size");
 
+    const timer = document.getElementById("timer");
+    const sessionStatus = document.getElementById("session-status");
+    const theme = document.getElementById("theme");
+    const visualMode = document.getElementById("visual-mode");
+    const difficulty = document.getElementById("difficulty");
+
     let engine = new PuzzleEngine(4);
+
+    let storage = null;
+
+    // The game should still work if local storage is unavailable.
+    try {
+
+        storage = window.localStorage;
+
+    } catch (error) {
+
+        storage = null;
+    }
+
+    const sessionManager = new GameSession({
+        storage: storage
+    });
+
+    let timerInterval = null;
+
+    // Update the visible timer.
+    function updateTimer() {
+
+        timer.textContent = GameSession.formatTime(
+            sessionManager.getElapsedMs()
+        );
+    }
+
+    // Start updating the timer display.
+    function startTimer() {
+
+        stopTimer();
+
+        updateTimer();
+
+        timerInterval = window.setInterval(
+            updateTimer,
+            250
+        );
+    }
+
+    // Stop updating the timer display.
+    function stopTimer() {
+
+        if (timerInterval !== null) {
+
+            window.clearInterval(timerInterval);
+
+            timerInterval = null;
+        }
+
+        updateTimer();
+    }
+
+    // Update the current game status.
+    function updateSessionStatus() {
+
+        const session = sessionManager.getCurrentSession();
+
+        const status = session
+            ? session.status
+            : "ready";
+
+        const labels = {
+
+            ready: "Ready",
+
+            playing: "Playing",
+
+            completed: "Completed",
+
+            abandoned: "Abandoned"
+        };
+
+        sessionStatus.textContent = labels[status];
+
+        sessionStatus.dataset.status = status;
+    }
+
+    // Display the player's saved guest statistics.
+    function updateStatistics() {
+
+        const stats = sessionManager.getStatistics();
+
+        document.getElementById(
+            "games-played"
+        ).textContent = stats.gamesPlayed;
+
+        document.getElementById(
+            "games-completed"
+        ).textContent = stats.gamesCompleted;
+
+        document.getElementById(
+            "games-abandoned"
+        ).textContent = stats.gamesAbandoned;
+
+        document.getElementById(
+            "best-time"
+        ).textContent = stats.bestTimeMs === null
+            ? "--:--"
+            : GameSession.formatTime(stats.bestTimeMs);
+
+        document.getElementById(
+            "completion-rate"
+        ).textContent = `${stats.completionRate}%`;
+    }
 
     // Display the current puzzle state.
     function renderBoard(focusedTile = null) {
@@ -68,6 +179,7 @@ document.addEventListener("DOMContentLoaded", function () {
             tile.disabled = engine.status !== "playing";
 
             if (engine.canMove(index)) {
+
                 tile.classList.add("movable");
             }
 
@@ -85,6 +197,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         resetButton.disabled = engine.status === "ready";
 
+        updateSessionStatus();
+
         // Restore keyboard focus after rebuilding the board.
         if (focusedTile !== null) {
 
@@ -93,11 +207,13 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             if (tile && !tile.disabled) {
+
                 tile.focus();
+
             } else if (engine.status === "completed") {
+
                 newGameButton.focus();
             }
-
         }
     }
 
@@ -109,18 +225,65 @@ document.addEventListener("DOMContentLoaded", function () {
         gameMessage.className = "game-message";
 
         if (type !== "normal") {
+
             gameMessage.classList.add(type);
+        }
+    }
+
+    // Begin tracking the current puzzle.
+    function startSession() {
+
+        sessionManager.start({
+
+            size: engine.size,
+
+            theme: theme.value,
+
+            visualMode: visualMode.value,
+
+            difficulty: difficulty.textContent
+                .trim()
+                .toLowerCase(),
+
+            initialBoard: engine.board
+        });
+
+        startTimer();
+
+        updateSessionStatus();
+
+        updateStatistics();
+    }
+
+    // Finish an unfinished attempt.
+    function abandonCurrentGame(reason) {
+
+        if (sessionManager.isPlaying()) {
+
+            sessionManager.abandon(reason);
+
+            stopTimer();
+
+            updateStatistics();
+
+            updateSessionStatus();
         }
     }
 
     // Attempt a move and update the interface.
     function moveTile(index) {
 
+        if (!sessionManager.isPlaying()) {
+            return;
+        }
+
         const selectedTile = engine.board[index];
 
         const moved = engine.attemptMove(index);
 
         if (!moved) {
+
+            sessionManager.recordInvalidMove();
 
             showMessage(
                 "Invalid move. Select a tile next to the empty space.",
@@ -130,30 +293,50 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        renderBoard(selectedTile);
+        sessionManager.recordMove(engine.board);
 
         if (engine.status === "completed") {
 
+            const completed = sessionManager.complete(
+                engine.board
+            );
+
+            stopTimer();
+
+            renderBoard(selectedTile);
+
+            updateStatistics();
+
+            const completionTime = GameSession.formatTime(
+                completed.elapsedMs
+            );
+
             showMessage(
-                `Puzzle completed in ${engine.moves} moves!`,
+                `Puzzle completed in ${engine.moves} moves ` +
+                `and ${completionTime}!`,
                 "success"
             );
 
         } else {
 
-            showMessage("Good move! Keep going.");
+            renderBoard(selectedTile);
 
+            showMessage("Good move! Keep going.");
         }
     }
 
     // Start a new solvable puzzle.
-    function startNewGame() {
+    function startNewGame(reason = "new-game") {
+
+        abandonCurrentGame(reason);
 
         const size = Number(boardSize.value);
 
         engine = new PuzzleEngine(size);
 
         engine.shuffle();
+
+        startSession();
 
         renderBoard();
 
@@ -162,40 +345,47 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
-    // Restore the original shuffled puzzle.
+    // Restore the original shuffled puzzle as a new attempt.
     function resetGame() {
 
+        abandonCurrentGame("reset");
+
         engine.reset();
+
+        if (engine.status === "playing") {
+
+            startSession();
+        }
 
         renderBoard();
 
         showMessage(
-            "Puzzle reset. Your move count has been cleared."
+            "Puzzle reset. A new attempt has started."
         );
     }
 
     shuffleButton.disabled = false;
+
     newGameButton.disabled = false;
 
-    shuffleButton.addEventListener(
-        "click",
-        startNewGame
-    );
+    shuffleButton.addEventListener("click", function () {
 
-    newGameButton.addEventListener(
-        "click",
-        startNewGame
-    );
+        startNewGame("shuffle");
 
-    resetButton.addEventListener(
-        "click",
-        resetGame
-    );
+    });
+
+    newGameButton.addEventListener("click", function () {
+
+        startNewGame("new-game");
+
+    });
+
+    resetButton.addEventListener("click", resetGame);
 
     // Start a new puzzle when the board size changes.
     boardSize.addEventListener("change", function () {
 
-        startNewGame();
+        startNewGame("board-size-change");
 
     });
 
@@ -217,6 +407,7 @@ document.addEventListener("DOMContentLoaded", function () {
             case "ArrowUp":
 
                 if (position.row < engine.size - 1) {
+
                     target = blank + engine.size;
                 }
 
@@ -225,6 +416,7 @@ document.addEventListener("DOMContentLoaded", function () {
             case "ArrowDown":
 
                 if (position.row > 0) {
+
                     target = blank - engine.size;
                 }
 
@@ -233,6 +425,7 @@ document.addEventListener("DOMContentLoaded", function () {
             case "ArrowLeft":
 
                 if (position.col < engine.size - 1) {
+
                     target = blank + 1;
                 }
 
@@ -241,12 +434,14 @@ document.addEventListener("DOMContentLoaded", function () {
             case "ArrowRight":
 
                 if (position.col > 0) {
+
                     target = blank - 1;
                 }
 
                 break;
 
             default:
+
                 return;
         }
 
@@ -258,15 +453,45 @@ document.addEventListener("DOMContentLoaded", function () {
 
         } else {
 
+            sessionManager.recordInvalidMove();
+
             showMessage(
                 "There is no tile to move in that direction.",
                 "error"
             );
+        }
+    });
 
+    // Save an unfinished game when the player leaves the page.
+    window.addEventListener("pagehide", function () {
+
+        abandonCurrentGame("left-page");
+
+    });
+
+    // Handle pages restored from the browser's back-forward cache.
+    window.addEventListener("pageshow", function (event) {
+
+        if (event.persisted) {
+
+            window.location.reload();
+        }
+    });
+
+    // Refresh the timer when returning to a background tab.
+    document.addEventListener("visibilitychange", function () {
+
+        if (!document.hidden) {
+
+            updateTimer();
         }
     });
 
     renderBoard();
+
+    updateTimer();
+
+    updateStatistics();
 
     showMessage(
         "Select Shuffle or New Puzzle to begin."

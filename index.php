@@ -149,7 +149,12 @@ require_once "includes/header.php";
 
         </div>
 
-        <!-- Temporary board for the initial layout -->
+        <p class="session-status">
+            Game Status:
+            <strong id="session-status">Ready</strong>
+        </p>
+
+        <!-- Temporary board before JavaScript initializes -->
         <div id="puzzle-board"
              class="puzzle-board"
              role="group"
@@ -207,7 +212,7 @@ require_once "includes/header.php";
            class="game-message"
            role="status"
            aria-live="polite">
-            Puzzle gameplay will be available soon.
+            Select Shuffle or New Puzzle to begin.
         </p>
 
     </section>
@@ -218,13 +223,28 @@ require_once "includes/header.php";
         <h2>Player Progress</h2>
 
         <div class="progress-item">
+            <span>Games Played</span>
+            <strong id="games-played">0</strong>
+        </div>
+
+        <div class="progress-item">
             <span>Games Completed</span>
-            <strong>0</strong>
+            <strong id="games-completed">0</strong>
+        </div>
+
+        <div class="progress-item">
+            <span>Games Abandoned</span>
+            <strong id="games-abandoned">0</strong>
         </div>
 
         <div class="progress-item">
             <span>Best Time</span>
-            <strong>--:--</strong>
+            <strong id="best-time">--:--</strong>
+        </div>
+
+        <div class="progress-item">
+            <span>Completion Rate</span>
+            <strong id="completion-rate">0%</strong>
         </div>
 
         <div class="progress-item">
@@ -241,6 +261,11 @@ require_once "includes/header.php";
             <span>Achievements</span>
             <strong>0</strong>
         </div>
+
+        <p class="muted">
+            Guest progress is temporarily saved in
+            this browser.
+        </p>
 
         <hr>
 
@@ -280,6 +305,16 @@ require_once "includes/header.php";
         <li>Arrange all tiles in the correct order.</li>
         <li>Complete puzzles to earn rewards.</li>
     </ol>
+
+    <p>
+        The timer starts when a puzzle begins and stops
+        when the puzzle is completed.
+    </p>
+
+    <p>
+        Resetting or leaving an unfinished puzzle records
+        the current attempt as abandoned.
+    </p>
 
     <p>
         Future puzzles will adapt to your performance
