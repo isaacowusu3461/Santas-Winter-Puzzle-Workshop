@@ -156,6 +156,82 @@ after the abandoned attempt.
 This verifies the completed-session filtering
 required for the upcoming adaptive difficulty system.
 
+## Commit 5 - Hints and Undo Functionality
+
+### Automated Tests
+
+| Test | Description | Result |
+|---|---|---|
+| T1 | Initial assistance allowances are correct | PASS |
+| T2 | Inactive puzzles reject assistance | PASS |
+| T3 | Solved board has zero Manhattan distance | PASS |
+| T4 | Near-solved board has Manhattan distance one | PASS |
+| T5 | Hint identifies the solving move | PASS |
+| T6 | Hint does not modify the puzzle | PASS |
+| T7 | Hint usage is recorded correctly | PASS |
+| T8 | Hint limit is enforced | PASS |
+| T9 | Hints are legal for every board size | PASS |
+| T10 | Hint selects the best legal heuristic move | PASS |
+| T11 | Undo requires a previous move | PASS |
+| T12 | Undo restores the previous puzzle state | PASS |
+| T13 | Undo preserves cumulative move counts | PASS |
+| T14 | Undo updates session state correctly | PASS |
+| T15 | Undo limit is enforced | PASS |
+| T16 | Assistance preserves elapsed time | PASS |
+| T17 | Completed puzzles disable assistance | PASS |
+| T18 | New attempts reset assistance allowances | PASS |
+| T19 | Successful moves clear previous hints | PASS |
+| T20 | Completed history preserves assistance usage | PASS |
+
+Automated tests: 20/20 passed.
+
+Hint recommendations were also verified across
+100 randomly generated puzzles covering all five
+supported board sizes.
+
+### Manual Browser Tests
+
+| Test | Description | Result |
+|---|---|---|
+| B1 | Initial assistance buttons and counters are correct | PASS |
+| B2 | Hint highlights a legal tile | PASS |
+| B3 | Hint counters update without changing the board | PASS |
+| B4 | Hint limit disables the hint button | PASS |
+| B5 | Legal movement removes the previous highlight | PASS |
+| B6 | Undo restores the previous board | PASS |
+| B7 | Undo counters and limits work correctly | PASS |
+| B8 | Assistance preserves the timer and move count | PASS |
+| B9 | Reset and New Puzzle restore assistance allowances | PASS |
+| B10 | Hints work across all five board sizes | PASS |
+| B11 | Reduced motion disables hint animation | PASS |
+| B12 | Assistance usage persists in session history | PASS |
+| B13 | PHP syntax and browser console checks pass | PASS |
+
+Manual browser tests: 13/13 passed.
+
+### Regression Testing
+
+All 15 puzzle engine tests and all 20 game session
+tests passed again.
+
+Total regression tests: 35/35 passed.
+
+Total new tests: 33/33 passed.
+
+### Implementation Notes
+
+Hints use Manhattan distance to recommend a legal
+move without automatically changing the puzzle.
+
+Undo restores the previous board while preserving
+the cumulative successful move count.
+
+Each attempt currently allows three hints and
+three undo actions.
+
+Assistance usage is recorded in game session
+history for future adaptive difficulty calculations.
+
 ## Overall Test Summary
 
 | Commit | Passed | Failed |
@@ -164,11 +240,12 @@ required for the upcoming adaptive difficulty system.
 | Commit 2 | 9 | 0 |
 | Commit 3 | 24 | 0 |
 | Commit 4 | 30 | 0 |
-| Total | 69 | 0 |
+| Commit 5 | 33 | 0 |
+| Total | 102 | 0 |
 
-Unique automated tests: 35
+Unique automated tests: 55
 
-Setup and manual tests: 34
+Setup and manual tests: 47
 
 Regression tests are not counted twice.
 
