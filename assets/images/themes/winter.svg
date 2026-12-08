@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+    <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#347da8"/>
+            <stop offset="1" stop-color="#d0eaf5"/>
+        </linearGradient>
+        <linearGradient id="snow" x2="0" y2="1">
+            <stop stop-color="#fff"/>
+            <stop offset="1" stop-color="#c4deed"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="800" height="800" fill="url(#sky)"/>
+    <circle cx="635" cy="115" r="65" fill="#fff3ce"/>
+
+    <!-- Mountain landscape -->
+    <path d="M0 420L190 130L370 420L510 185L800 450V800H0Z" fill="#749ab6"/>
+    <path d="M95 275L190 130L280 275L190 240Z M425 290L510 185L630 295L510 260Z" fill="#f8fcff"/>
+
+    <path d="M0 510Q180 440 400 520T800 490V800H0Z" fill="url(#snow)"/>
+
+    <!-- Frozen lake -->
+    <ellipse cx="440" cy="680" rx="270" ry="80" fill="#9cc7dd"/>
+    <path d="M240 675Q420 650 640 680 M300 710Q440 690 570 710" fill="none" stroke="#dff4ff" stroke-width="5"/>
+
+    <!-- Snow-covered pine trees -->
+    <g>
+        <rect x="100" y="420" width="25" height="120" fill="#694d3c"/>
+        <path d="M112 185L40 330H65L20 420H45L0 500H225L180 420H205L160 330H185Z" fill="#24654f"/>
+        <path d="M112 185L40 330L112 300L185 330Z M20 420L112 390L205 420L160 350L112 370L65 350Z" fill="#e8f5fa"/>
+    </g>
+
+    <g>
+        <rect x="680" y="420" width="25" height="130" fill="#694d3c"/>
+        <path d="M692 200L620 345H645L600 435H625L580 515H800L755 435H780L735 345H760Z" fill="#205b4b"/>
+        <path d="M692 200L620 345L692 315L760 345Z M600 435L692 405L780 435L735 365L692 385L645 365Z" fill="#edf7fc"/>
+    </g>
+
+    <!-- Snowman -->
+    <ellipse cx="380" cy="680" rx="140" ry="22" fill="#a8c8da"/>
+    <circle cx="380" cy="565" r="105" fill="#f9fdff" stroke="#c7e0ed" stroke-width="5"/>
+    <circle cx="380" cy="420" r="78" fill="#fff" stroke="#c7e0ed" stroke-width="5"/>
+    <circle cx="380" cy="305" r="60" fill="#fff" stroke="#c7e0ed" stroke-width="5"/>
+
+    <!-- Hat -->
+    <rect x="330" y="210" width="100" height="60" rx="5" fill="#263849"/>
+    <rect x="310" y="260" width="140" height="17" rx="5" fill="#263849"/>
+    <rect x="330" y="245" width="100" height="15" fill="#bb3441"/>
+
+    <!-- Face -->
+    <circle cx="360" cy="295" r="6" fill="#253443"/>
+    <circle cx="400" cy="295" r="6" fill="#253443"/>
+    <path d="M380 307L435 320L380 326Z" fill="#ed8d35"/>
+    <path d="M355 335Q380 355 405 335" fill="none" stroke="#253443" stroke-width="5"/>
+
+    <!-- Scarf -->
+    <rect x="315" y="360" width="130" height="28" rx="12" fill="#c73b48"/>
+    <path d="M410 380L445 380L465 470L425 475Z" fill="#c73b48"/>
+
+    <!-- Arms -->
+    <path d="M310 420L235 365L205 320 M235 365L190 370 M450 420L530 360L550 315 M530 360L580 350" fill="none" stroke="#77543a" stroke-width="10" stroke-linecap="round"/>
+
+    <g fill="#253443">
+        <circle cx="380" cy="420" r="9"/>
+        <circle cx="380" cy="480" r="9"/>
+        <circle cx="380" cy="550" r="10"/>
+        <circle cx="380" cy="610" r="10"/>
+    </g>
+
+    <!-- Snowflakes -->
+    <g fill="#fff" opacity=".9">
+        <circle cx="35" cy="60" r="7"/>
+        <circle cx="145" cy="80" r="5"/>
+        <circle cx="240" cy="45" r="8"/>
+        <circle cx="360" cy="100" r="6"/>
+        <circle cx="480" cy="60" r="5"/>
+        <circle cx="720" cy="50" r="7"/>
+        <circle cx="775" cy="190" r="6"/>
+        <circle cx="270" cy="190" r="5"/>
+        <circle cx="550" cy="230" r="7"/>
+        <circle cx="220" cy="490" r="6"/>
+        <circle cx="560" cy="540" r="5"/>
+        <circle cx="80" cy="650" r="7"/>
+        <circle cx="720" cy="700" r="6"/>
+    </g>
+</svg>

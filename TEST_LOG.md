@@ -232,6 +232,92 @@ three undo actions.
 Assistance usage is recorded in game session
 history for future adaptive difficulty calculations.
 
+## Commit 6 - Festive Image Tiles and Visual Modes
+
+### Automated Tests
+
+| Test | Description | Result |
+|---|---|---|
+| T1 | Default visual preferences are correct | PASS |
+| T2 | All three festive themes are supported | PASS |
+| T3 | Invalid themes are rejected | PASS |
+| T4 | All visual modes are supported | PASS |
+| T5 | Invalid visual modes are rejected | PASS |
+| T6 | All local theme assets exist | PASS |
+| T7 | First tile uses the top-left image section | PASS |
+| T8 | Top-right tile uses the correct image section | PASS |
+| T9 | Final numbered tile uses the correct image section | PASS |
+| T10 | Image scaling supports every board size | PASS |
+| T11 | Every tile has valid image coordinates | PASS |
+| T12 | Invalid tile values are rejected | PASS |
+| T13 | Unsupported board sizes are rejected | PASS |
+| T14 | Numbers mode hides image portions | PASS |
+| T15 | Image mode hides visible numbers | PASS |
+| T16 | Combined mode displays images and numbers | PASS |
+| T17 | Visual preferences survive recreation | PASS |
+| T18 | Corrupted preferences are handled safely | PASS |
+| T19 | Visual settings work without storage | PASS |
+| T20 | Visual changes preserve puzzle state | PASS |
+
+Automated tests: 20/20 passed.
+
+### Manual Browser Tests
+
+| Test | Description | Result |
+|---|---|---|
+| B1 | Default visual mode displays correctly | PASS |
+| B2 | Santa's Workshop image displays correctly | PASS |
+| B3 | Christmas Village theme displays correctly | PASS |
+| B4 | Winter Wonderland theme displays correctly | PASS |
+| B5 | Combined mode displays images and numbers | PASS |
+| B6 | Image-only mode hides visible numbers | PASS |
+| B7 | Numbers-only mode removes image portions | PASS |
+| B8 | Image portions move with their corresponding tiles | PASS |
+| B9 | Visual changes preserve board, timer and moves | PASS |
+| B10 | Images scale across all five board sizes | PASS |
+| B11 | Hints and undo work with image tiles | PASS |
+| B12 | Visual preferences survive page refreshes | PASS |
+| B13 | Images display correctly on narrow screens | PASS |
+| B14 | Reduced motion disables theme transitions | PASS |
+| B15 | Missing images trigger numbers-only fallback | PASS |
+| B16 | PHP and JavaScript syntax checks pass | PASS |
+
+Manual browser tests: 16/16 passed.
+
+### Regression Testing
+
+Puzzle engine: 15/15 passed.
+Game session: 20/20 passed.
+Puzzle assistance: 20/20 passed.
+
+Total regression tests: 55/55 passed.
+
+Total new tests: 36/36 passed.
+
+### Issues Encountered and Resolved
+
+During initial regression testing, the assistance
+test file could not be located. One or more SVG
+assets were also empty, causing the local asset
+validation test to fail.
+
+The required files were corrected and all automated
+and manual tests subsequently passed.
+
+### Implementation Notes
+
+Three original festive SVG illustrations are stored
+locally within the project.
+
+CSS background positioning assigns image sections
+according to each tile's correct position.
+
+The visual controller updates tile presentation
+without modifying the underlying puzzle state.
+
+Theme and visual mode preferences are saved using
+local storage.
+
 ## Overall Test Summary
 
 | Commit | Passed | Failed |
@@ -241,11 +327,12 @@ history for future adaptive difficulty calculations.
 | Commit 3 | 24 | 0 |
 | Commit 4 | 30 | 0 |
 | Commit 5 | 33 | 0 |
-| Total | 102 | 0 |
+| Commit 6 | 36 | 0 |
+| Total | 138 | 0 |
 
-Unique automated tests: 55
+Unique automated tests: 75
 
-Setup and manual tests: 47
+Setup and manual tests: 63
 
 Regression tests are not counted twice.
 

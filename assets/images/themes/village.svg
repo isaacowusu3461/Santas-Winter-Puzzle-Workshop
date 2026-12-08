@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+    <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#192d50"/>
+            <stop offset="1" stop-color="#8cacc7"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="800" height="800" fill="url(#sky)"/>
+    <circle cx="650" cy="115" r="55" fill="#fff0bd"/>
+
+    <!-- Mountains and snow -->
+    <path d="M0 390L150 150L310 390L440 210L620 400L800 170V800H0Z" fill="#7897b0"/>
+    <path d="M90 245L150 150L215 245L150 220Z M380 290L440 210L515 290L440 270Z M730 255L800 170V280Z" fill="#edf7fc"/>
+    <path d="M0 490Q200 420 400 490T800 480V800H0Z" fill="#e5f1f7"/>
+
+    <!-- Left house -->
+    <rect x="55" y="355" width="230" height="225" fill="#a7443e"/>
+    <path d="M25 365L170 220L315 365Z" fill="#593b38"/>
+    <path d="M25 365L170 220L315 365L290 365L170 245L50 365Z" fill="#fff"/>
+    <rect x="225" y="245" width="35" height="80" fill="#80443a"/>
+    <rect x="85" y="390" width="55" height="65" fill="#ffd77d"/>
+    <rect x="200" y="390" width="55" height="65" fill="#ffd77d"/>
+    <rect x="145" y="480" width="55" height="100" rx="5" fill="#503b30"/>
+    <path d="M112 390V455 M85 422H140 M227 390V455 M200 422H255" stroke="#6d4434" stroke-width="5"/>
+
+    <!-- Right house -->
+    <rect x="525" y="385" width="220" height="205" fill="#54756a"/>
+    <path d="M500 395L635 255L770 395Z" fill="#713b36"/>
+    <path d="M500 395L635 255L770 395L745 395L635 280L525 395Z" fill="#fff"/>
+    <rect x="550" y="420" width="50" height="60" fill="#ffda83"/>
+    <rect x="675" y="420" width="50" height="60" fill="#ffda83"/>
+    <rect x="610" y="490" width="55" height="100" fill="#543e2d"/>
+
+    <!-- Central Christmas tree -->
+    <rect x="385" y="495" width="30" height="105" fill="#74503b"/>
+    <path d="M400 210L325 340H350L295 440H325L270 545H530L475 440H505L450 340H475Z" fill="#205c45"/>
+    <path d="M400 165L412 195L445 198L420 220L428 250L400 233L372 250L380 220L355 198L388 195Z" fill="#ffd35a"/>
+
+    <g fill="#d8424b">
+        <circle cx="380" cy="320" r="13"/>
+        <circle cx="435" cy="365" r="13"/>
+        <circle cx="340" cy="445" r="14"/>
+        <circle cx="460" cy="490" r="14"/>
+    </g>
+
+    <g fill="#ffd46a">
+        <circle cx="415" cy="300" r="10"/>
+        <circle cx="370" cy="400" r="12"/>
+        <circle cx="400" cy="500" r="13"/>
+        <circle cx="475" cy="445" r="10"/>
+    </g>
+
+    <!-- Village pathway -->
+    <path d="M365 600Q320 680 180 800H620Q480 680 435 600Z" fill="#bccdd7"/>
+
+    <!-- Street lamps -->
+    <g stroke="#344451" stroke-width="9">
+        <path d="M85 580V720 M710 580V720"/>
+    </g>
+
+    <g fill="#ffe19b" stroke="#344451" stroke-width="5">
+        <rect x="65" y="545" width="40" height="55" rx="5"/>
+        <rect x="690" y="545" width="40" height="55" rx="5"/>
+    </g>
+
+    <!-- Presents -->
+    <rect x="300" y="570" width="60" height="55" fill="#bc3440"/>
+    <path d="M330 570V625 M300 590H360" stroke="#f8d66e" stroke-width="8"/>
+    <rect x="445" y="580" width="70" height="60" fill="#d1a23b"/>
+    <path d="M480 580V640 M445 605H515" stroke="#b73743" stroke-width="9"/>
+
+    <!-- Falling snow -->
+    <g fill="#fff" opacity=".9">
+        <circle cx="40" cy="70" r="5"/>
+        <circle cx="130" cy="120" r="7"/>
+        <circle cx="240" cy="55" r="4"/>
+        <circle cx="350" cy="110" r="6"/>
+        <circle cx="450" cy="50" r="5"/>
+        <circle cx="530" cy="145" r="6"/>
+        <circle cx="750" cy="70" r="5"/>
+        <circle cx="310" cy="250" r="5"/>
+        <circle cx="490" cy="250" r="7"/>
+        <circle cx="40" cy="420" r="5"/>
+        <circle cx="780" cy="450" r="6"/>
+        <circle cx="180" cy="680" r="5"/>
+        <circle cx="600" cy="720" r="5"/>
+    </g>
+</svg>

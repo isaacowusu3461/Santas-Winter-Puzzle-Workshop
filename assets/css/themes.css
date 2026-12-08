@@ -1,0 +1,206 @@
+/* Festive theme customization */
+
+body[data-theme="workshop"] {
+    --theme-primary: #20583c;
+    --theme-secondary: #a8323c;
+    --theme-background: #f8f4e8;
+    --theme-border: #c9af75;
+}
+
+body[data-theme="village"] {
+    --theme-primary: #8b3039;
+    --theme-secondary: #315f4b;
+    --theme-background: #f5ece7;
+    --theme-border: #c39b92;
+}
+
+body[data-theme="winter"] {
+    --theme-primary: #285b83;
+    --theme-secondary: #527f9f;
+    --theme-background: #eaf3fa;
+    --theme-border: #9abbd2;
+}
+
+/* Apply theme colors to the main interface. */
+
+body[data-theme] {
+    background-color: var(--theme-background);
+}
+
+body[data-theme] .site-header {
+    background-color: var(--theme-primary);
+}
+
+body[data-theme] .puzzle-board {
+    background-color: var(--theme-primary);
+}
+
+body[data-theme] .panel {
+    border-color: var(--theme-border);
+}
+
+body[data-theme] .hero h1,
+body[data-theme] .panel h2 {
+    color: var(--theme-primary);
+}
+
+body[data-theme] .button:not(.secondary):not(:disabled) {
+    background-color: var(--theme-primary);
+    color: white;
+}
+
+body[data-theme] .button.secondary:not(:disabled) {
+    color: var(--theme-primary);
+    border-color: var(--theme-primary);
+}
+
+/* Reference image */
+
+.theme-preview {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--theme-border);
+}
+
+.theme-preview h2 {
+    margin-bottom: 12px;
+}
+
+.reference-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border: 2px solid var(--theme-border);
+    border-radius: 8px;
+}
+
+.reference-image[hidden] {
+    display: none;
+}
+
+.theme-caption {
+    text-align: center;
+    font-size: 0.85rem;
+    margin: 8px 0 0;
+    color: var(--muted);
+}
+
+/* Tile presentation */
+
+.puzzle-board .tile {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.puzzle-board[data-visual-mode="numbers"] .tile-number {
+    position: static;
+    display: inline;
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+}
+
+/* Image-only and combined modes */
+
+.puzzle-board[data-visual-mode="image"] .tile:not(.empty),
+.puzzle-board[data-visual-mode="combined"] .tile:not(.empty) {
+    background-color: #dce6e8;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.puzzle-board[data-visual-mode="image"] .tile-number {
+    display: none;
+}
+
+.puzzle-board[data-visual-mode="combined"] .tile-number {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.3em;
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: rgba(15, 30, 40, 0.85);
+    color: white;
+    font-size: clamp(
+        0.5rem,
+        calc(4rem / var(--board-size)),
+        1rem
+    );
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.puzzle-board .tile.empty {
+    background-image: none;
+    background-color: var(--theme-primary, #20583c);
+}
+
+/* Keep legal moves and hints visible over images. */
+
+.puzzle-board[data-visual-mode="image"] .tile.movable:not(:disabled),
+.puzzle-board[data-visual-mode="combined"] .tile.movable:not(:disabled) {
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8);
+}
+
+.puzzle-board[data-visual-mode="image"] .tile.hinted:not(:disabled),
+.puzzle-board[data-visual-mode="combined"] .tile.hinted:not(:disabled) {
+    outline: 3px solid #facc15;
+    outline-offset: -4px;
+    box-shadow: inset 0 0 0 5px #854d0e;
+}
+
+.puzzle-board[data-visual-mode="image"] .tile:not(:disabled):hover,
+.puzzle-board[data-visual-mode="combined"] .tile:not(:disabled):hover {
+    filter: brightness(1.12);
+}
+
+.puzzle-board .tile:focus-visible {
+    outline: 3px solid white;
+    outline-offset: -4px;
+}
+
+/* Theme transitions */
+
+body,
+.site-header,
+.panel,
+.puzzle-board {
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body,
+    .site-header,
+    .panel,
+    .puzzle-board {
+        transition: none;
+    }
+}
+
+body.reduced-motion,
+body.reduced-motion .site-header,
+body.reduced-motion .panel,
+body.reduced-motion .puzzle-board {
+    transition: none;
+}
+
+@media (max-width: 400px) {
+
+    .puzzle-board[data-visual-mode="combined"] .tile-number {
+        top: 1px;
+        left: 1px;
+        padding: 1px 2px;
+    }
+}
