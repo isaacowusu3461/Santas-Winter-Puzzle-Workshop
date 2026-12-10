@@ -416,6 +416,115 @@ animations while preserving completion feedback.
 The near-solved architecture anchor board was
 used to verify the victory completion boundary.
 
+## Commit 8 - MySQL Database Schema and PHP Connection
+
+### Automated Database Tests
+
+| Test | Description | Result |
+|---|---|---|
+| T1 | PDO MySQL driver is available | PASS |
+| T2 | Database connection succeeds | PASS |
+| T3 | PDO connection is reused | PASS |
+| T4 | Native prepared statements are enabled | PASS |
+| T5 | Database connection uses utf8mb4 | PASS |
+| T6 | All 17 required tables exist | PASS |
+| T7 | Initial achievements exist | PASS |
+| T8 | Initial story chapters exist | PASS |
+| T9 | Story branching choices are stored | PASS |
+| T10 | User records can be created | PASS |
+| T11 | Duplicate emails are rejected | PASS |
+| T12 | Duplicate usernames are rejected | PASS |
+| T13 | Player profiles can be created | PASS |
+| T14 | Default player preferences are correct | PASS |
+| T15 | Invalid profile references are rejected | PASS |
+| T16 | Puzzle configurations can be stored | PASS |
+| T17 | Unsupported board sizes are rejected | PASS |
+| T18 | Abandoned games are excluded from completed history | PASS |
+| T19 | Prepared statements treat SQL input as data | PASS |
+| T20 | Failed transactions are rolled back | PASS |
+| T21 | Deleting a user removes the related profile | PASS |
+| T22 | Duplicate achievements are rejected | PASS |
+| T23 | Duplicate gift transactions are rejected | PASS |
+| T24 | Collaborative games have a state version | PASS |
+| T25 | Predictions and baseline values can be stored | PASS |
+
+Automated database tests: 25/25 passed.
+
+### Manual Tests
+
+| Test | Description | Result |
+|---|---|---|
+| B1 | MySQL installation and service verified | PASS |
+| B2 | All 17 database tables exist | PASS |
+| B3 | Eight achievements and four story chapters exist | PASS |
+| B4 | Application uses a restricted database account | PASS |
+| B5 | Health endpoint returns HTTP 200 | PASS |
+| B6 | Unsupported HTTP method returns HTTP 405 | PASS |
+| B7 | Database failure returns HTTP 503 | PASS |
+| B8 | Database connection recovers after restart | PASS |
+| B9 | Repeated imports do not duplicate seed data | PASS |
+| B10 | Private database credentials are excluded from Git | PASS |
+| B11 | Temporary database test records are cleaned up | PASS |
+| B12 | Existing frontend gameplay remains functional | PASS |
+| B13 | PHP syntax checks pass | PASS |
+
+Manual tests: 13/13 passed.
+
+### Regression Testing
+
+Puzzle engine: 15/15 passed.
+Game session: 20/20 passed.
+Puzzle assistance: 20/20 passed.
+Puzzle visuals: 20/20 passed.
+Game audio: 24/24 passed.
+
+Total regression tests: 99/99 passed.
+
+Total new tests: 38/38 passed.
+
+### Issues Encountered and Resolved
+
+Two separate MySQL installations were running
+or attempting to use the same ports and sockets.
+
+The standalone MySQL service was stopped to
+resolve the conflict with Homebrew MySQL.
+
+The Homebrew MySQL root password was reset
+without deleting existing database files.
+
+An application account authentication error
+was resolved by resetting the application
+password and granting the required permissions.
+
+### Implementation Notes
+
+The database contains 17 relational tables
+supporting authentication, player profiles,
+preferences, gameplay, achievements, rewards,
+story progression, social features and analytics.
+
+PDO prepared statements protect parameterized
+queries against SQL injection.
+
+Database transactions support atomic operations
+and automatic rollback on failure.
+
+The application uses a restricted MySQL account
+instead of the root account.
+
+Private database credentials are excluded from Git.
+
+Three completed sessions and one abandoned session
+were used to verify the adaptive gameplay
+architecture requirement.
+
+Abandoned sessions are excluded from completed
+game performance calculations.
+
+The database schema and seed scripts can be
+executed repeatedly without duplicating seed data.
+
 ## Overall Test Summary
 
 | Commit | Passed | Failed |
@@ -427,11 +536,12 @@ used to verify the victory completion boundary.
 | Commit 5 | 33 | 0 |
 | Commit 6 | 36 | 0 |
 | Commit 7 | 43 | 0 |
-| Total | 181 | 0 |
+| Commit 8 | 38 | 0 |
+| Total | 219 | 0 |
 
-Unique automated tests: 99
+Unique automated tests: 124
 
-Setup and manual tests: 82
+Setup and manual tests: 95
 
 Regression tests are not counted twice.
 

@@ -1,7 +1,7 @@
-# macOS files
+# macOS system files
 .DS_Store
 
-# Local database credentials
+# Private database configuration
 config/database.local.php
 .env
 
@@ -9,9 +9,19 @@ config/database.local.php
 .vscode/
 .idea/
 
-# Log files
-*.log
-
 # Temporary files
+*.log
 *.tmp
 *.bak
+
+# Database backups
+database/backups/
+*.sql.gz
+*.dump
+
+# Dependencies
+node_modules/
+vendor/
+
+# Test coverage
+coverage/
