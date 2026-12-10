@@ -318,6 +318,104 @@ without modifying the underlying puzzle state.
 Theme and visual mode preferences are saved using
 local storage.
 
+## Commit 7 - Audio and Victory Animations
+
+### Automated Tests
+
+| Test | Description | Result |
+|---|---|---|
+| T1 | Default audio settings are correct | PASS |
+| T2 | Initial music tempo is calm | PASS |
+| T3 | Music intensifies after 30 seconds | PASS |
+| T4 | Music intensifies after 60 seconds | PASS |
+| T5 | Music reaches maximum tempo after 120 seconds | PASS |
+| T6 | Invalid elapsed time uses the default tempo | PASS |
+| T7 | Music intensity labels are correct | PASS |
+| T8 | Valid volume settings are accepted | PASS |
+| T9 | Invalid volume settings are rejected | PASS |
+| T10 | All required sound effects are supported | PASS |
+| T11 | Invalid sound effects are rejected | PASS |
+| T12 | Audio cannot play before initialization | PASS |
+| T13 | Audio initialization resumes the context | PASS |
+| T14 | Unsupported audio does not crash the game | PASS |
+| T15 | Sound and volume preferences persist | PASS |
+| T16 | Music remains disabled after recreation | PASS |
+| T17 | Corrupted audio preferences are handled safely | PASS |
+| T18 | Audio works when storage is unavailable | PASS |
+| T19 | Background music starts and stops correctly | PASS |
+| T20 | Disabled sound effects do not play | PASS |
+| T21 | Victory effect schedules the correct notes | PASS |
+| T22 | Volume changes update both audio channels | PASS |
+| T23 | Music tempo updates without restarting audio | PASS |
+| T24 | Shutdown stops music and sound effects | PASS |
+
+Automated tests: 24/24 passed.
+
+### Manual Browser Tests
+
+| Test | Description | Result |
+|---|---|---|
+| B1 | Audio does not autoplay after page refresh | PASS |
+| B2 | Background music plays after user interaction | PASS |
+| B3 | Disabling music immediately stops playback | PASS |
+| B4 | Volume control adjusts audio correctly | PASS |
+| B5 | Legal moves produce the correct sound | PASS |
+| B6 | Illegal moves produce the error sound | PASS |
+| B7 | Hints produce a magical chime | PASS |
+| B8 | Undo produces a descending chime | PASS |
+| B9 | Sound effects can be disabled | PASS |
+| B10 | Music intensity increases during gameplay | PASS |
+| B11 | Tiles animate smoothly during movement | PASS |
+| B12 | Tile animations work with image modes | PASS |
+| B13 | Victory melody, confetti and completion panel work | PASS |
+| B14 | Background music stops when a puzzle is completed | PASS |
+| B15 | Starting another puzzle clears the celebration | PASS |
+| B16 | Reduced motion disables movement and confetti | PASS |
+| B17 | Audio preferences persist without music autoplay | PASS |
+| B18 | Navigation stops active game audio | PASS |
+| B19 | PHP and JavaScript syntax checks pass | PASS |
+
+Manual browser tests: 19/19 passed.
+
+### Regression Testing
+
+Puzzle engine: 15/15 passed.
+Game session: 20/20 passed.
+Puzzle assistance: 20/20 passed.
+Puzzle visuals: 20/20 passed.
+
+Total regression tests: 75/75 passed.
+
+Total new tests: 43/43 passed.
+
+### Issues Encountered and Resolved
+
+An unexpected closing parenthesis initially caused
+a JavaScript syntax error in effects-controller.js.
+
+The issue was resolved before final browser testing.
+
+### Implementation Notes
+
+The Web Audio API generates an original festive
+melody and six different sound effects.
+
+Background music increases in tempo according to
+the elapsed game time.
+
+Audio requires user interaction before playback.
+
+Tile movement animations use the Web Animations API.
+
+Victory celebrations include a completion panel,
+victory melody and temporary confetti animation.
+
+Reduced motion preferences disable movement
+animations while preserving completion feedback.
+
+The near-solved architecture anchor board was
+used to verify the victory completion boundary.
+
 ## Overall Test Summary
 
 | Commit | Passed | Failed |
@@ -328,11 +426,12 @@ local storage.
 | Commit 4 | 30 | 0 |
 | Commit 5 | 33 | 0 |
 | Commit 6 | 36 | 0 |
-| Total | 138 | 0 |
+| Commit 7 | 43 | 0 |
+| Total | 181 | 0 |
 
-Unique automated tests: 75
+Unique automated tests: 99
 
-Setup and manual tests: 63
+Setup and manual tests: 82
 
 Regression tests are not counted twice.
 

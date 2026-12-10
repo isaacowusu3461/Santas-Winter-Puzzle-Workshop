@@ -1,0 +1,209 @@
+/* Audio settings */
+
+.audio-controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+    margin: 15px 0;
+    padding: 12px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.audio-controls label {
+    grid-column: 1 / -1;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.audio-controls input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    cursor: pointer;
+    accent-color: var(--theme-primary, #174d35);
+}
+
+.audio-controls output {
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.music-intensity,
+.audio-status {
+    grid-column: 1 / -1;
+    margin: 3px 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.music-intensity {
+    font-weight: bold;
+}
+
+/* Tile movement */
+
+.puzzle-board {
+    isolation: isolate;
+}
+
+.puzzle-board .tile {
+    will-change: auto;
+}
+
+/* Victory celebration */
+
+.puzzle-panel {
+    position: relative;
+}
+
+.victory-panel {
+    position: relative;
+    margin-top: 20px;
+    padding: 20px 15px;
+    text-align: center;
+    border: 2px solid #bba04f;
+    border-radius: 12px;
+    background: #fff8df;
+    color: #234c36;
+    animation: victory-appear 0.35s ease-out;
+}
+
+.victory-panel[hidden] {
+    display: none;
+}
+
+.victory-panel h2 {
+    margin: 0 0 10px;
+    color: #174d35;
+}
+
+.victory-panel p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.victory-details {
+    font-weight: bold;
+}
+
+.puzzle-board.victory-board {
+    outline: 3px solid #d2ad42;
+    outline-offset: 4px;
+    animation: victory-glow 0.7s ease-in-out 3;
+}
+
+/* Confetti */
+
+.confetti-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: var(--radius);
+    z-index: 10;
+}
+
+.confetti-particle {
+    position: absolute;
+    top: -20px;
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    opacity: 0;
+    animation-name: confetti-fall;
+    animation-duration: var(--particle-duration, 2s);
+    animation-delay: var(--particle-delay, 0s);
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
+}
+
+@keyframes confetti-fall {
+
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--particle-drift, 0px), 700px)
+            rotate(360deg);
+    }
+}
+
+@keyframes victory-appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes victory-glow {
+
+    0%,
+    100% {
+        outline-color: #d2ad42;
+    }
+
+    50% {
+        outline-color: #f7df91;
+    }
+}
+
+/* Reduced motion support */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .victory-panel,
+    .victory-board,
+    .confetti-particle {
+        animation: none !important;
+    }
+
+    .confetti-layer {
+        display: none;
+    }
+}
+
+body.reduced-motion .victory-panel,
+body.reduced-motion .victory-board,
+body.reduced-motion .confetti-particle {
+    animation: none !important;
+}
+
+body.reduced-motion .confetti-layer {
+    display: none;
+}
+
+@media (max-width: 400px) {
+
+    .victory-panel {
+        padding: 15px 10px;
+    }
+
+    .victory-panel h2 {
+        font-size: 1.2rem;
+    }
+
+    .confetti-particle {
+        width: 6px;
+        height: 10px;
+    }
+}

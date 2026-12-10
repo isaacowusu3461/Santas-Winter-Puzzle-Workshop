@@ -20,6 +20,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     <link rel="stylesheet" href="assets/css/game.css">
     <link rel="stylesheet" href="assets/css/assistance.css">
     <link rel="stylesheet" href="assets/css/themes.css">
+    <link rel="stylesheet" href="assets/css/effects.css">
 
     <script src="assets/js/main.js" defer></script>
     <script src="assets/js/puzzle-engine.js" defer></script>
@@ -28,6 +29,8 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     <script src="assets/js/puzzle-visuals.js" defer></script>
     <script src="assets/js/visual-controller.js" defer></script>
     <script src="assets/js/game.js" defer></script>
+    <script src="assets/js/game-audio.js" defer></script>
+    <script src="assets/js/effects-controller.js" defer></script>
 </head>
 
 <body>
