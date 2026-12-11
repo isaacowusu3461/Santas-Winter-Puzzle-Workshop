@@ -59,11 +59,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // The game should still work if local storage is unavailable.
     try {
-
         storage = window.localStorage;
-
     } catch (error) {
-
         storage = null;
     }
 
@@ -77,27 +74,19 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     let timerInterval = null;
-
     let serverState = null;
-
     let serverElapsed = 0;
-
     let serverClock = performance.now();
 
     let busy = false;
-
     let connectionFailed = false;
-
     let pendingOperation = null;
 
     let highlightedTile = null;
-
     let hintTimeout = null;
 
     let serverUndoDepth = 0;
-
     let statisticsRequest = 0;
-
     let leavingPage = false;
 
     // Return the current status for either gameplay mode.
@@ -125,7 +114,6 @@ document.addEventListener("DOMContentLoaded", function () {
     function setConnection(message, state = "ready") {
 
         connectionStatus.textContent = message;
-
         connectionStatus.dataset.state = state;
     }
 
@@ -207,7 +195,6 @@ document.addEventListener("DOMContentLoaded", function () {
         gameMessage.className = "game-message";
 
         if (type !== "normal") {
-
             gameMessage.classList.add(type);
         }
     }
@@ -300,15 +287,44 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    // Retrieve the current difficulty-specific hint allowance.
+    function getMaxHints() {
+
+        if (
+            authenticated &&
+            serverState &&
+            Number.isInteger(serverState.max_hints)
+        ) {
+            return serverState.max_hints;
+        }
+
+        return 3;
+    }
+
+    // Retrieve the current difficulty-specific undo allowance.
+    function getMaxUndos() {
+
+        if (
+            authenticated &&
+            serverState &&
+            Number.isInteger(serverState.max_undos)
+        ) {
+            return serverState.max_undos;
+        }
+
+        return 3;
+    }
+
     // Update the hint and undo counters.
     function updateAssistance() {
 
-        let usedHints = 0;
+        const maxHints = getMaxHints();
+        const maxUndos = getMaxUndos();
 
+        let usedHints = 0;
         let usedUndos = 0;
 
         let canHint = false;
-
         let canUndo = false;
 
         if (authenticated) {
@@ -320,11 +336,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 usedUndos = serverState.undos_used;
             }
 
-            canHint = isPlaying() && usedHints < 3;
+            canHint =
+                isPlaying() &&
+                usedHints < maxHints;
 
-            canUndo = isPlaying()
-                && usedUndos < 3
-                && serverUndoDepth > 0;
+            canUndo =
+                isPlaying() &&
+                usedUndos < maxUndos &&
+                serverUndoDepth > 0;
 
         } else {
 
@@ -345,12 +364,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         hintsRemaining.textContent = Math.max(
             0,
-            3 - usedHints
+            maxHints - usedHints
         );
 
         undosRemaining.textContent = Math.max(
             0,
-            3 - usedUndos
+            maxUndos - usedUndos
         );
 
         hintButton.disabled =
@@ -358,6 +377,61 @@ document.addEventListener("DOMContentLoaded", function () {
 
         undoButton.disabled =
             busy || connectionFailed || !canUndo;
+    }
+
+    // Display the difficulty explanation supplied by the server.
+    function updateDifficultyExplanation() {
+
+        let explanation = document.getElementById(
+            "difficulty-reason"
+        );
+
+        if (!explanation) {
+
+            explanation = document.createElement("p");
+
+            explanation.id = "difficulty-reason";
+
+            explanation.className = "difficulty-reason";
+
+            explanation.setAttribute(
+                "role",
+                "status"
+            );
+
+            gameMessage.insertAdjacentElement(
+                "afterend",
+                explanation
+            );
+        }
+
+        let message;
+
+        if (!authenticated) {
+
+            message =
+                "Guest puzzles use Normal difficulty. " +
+                "Log in to unlock personalized difficulty.";
+
+        } else if (!serverState) {
+
+            message =
+                "Your difficulty will be selected when " +
+                "you start a new puzzle.";
+
+        } else {
+
+            message = serverState.difficulty_reason || "";
+
+            message +=
+                ` This puzzle allows ${getMaxHints()} hints ` +
+                `and ${getMaxUndos()} undo actions.`;
+        }
+
+        // Avoid unnecessary screen reader announcements.
+        if (explanation.textContent !== message) {
+            explanation.textContent = message;
+        }
     }
 
     // Prevent overlapping gameplay requests.
@@ -373,6 +447,13 @@ document.addEventListener("DOMContentLoaded", function () {
             locked || getStatus() === "ready";
 
         boardSize.disabled = locked;
+
+        // Keep the displayed theme consistent with the saved game.
+        theme.disabled =
+            authenticated && (locked || isPlaying());
+
+        visualMode.disabled =
+            authenticated && (locked || isPlaying());
 
         puzzleBoard.setAttribute(
             "aria-busy",
@@ -418,7 +499,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (value === 0) {
 
-                const emptyTile = document.createElement("div");
+                const emptyTile =
+                    document.createElement("div");
 
                 emptyTile.className = "tile empty";
 
@@ -479,6 +561,8 @@ document.addEventListener("DOMContentLoaded", function () {
         updateSessionStatus();
 
         updateControls();
+
+        updateDifficultyExplanation();
 
         // Restore keyboard focus after rebuilding the board.
         if (focusedTile !== null) {
@@ -559,12 +643,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             visualMode: visualMode.value,
 
-            difficulty: difficulty.textContent
-                .trim()
-                .toLowerCase(),
+            difficulty: "normal",
 
             initialBoard: engine.board
         });
+
+        difficulty.textContent = "Normal";
 
         startTimer();
 
@@ -597,6 +681,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
         serverState = state;
 
+        // Synchronize the selected theme with the server.
+        if (theme.value !== state.theme) {
+
+            theme.value = state.theme;
+
+            theme.dispatchEvent(
+                new Event("change")
+            );
+        }
+
+        // Synchronize the selected visual mode with the server.
+        if (visualMode.value !== state.visual_mode) {
+
+            visualMode.value = state.visual_mode;
+
+            visualMode.dispatchEvent(
+                new Event("change")
+            );
+        }
+
         engine = new PuzzleEngine(state.board_size);
 
         engine.loadBoard(state.board);
@@ -609,9 +713,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
         boardSize.value = String(state.board_size);
 
+        // Display the difficulty selected by the backend.
         difficulty.textContent =
-            state.difficulty.charAt(0).toUpperCase()
-            + state.difficulty.slice(1);
+            state.difficulty.charAt(0).toUpperCase() +
+            state.difficulty.slice(1);
+
+        difficulty.dataset.difficulty = state.difficulty;
+
+        // Every accepted move adds one undoable board.
+        // Every accepted undo removes one undoable board.
+        serverUndoDepth = Math.max(
+            0,
+            state.moves - state.undos_used
+        );
+
+        updateDifficultyExplanation();
 
         serverElapsed = state.elapsed_ms;
 
@@ -658,13 +774,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 const target = tile - 1;
 
                 distance += Math.abs(
-                    Math.floor(position / engine.size)
-                    - Math.floor(target / engine.size)
+                    Math.floor(position / engine.size) -
+                    Math.floor(target / engine.size)
                 );
 
                 distance += Math.abs(
-                    position % engine.size
-                    - target % engine.size
+                    position % engine.size -
+                    target % engine.size
                 );
             });
 
@@ -685,22 +801,6 @@ document.addEventListener("DOMContentLoaded", function () {
         clearHint();
 
         applyServerState(state);
-
-        if (operation.type === "start") {
-
-            serverUndoDepth = 0;
-
-        } else if (operation.type === "move") {
-
-            serverUndoDepth++;
-
-        } else if (operation.type === "undo") {
-
-            serverUndoDepth = Math.max(
-                0,
-                serverUndoDepth - 1
-            );
-        }
 
         if (operation.type === "start") {
 
@@ -734,11 +834,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const index = state.hint_index;
 
-            const tile = Number.isInteger(index)
+            const validHint =
+                Number.isInteger(index) &&
+                engine.canMove(index);
+
+            const tile = validHint
                 ? engine.board[index]
                 : calculateHintTile();
 
-            if (tile !== null && tile !== 0) {
+            if (
+                Number.isInteger(tile) &&
+                tile > 0
+            ) {
 
                 displayHint(tile);
 
@@ -792,7 +899,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Execute a server operation and handle failures safely.
-    async function executeServerOperation(operation, callback) {
+    async function executeServerOperation(
+        operation,
+        callback
+    ) {
 
         if (busy || connectionFailed) {
             return;
@@ -811,7 +921,9 @@ document.addEventListener("DOMContentLoaded", function () {
             const state = await callback();
 
             if (leavingPage) {
+
                 api.abandonOnExit();
+
                 return;
             }
 
@@ -849,6 +961,7 @@ document.addEventListener("DOMContentLoaded", function () {
             updateControls();
 
             if (getStatus() === "completed") {
+
                 newGameButton.focus();
             }
         }
@@ -890,13 +1003,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 clearHint();
 
-                // Every accepted move pushes one board and
-                // every accepted undo removes one board.
-                serverUndoDepth = Math.max(
-                    0,
-                    state.moves - state.undos_used
-                );
-
                 connectionFailed = false;
 
                 renderBoard();
@@ -910,6 +1016,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 const available = await updateStatistics();
 
                 if (!available) {
+
                     throw new Error(
                         "The server is still unavailable."
                     );
@@ -932,7 +1039,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             connectionFailed = true;
 
-            setConnection("Connection unavailable", "error");
+            setConnection(
+                "Connection unavailable",
+                "error"
+            );
 
             showMessage(
                 error.status === 401
@@ -1115,18 +1225,55 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (authenticated) {
 
+            const resetting =
+                reason === "reset" &&
+                serverState !== null;
+
+            if (reason === "reset" && !resetting) {
+                return;
+            }
+
+            // Reset must preserve the original puzzle settings.
             const configuration = {
-                size,
-                theme: theme.value,
-                visualMode: visualMode.value
+
+                size: resetting
+                    ? serverState.board_size
+                    : size,
+
+                theme: resetting
+                    ? serverState.theme
+                    : theme.value,
+
+                visualMode: resetting
+                    ? serverState.visual_mode
+                    : visualMode.value
             };
 
+            // Preserve the existing API interface while supplying
+            // the additional start and reset information.
             executeServerOperation(
                 {
                     type: "start",
                     reason
                 },
-                () => api.start(configuration)
+                () => api.submit({
+
+                    action: "start",
+
+                    client_session_id: api.createClientId(),
+
+                    board_size: configuration.size,
+
+                    theme: configuration.theme,
+
+                    visual_mode: configuration.visualMode,
+
+                    reason,
+
+                    ...(resetting
+                        ? { reset_from: serverState.id }
+                        : {})
+                })
             );
 
             return;
@@ -1152,7 +1299,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
-    // Restore the original guest puzzle as a new attempt.
+    // Restore the original puzzle as a new attempt.
     function resetGame() {
 
         if (busy || connectionFailed) {
@@ -1163,7 +1310,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (authenticated) {
 
-            // The server generates a new board for this attempt.
+            // The server restores the original puzzle for this attempt.
             startNewGame("reset");
 
             return;
@@ -1197,11 +1344,20 @@ document.addEventListener("DOMContentLoaded", function () {
         startNewGame("new-game");
     });
 
-    resetButton.addEventListener("click", resetGame);
+    resetButton.addEventListener(
+        "click",
+        resetGame
+    );
 
-    hintButton.addEventListener("click", requestHint);
+    hintButton.addEventListener(
+        "click",
+        requestHint
+    );
 
-    undoButton.addEventListener("click", undoMove);
+    undoButton.addEventListener(
+        "click",
+        undoMove
+    );
 
     retryButton.addEventListener(
         "click",
@@ -1323,13 +1479,16 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Refresh the timer when returning to a background tab.
-    document.addEventListener("visibilitychange", function () {
+    document.addEventListener(
+        "visibilitychange",
+        function () {
 
-        if (!document.hidden) {
+            if (!document.hidden) {
 
-            updateTimer();
+                updateTimer();
+            }
         }
-    });
+    );
 
     // Initialize the correct gameplay mode.
     async function initialize() {
@@ -1371,6 +1530,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         } else {
 
+            difficulty.textContent = "Normal";
+
+            difficulty.dataset.difficulty = "normal";
+
             setConnection("Local gameplay", "ready");
 
             renderBoard();
@@ -1385,6 +1548,8 @@ document.addEventListener("DOMContentLoaded", function () {
         updateTimer();
 
         updateControls();
+
+        updateDifficultyExplanation();
     }
 
     initialize();

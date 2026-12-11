@@ -10,7 +10,7 @@
 - Project Type: Individual Graduate Project
 - GitHub: https://github.com/isaacowusu3461/Santas-Winter-Puzzle-Workshop
 - Last Updated: December 11, 2026
-- Current Development Stage: Commit 11
+- Current Development Stage: Commit 12
 
 ## Testing Environment
 
@@ -732,8 +732,8 @@ tests/gameplay.test.php
 
 Note: The original backend phase passed all 40 automated
 tests. The backend files were subsequently restored.
-A fresh execution of the restored test suite is required
-before finalizing this commit.
+The restored test suite was rerun successfully during
+Commit 12 regression testing.
 
 #### Backend API Checks
 
@@ -762,7 +762,7 @@ implementation phase.
 - Backend automated tests: 40
 - Backend API checks: 6
 - Originally passed: 46
-- Restored backend regression: PENDING
+- Restored backend regression: PASS
 
 ---
 
@@ -803,7 +803,7 @@ tests/gameplay-api.test.js
 
 | Test IDs | Tests | Result |
 |---|---:|---|
-| T1–T25 | 25 | PENDING |
+| T1–T25 | 25 | PASS |
 
 #### Manual Browser Test Coverage
 
@@ -841,7 +841,7 @@ Coverage includes:
 #### Phase 11.2 Summary
 
 - Frontend automated tests: 25
-- Frontend automated confirmation: PENDING
+- Frontend automated confirmation: PASS
 - Manual browser tests: 30
 - Manual browser tests passed: 30
 - Reported manual failures: 0
@@ -937,9 +937,220 @@ difficulty based on player performance.
    Unfinished sessions are abandoned when a new
    authenticated session is created.
 
-8. The restored backend automated tests and frontend
-   API automated tests require final regression
-   confirmation.
+8. The restored backend and frontend API automated tests
+   were confirmed during Commit 12 regression testing.
+
+Items 1, 5 and 6 were resolved in Commit 12 for authenticated
+gameplay. The remaining limitations are tracked below.
+
+---
+
+## Commit 12 — Adaptive Difficulty Based on Player Performance
+
+### Objective
+
+Select puzzle difficulty using the three most recent completed
+puzzles, excluding abandoned and unfinished attempts. Preserve
+selected difficulty throughout each attempt and enforce
+appropriate assistance allowances on the server.
+
+### Phase 12.1 — Adaptive Difficulty Algorithm
+
+#### Automated Test File
+
+tests/adaptive-difficulty.test.php
+
+#### Automated Tests
+
+| ID | Test | Result |
+|---|---|---|
+| T1–T7 | Difficulty settings and invalid configuration handling | PASS |
+| T8–T14 | Performance score boundaries and clamping | PASS |
+| T15 | No completed games uses Normal difficulty | PASS |
+| T16 | One completed game uses Normal difficulty | PASS |
+| T17 | Two completed games use Normal difficulty | PASS |
+| T18 | Three completed games enable adaptive difficulty | PASS |
+| T19 | Low performance selects Easy | PASS |
+| T20 | Moderate performance selects Normal | PASS |
+| T21 | Strong performance selects Hard | PASS |
+| T22 | Excellent performance selects Expert | PASS |
+| T23 | Abandoned attempts excluded | PASS |
+| T24 | Unfinished attempts excluded | PASS |
+| T25 | Only latest three completed games used | PASS |
+| T26 | Duplicate sessions excluded | PASS |
+| T27 | Invalid records excluded | PASS |
+| T28 | Abandoned attempts cannot unlock adaptive difficulty | PASS |
+| T29 | Board size normalization | PASS |
+| T30 | Completion time influences score | PASS |
+| T31 | Move efficiency influences score | PASS |
+| T32 | Move accuracy influences score | PASS |
+| T33 | Hint usage influences score | PASS |
+| T34 | Undo usage influences score | PASS |
+| T35 | Zero elapsed time handled safely | PASS |
+| T36 | Negative values rejected | PASS |
+| T37 | Missing data rejected | PASS |
+| T38 | Human-readable explanation generated | PASS |
+| T39 | Model version and source sessions reported | PASS |
+| T40 | Deterministic results | PASS |
+
+#### Phase 12.1 Summary
+
+- Automated tests: 40
+- Passed: 40
+- Failed: 0
+
+---
+
+### Phase 12.2 — PHP Gameplay Integration
+
+The server evaluates completed gameplay history before creating
+new puzzles and stores difficulty, shuffle settings and the
+reason for its decision. Reset preserves the original puzzle
+configuration and starts a fresh attempt.
+
+### Phase 12.3 — Dynamic Assistance Allowances
+
+| Difficulty | Shuffle Multiplier | Hints | Undos |
+|---|---:|---:|---:|
+| Easy | 4 | 5 | 5 |
+| Normal | 10 | 3 | 3 |
+| Hard | 20 | 2 | 2 |
+| Expert | 30 | 1 | 1 |
+
+The server enforces these limits. Guest gameplay retains three
+hints and three undos.
+
+### Phase 12.4 — Frontend Difficulty Explanations
+
+The interface displays the selected difficulty, its explanation,
+and remaining assistance. Authenticated theme and visual mode
+remain fixed during active gameplay.
+
+---
+
+### Phase 12.5 — Browser Integration Testing
+
+#### Manual Browser Tests
+
+| ID | Test | Result |
+|---|---|---|
+| M1 | Authenticated gameplay connects | PASS |
+| M2 | Initial puzzle uses Normal difficulty | PASS |
+| M3 | Explanation reports zero of three completed puzzles | PASS |
+| M4 | Initial hint allowance is three | PASS |
+| M5 | Initial undo allowance is three | PASS |
+| M6 | Legal move updates board and counter | PASS |
+| M7 | Invalid move preserves board and legal move count | PASS |
+| M8 | Timer increases during gameplay | PASS |
+| M9 | Hint decreases remaining allowance | PASS |
+| M10 | Hint highlight expires after five seconds | PASS |
+| M11 | Hint limit enforced | PASS |
+| M12 | Undo restores previous board | PASS |
+| M13 | Undo decreases allowance and preserves cumulative moves | PASS |
+| M14 | Undo limit enforced | PASS |
+| M15 | Reset restores original shuffled board | PASS |
+| M16 | Reset clears counters and restarts timer | PASS |
+| M17 | Reset preserves difficulty and allowances | PASS |
+| M18 | First completion recognized | PASS |
+| M19 | One completed puzzle retains Normal difficulty | PASS |
+| M20 | Two completed puzzles retain Normal difficulty | PASS |
+| M21 | Third completion enables personalized difficulty | PASS |
+| M22 | Next difficulty matches performance score | PASS |
+| M23 | Assistance matches selected difficulty | PASS |
+| M24 | Difficulty remains fixed during gameplay | PASS |
+| M25 | Abandoned fourth attempt does not affect difficulty | PASS |
+| M26 | Adaptive reset preserves puzzle and difficulty | PASS |
+| M27 | All five board sizes display correctly | PASS |
+| M28 | Authenticated theme and visual mode locked during gameplay | PASS |
+| M29 | New puzzle applies selected theme and mode | PASS |
+| M30 | Keyboard controls work | PASS |
+| M31 | Audio and reduced motion remain functional | PASS |
+| M32 | Network failure displays error and retry control | PASS |
+| M33 | Retry synchronizes without duplicate moves | PASS |
+| M34 | Guest gameplay retains Normal difficulty and fixed assistance | PASS |
+| M35 | No unexpected JavaScript console errors | PASS |
+
+#### Phase 12.5 Summary
+
+- Manual browser tests: 35
+- Passed: 35
+- Failed: 0
+
+---
+
+### Phase 12.6 — Database Record Verification
+
+#### Database Verification Tests
+
+| ID | Test | Result |
+|---|---|---|
+| DB1 | Gameplay sessions and counters persist | PASS |
+| DB2 | At least three completed sessions exist | PASS |
+| DB3 | Latest three completed games retrieved in descending order | PASS |
+| DB4 | Difficulty explanations stored | PASS |
+| DB5 | Shuffle steps match difficulty configuration | PASS |
+| DB6 | Session and puzzle configuration difficulty agree | PASS |
+| DB7 | Hint usage does not exceed limits | PASS |
+| DB8 | Undo usage does not exceed limits | PASS |
+| DB9 | Reset preserves puzzle identifier, board and difficulty | PASS |
+| DB10 | Abandoned sessions contain termination reasons | PASS |
+| DB11 | Assistance counters agree with recorded actions | PASS |
+| DB12 | Stored board lengths match board size | PASS |
+
+#### Phase 12.6 Summary
+
+- Database verification tests: 12
+- Passed: 12
+- Failed: 0
+
+---
+
+### Phase 12.7 — Final Documentation and Interface Verification
+
+| ID | Test | Result |
+|---|---|---|
+| D1 | Updated home page loads without PHP errors | PASS |
+| D2 | Authenticated adaptive assistance instructions | PASS |
+| D3 | Guest fixed assistance instructions | PASS |
+| D4 | Difficulty explanation updates without duplicate elements | PASS |
+| D5 | Difficulty table displays on desktop and mobile | PASS |
+| D6 | Puzzle initialization without unexpected console errors | PASS |
+
+#### Regression Testing
+
+- Previous automated tests executed: 249
+- Total automated tests executed: 289
+- Result: PASS
+- PHP and JavaScript syntax validation: PASS
+- Restored backend and frontend API regression: PASS
+
+### Summary
+
+- New automated tests: 40
+- Manual browser tests: 35
+- Database verification tests: 12
+- Documentation and interface checks: 6
+- Total new tests passed: 93
+- Failed: 0
+
+---
+
+## Commit 12 — Known Limitations and Follow-up Work
+
+1. Difficulty uses predefined rules rather than a trained model.
+   Performance weights are 30% time, 30% moves, 20% accuracy,
+   10% hints and 10% undos. Thresholds are not empirically calibrated.
+2. Shuffle steps do not guarantee a longer minimum solution path.
+3. Personalized difficulty requires three completed puzzles.
+4. Guest gameplay retains fixed difficulty and assistance.
+5. Timestamp precision, provisional scoring and page-exit request
+   reliability remain limitations from Commit 11.
+6. Repeated completed attempts at the same puzzle can influence
+   difficulty selection.
+7. All four classifications were tested automatically; browser
+   testing verified the classification from actual gameplay history.
+8. Predictive baseline analysis and reward and social features
+   remain scheduled for later commits.
 
 ---
 
@@ -958,17 +1169,18 @@ difficulty based on player performance.
 | Commit 9 | 30 | 22 | 52 |
 | Commit 10 | 30 | 27 | 57 |
 | Commit 11 | 65 | 48 | 113 |
-| Total | 249 | 192 | 441 |
+| Commit 12 | 40 | 53 | 93 |
+| Total | 289 | 245 | 534 |
 
 ### Current Test Status
 
-- Total unique test cases: 441
-- Automated test cases: 249
-- Manual, setup, API and database checks: 192
-- Tests with reported successful results: 416
-- Frontend automated tests awaiting confirmation: 25
+- Total unique test cases: 534
+- Automated test cases: 289
+- Manual, setup, API and database checks: 245
+- Tests with reported successful results: 534
+- Pending test confirmations: 0
 - Reported failed tests: 0
-- Final restored-backend regression: PENDING
+- Final restored-backend regression: PASS
 
 Repeated regression executions are not counted as new
 unique test cases.
@@ -989,10 +1201,11 @@ php tests/database.test.php &&
 php tests/auth.test.php &&
 php tests/player.test.php &&
 php tests/gameplay.test.php &&
-node tests/gameplay-api.test.js
+node tests/gameplay-api.test.js &&
+php tests/adaptive-difficulty.test.php
 ```
 
-Expected total: 249 automated tests.
+Expected total: 289 automated tests.
 
 Run PHP syntax validation:
 
@@ -1013,22 +1226,17 @@ find assets/js tests -name "*.js" \
 
 ## Next Development Phase
 
-Commit 12 — Adaptive Difficulty Based on Player Performance
+Commit 13 — Leaderboard and Player Statistics
 
 The next phase will implement:
 
-- Retrieval of the three most recent completed games.
-- Exclusion of abandoned gameplay attempts.
-- Analysis of previous completion times.
-- Analysis of move efficiency.
-- Analysis of invalid moves and assistance usage.
-- Performance-based difficulty selection.
-- Difficulty-dependent puzzle generation.
-- Difficulty-dependent assistance allowances.
-- Human-readable difficulty adjustment explanations.
-- Persistent difficulty decisions.
-- Automated and manual adaptive difficulty testing.
+- Database-backed leaderboard rankings.
+- Completed gameplay filtering.
+- Board size and difficulty filters.
+- Rankings by score, completion time and moves.
+- Persistent personal statistics and recent completed games.
+- Player ranking and performance comparisons.
+- Secure leaderboard queries and responsive presentation.
+- Automated, browser and database verification tests.
 
-The adaptive difficulty decision will be made before a
-new puzzle begins and will remain unchanged throughout
-that gameplay session.
+Only server-validated completed sessions qualify for rankings.

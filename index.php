@@ -82,6 +82,16 @@ require_once "includes/header.php";
 
         </div>
 
+        <?php if (isLoggedIn()): ?>
+
+            <p class="muted">
+                Theme and visual mode are selected before
+                starting a puzzle and remain fixed during
+                the active attempt.
+            </p>
+
+        <?php endif; ?>
+
         <hr>
 
         <h2>Assistance</h2>
@@ -110,9 +120,24 @@ require_once "includes/header.php";
             Undo Move
         </button>
 
+        <!-- Assistance allowances depend on gameplay mode. -->
         <p class="assistance-note">
-            Each puzzle currently includes three hints
-            and three undo actions.
+
+            <?php if (isLoggedIn()): ?>
+
+                Your hint and undo allowances depend on
+                the difficulty selected for your puzzle.
+                Easier puzzles provide more assistance,
+                while harder puzzles provide less.
+
+            <?php else: ?>
+
+                Guest puzzles include three hints and
+                three undo actions. Log in to unlock
+                personalized difficulty and assistance.
+
+            <?php endif; ?>
+
         </p>
 
         <hr>
@@ -178,7 +203,10 @@ require_once "includes/header.php";
 
             <div class="stat">
                 <span>Difficulty</span>
-                <strong id="difficulty">Normal</strong>
+                <strong id="difficulty"
+                        data-difficulty="normal">
+                    Normal
+                </strong>
             </div>
 
         </div>
@@ -247,6 +275,26 @@ require_once "includes/header.php";
            role="status"
            aria-live="polite">
             Select Shuffle or New Puzzle to begin.
+        </p>
+
+        <!-- JavaScript updates this explanation using server data. -->
+        <p id="difficulty-reason"
+           class="difficulty-reason muted"
+           role="status"
+           aria-live="polite">
+
+            <?php if (isLoggedIn()): ?>
+
+                Your difficulty will be selected when
+                you start a new puzzle.
+
+            <?php else: ?>
+
+                Guest puzzles use Normal difficulty.
+                Log in to unlock personalized difficulty.
+
+            <?php endif; ?>
+
         </p>
 
         <button id="retry-gameplay-button"
@@ -326,13 +374,51 @@ require_once "includes/header.php";
 
             <?php else: ?>
 
-                Guest progress is temporarily saved in
-                this browser. Log in to save your progress
+                Guest progress is saved locally in
+                this browser when storage is available.
+                Log in to save your future progress
                 to your account.
 
             <?php endif; ?>
 
         </p>
+
+        <hr>
+
+        <!-- Explain how completed games influence future puzzles. -->
+        <h2>Adaptive Play</h2>
+
+        <?php if (isLoggedIn()): ?>
+
+            <p>
+                Complete at least three puzzles to unlock
+                personalized difficulty.
+            </p>
+
+            <p class="muted">
+                Your three most recent completed puzzles
+                determine the difficulty of your next
+                new puzzle.
+            </p>
+
+            <p class="muted">
+                Abandoned attempts do not affect
+                your adaptive difficulty.
+            </p>
+
+        <?php else: ?>
+
+            <p>
+                Create an account to unlock puzzles
+                that adapt to your performance.
+            </p>
+
+            <p class="muted">
+                Guest gameplay remains at Normal
+                difficulty.
+            </p>
+
+        <?php endif; ?>
 
         <hr>
 
@@ -370,18 +456,45 @@ require_once "includes/header.php";
     <h2>How to Play</h2>
 
     <ol>
-        <li>Select your preferred board size and theme.</li>
-        <li>Shuffle the puzzle to begin a new game.</li>
-        <li>Move tiles adjacent to the empty space.</li>
-        <li>Use hints when you need assistance.</li>
-        <li>Undo a move to restore the previous board.</li>
-        <li>Arrange all tiles in the correct order.</li>
-        <li>Complete puzzles to earn rewards.</li>
+        <li>
+            Select your preferred board size,
+            theme and visual mode.
+        </li>
+
+        <li>
+            Select Shuffle or New Puzzle
+            to begin a new game.
+        </li>
+
+        <li>
+            Move tiles adjacent to the empty space.
+        </li>
+
+        <li>
+            Use hints when you need assistance.
+            A suggested tile is highlighted for
+            five seconds.
+        </li>
+
+        <li>
+            Undo a move to restore the previous board.
+        </li>
+
+        <li>
+            Arrange all tiles in the correct order.
+        </li>
+
+        <li>
+            Complete puzzles to improve your
+            performance history.
+        </li>
     </ol>
+
+    <h3>Timer and Gameplay Actions</h3>
 
     <p>
         The timer starts when a puzzle begins and stops
-        when the puzzle is completed.
+        when the puzzle is completed or abandoned.
     </p>
 
     <p>
@@ -390,13 +503,195 @@ require_once "includes/header.php";
     </p>
 
     <p>
-        Resetting or leaving an unfinished puzzle records
-        the current attempt as abandoned when possible.
+        You can move tiles using your mouse or
+        the arrow keys when the puzzle board
+        has keyboard focus.
+    </p>
+
+    <h3>Resetting and Starting New Puzzles</h3>
+
+    <p>
+        Reset restores the original shuffled board
+        and starts a new attempt. Your timer,
+        move counter and assistance usage are reset.
     </p>
 
     <p>
-        Future puzzles will adapt to your performance
-        as you complete more games.
+        For authenticated players, resetting also
+        preserves the original puzzle difficulty,
+        theme and visual mode.
+    </p>
+
+    <p>
+        Shuffle and New Puzzle generate a new
+        solvable puzzle. Changing the board size
+        also starts a new puzzle.
+    </p>
+
+    <p>
+        Resetting, starting another puzzle or leaving
+        an unfinished puzzle records the current
+        attempt as abandoned when possible.
+    </p>
+
+</section>
+
+<!-- Explain the adaptive difficulty rules to the player. -->
+<section class="panel instructions">
+
+    <h2>How Adaptive Difficulty Works</h2>
+
+    <p>
+        Santa's Winter Puzzle Workshop adjusts the
+        difficulty of authenticated gameplay based
+        on previous puzzle-solving performance.
+    </p>
+
+    <p>
+        New players begin at Normal difficulty.
+        After completing at least three puzzles,
+        the system evaluates their three most
+        recent completed attempts.
+    </p>
+
+    <h3>Performance Factors</h3>
+
+    <ul>
+        <li>
+            Completion time relative to board size.
+        </li>
+
+        <li>
+            Move efficiency relative to board size.
+        </li>
+
+        <li>
+            Accuracy based on valid and invalid moves.
+        </li>
+
+        <li>
+            Number of hints used.
+        </li>
+
+        <li>
+            Number of undo actions used.
+        </li>
+    </ul>
+
+    <p>
+        These factors are combined into a performance
+        score between 0 and 100. The average score
+        from the three completed puzzles determines
+        the next new puzzle's difficulty.
+    </p>
+
+    <h3>Difficulty Levels</h3>
+
+    <div style="overflow-x: auto;">
+
+        <table style="width: 100%;
+                      border-collapse: collapse;
+                      text-align: left;">
+
+            <caption>
+                Difficulty levels and assistance allowances
+            </caption>
+
+            <thead>
+
+                <tr>
+                    <th scope="col">Difficulty</th>
+                    <th scope="col">Performance Score</th>
+                    <th scope="col">Hints</th>
+                    <th scope="col">Undos</th>
+                    <th scope="col">Shuffle Multiplier</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <th scope="row">Easy</th>
+                    <td>Below 40</td>
+                    <td>5</td>
+                    <td>5</td>
+                    <td>4</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Normal</th>
+                    <td>40 to below 70</td>
+                    <td>3</td>
+                    <td>3</td>
+                    <td>10</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Hard</th>
+                    <td>70 to below 85</td>
+                    <td>2</td>
+                    <td>2</td>
+                    <td>20</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Expert</th>
+                    <td>85 to 100</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>30</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p>
+        The number of shuffle steps is calculated
+        by multiplying the total number of board
+        positions by the difficulty's shuffle
+        multiplier.
+    </p>
+
+    <p>
+        All puzzles are generated using legal moves
+        to ensure they remain solvable. More shuffle
+        steps generally provide a more mixed board,
+        but they do not guarantee a longer minimum
+        solution path.
+    </p>
+
+    <h3>When Difficulty Changes</h3>
+
+    <p>
+        Difficulty is selected before a new puzzle
+        begins and remains unchanged throughout
+        that attempt.
+    </p>
+
+    <p>
+        Abandoned and unfinished attempts are excluded
+        from the adaptive difficulty calculation.
+        Resetting an existing puzzle preserves its
+        original difficulty instead of calculating
+        a new one.
+    </p>
+
+    <p>
+        Guest players continue to use Normal difficulty
+        with three hints and three undo actions.
+        Personalized difficulty is available to
+        authenticated players.
+    </p>
+
+    <p class="muted">
+        The current adaptive system uses rule-based
+        performance analysis. Its difficulty thresholds
+        are predefined rather than learned from a
+        trained prediction model.
     </p>
 
 </section>

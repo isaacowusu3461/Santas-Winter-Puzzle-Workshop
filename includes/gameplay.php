@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/adaptive-difficulty.php';
 
 // Handle errors that can safely be returned to the player.
 class GameplayException extends RuntimeException
@@ -32,10 +33,6 @@ final class Gameplay
         'combined'
     ];
 
-    private const MAX_HINTS = 3;
-
-    private const MAX_UNDOS = 3;
-
     // Create the solved version of a puzzle.
     public static function createSolvedBoard(int $size): array
     {
@@ -44,7 +41,6 @@ final class Gameplay
         }
 
         $board = range(1, $size * $size - 1);
-
         $board[] = 0;
 
         return $board;
@@ -91,7 +87,6 @@ final class Gameplay
     public static function countInversions(array $board): int
     {
         $inversions = 0;
-
         $length = count($board);
 
         for ($i = 0; $i < $length; $i++) {
@@ -151,7 +146,6 @@ final class Gameplay
         }
 
         $row = intdiv($blank, $size);
-
         $column = $blank % $size;
 
         $moves = [];
@@ -201,7 +195,6 @@ final class Gameplay
         $blank = array_search(0, $board, true);
 
         $board[$blank] = $board[$index];
-
         $board[$index] = 0;
 
         return $board;
@@ -315,7 +308,6 @@ final class Gameplay
         int $size
     ): ?int {
         $bestIndex = null;
-
         $bestDistance = PHP_INT_MAX;
 
         foreach (
@@ -335,9 +327,7 @@ final class Gameplay
             );
 
             if ($distance < $bestDistance) {
-
                 $bestDistance = $distance;
-
                 $bestIndex = $index;
             }
         }
@@ -504,12 +494,27 @@ final class Gameplay
         );
     }
 
+    // Retrieve the assistance settings for an existing session.
+    private static function getSessionSettings(
+        array $session
+    ): array {
+        return AdaptiveDifficulty::getSettings(
+            $session['difficulty'],
+            (int) $session['board_size']
+        );
+    }
+
     // Prepare the public game state expected by JavaScript.
     private static function buildState(
         PDO $connection,
         array $session,
         ?int $hintIndex = null
     ): array {
+        $settings = self::getSessionSettings($session);
+
+        $hintsUsed = (int) $session['hints_used'];
+        $undosUsed = (int) $session['undos_used'];
+
         return [
             'id' => (int) $session['id'],
 
@@ -541,11 +546,23 @@ final class Gameplay
             'invalid_moves' =>
                 (int) $session['invalid_moves'],
 
-            'hints_used' =>
-                (int) $session['hints_used'],
+            'hints_used' => $hintsUsed,
 
-            'undos_used' =>
-                (int) $session['undos_used'],
+            'undos_used' => $undosUsed,
+
+            'max_hints' => $settings['max_hints'],
+
+            'max_undos' => $settings['max_undos'],
+
+            'hints_remaining' => max(
+                0,
+                $settings['max_hints'] - $hintsUsed
+            ),
+
+            'undos_remaining' => max(
+                0,
+                $settings['max_undos'] - $undosUsed
+            ),
 
             'elapsed_ms' =>
                 self::getElapsedMs($session),
@@ -701,6 +718,42 @@ final class Gameplay
                 'Invalid client session identifier.'
             );
         }
+
+        // Validate why the new attempt is being created.
+        $reason = $data['reason'] ?? 'new-game';
+
+        if (
+            !in_array(
+                $reason,
+                ['new-game', 'reset', 'size-change'],
+                true
+            )
+        ) {
+            throw new GameplayException(
+                'Invalid game start reason.'
+            );
+        }
+
+        // A reset must reference an existing server session.
+        if ($reason === 'reset') {
+
+            $resetFrom = $data['reset_from'] ?? null;
+
+            if (
+                !is_int($resetFrom) ||
+                $resetFrom < 1
+            ) {
+                throw new GameplayException(
+                    'Invalid reset session.'
+                );
+            }
+
+        } elseif (isset($data['reset_from'])) {
+
+            throw new GameplayException(
+                'Reset session is only allowed for a reset.'
+            );
+        }
     }
 
     // Create a new authenticated game.
@@ -757,6 +810,26 @@ final class Gameplay
                         );
                     }
 
+                    if (($data['reason'] ?? '') === 'reset') {
+
+                        $original = self::getSession(
+                            $connection,
+                            $userId,
+                            $data['reset_from'],
+                            true
+                        );
+
+                        if (
+                            (int) $existing['puzzle_id']
+                            !== (int) $original['puzzle_id']
+                        ) {
+                            throw new GameplayException(
+                                'Session identifier already used.',
+                                409
+                            );
+                        }
+                    }
+
                     return self::buildState(
                         $connection,
                         $existing
@@ -764,57 +837,125 @@ final class Gameplay
                 }
 
                 $size = $data['board_size'];
-
                 $theme = $data['theme'];
-
                 $visualMode = $data['visual_mode'];
 
-                // Adaptive difficulty will be added in Commit 12.
-                $difficulty = 'normal';
+                $startReason =
+                    $data['reason'] ?? 'new-game';
 
-                $reason =
-                    'Default difficulty for this development phase.';
+                if ($startReason === 'reset') {
 
-                $shuffleSteps = $size * $size * 10;
+                    // Restore the original server-owned puzzle.
+                    $original = self::getSession(
+                        $connection,
+                        $userId,
+                        $data['reset_from'],
+                        true
+                    );
 
-                $board = self::generateBoard(
-                    $size,
-                    $shuffleSteps
-                );
+                    if (
+                        (int) $original['board_size'] !== $size ||
+                        $original['theme'] !== $theme ||
+                        $original['visual_mode'] !== $visualMode
+                    ) {
+                        throw new GameplayException(
+                            'Reset settings must match the original puzzle.'
+                        );
+                    }
 
-                $solution = self::createSolvedBoard(
-                    $size
-                );
+                    $puzzleId =
+                        (int) $original['puzzle_id'];
 
-                self::abandonExistingGames(
-                    $connection,
-                    $userId,
-                    'new-game'
-                );
+                    $difficulty =
+                        $original['difficulty'];
 
-                // Store the server-generated puzzle configuration.
-                self::query(
-                    $connection,
-                    'INSERT INTO puzzle_configurations (
-                        board_size,
-                        theme,
-                        difficulty,
-                        initial_board,
-                        solution_board,
-                        shuffle_steps
-                     ) VALUES (?, ?, ?, ?, ?, ?)',
-                    [
+                    $reason =
+                        $original['difficulty_reason'];
+
+                    $board = self::decodeBoard(
+                        $original['initial_board']
+                    );
+
+                    if (
+                        !self::isSolvable($board, $size) ||
+                        self::isSolved($board, $size)
+                    ) {
+                        throw new GameplayException(
+                            'The original puzzle is unavailable.',
+                            409
+                        );
+                    }
+
+                    // Reset keeps the original difficulty and board.
+                    self::abandonExistingGames(
+                        $connection,
+                        $userId,
+                        'reset'
+                    );
+
+                } else {
+
+                    // Retrieve only the three latest completed games.
+                    $recentGames = self::recentCompleted(
+                        $userId,
+                        3
+                    );
+
+                    // Select the difficulty before generating the board.
+                    $decision = AdaptiveDifficulty::evaluate(
+                        $recentGames,
+                        $size
+                    );
+
+                    $difficulty =
+                        $decision['difficulty'];
+
+                    $reason =
+                        $decision['reason'];
+
+                    $shuffleSteps =
+                        $decision['shuffle_steps'];
+
+                    // Generate a solvable board using adaptive settings.
+                    $board = self::generateBoard(
                         $size,
-                        $theme,
-                        $difficulty,
-                        self::encodeBoard($board),
-                        self::encodeBoard($solution),
                         $shuffleSteps
-                    ]
-                );
+                    );
 
-                $puzzleId = (int)
-                    $connection->lastInsertId();
+                    $solution = self::createSolvedBoard(
+                        $size
+                    );
+
+                    self::abandonExistingGames(
+                        $connection,
+                        $userId,
+                        $startReason
+                    );
+
+                    // Store the server-generated puzzle configuration.
+                    self::query(
+                        $connection,
+                        'INSERT INTO puzzle_configurations (
+                            board_size,
+                            theme,
+                            difficulty,
+                            initial_board,
+                            solution_board,
+                            shuffle_steps
+                         ) VALUES (?, ?, ?, ?, ?, ?)',
+                        [
+                            $size,
+                            $theme,
+                            $difficulty,
+                            self::encodeBoard($board),
+                            self::encodeBoard($solution),
+                            $shuffleSteps
+                        ]
+                    );
+
+                    $puzzleId = (int)
+                        $connection->lastInsertId();
+                }
 
                 // Create the gameplay session.
                 self::query(
@@ -915,9 +1056,7 @@ final class Gameplay
         array $data
     ): array {
         $sessionId = $data['session_id'] ?? null;
-
         $sequence = $data['sequence'] ?? null;
-
         $type = $data['type'] ?? null;
 
         if (
@@ -1033,12 +1172,14 @@ final class Gameplay
 
                 $size = (int) $session['board_size'];
 
+                // Use the difficulty selected when the game started.
+                $settings = self::getSessionSettings(
+                    $session
+                );
+
                 $tileValue = null;
-
                 $fromIndex = null;
-
                 $toIndex = null;
-
                 $hintIndex = null;
 
                 $moves = (int) $session['moves'];
@@ -1099,8 +1240,10 @@ final class Gameplay
 
                     case 'hint':
 
+                        // Enforce the difficulty-specific hint limit.
                         if (
-                            $hintsUsed >= self::MAX_HINTS
+                            $hintsUsed >=
+                            $settings['max_hints']
                         ) {
                             throw new GameplayException(
                                 'No hints remaining.',
@@ -1137,8 +1280,10 @@ final class Gameplay
 
                     case 'undo':
 
+                        // Enforce the difficulty-specific undo limit.
                         if (
-                            $undosUsed >= self::MAX_UNDOS
+                            $undosUsed >=
+                            $settings['max_undos']
                         ) {
                             throw new GameplayException(
                                 'No undo actions remaining.',
@@ -1361,41 +1506,41 @@ final class Gameplay
         int $userId
     ): array {
         $result = Database::query(
-            'SELECT
+            "SELECT
                 COUNT(*) AS games_played,
 
                 COALESCE(SUM(
-                    status = "completed"
+                    status = 'completed'
                 ), 0) AS games_completed,
 
                 COALESCE(SUM(
-                    status = "abandoned"
+                    status = 'abandoned'
                 ), 0) AS games_abandoned,
 
                 MIN(
                     CASE
-                        WHEN status = "completed"
+                        WHEN status = 'completed'
                         THEN elapsed_ms
                     END
                 ) AS best_time,
 
                 AVG(
                     CASE
-                        WHEN status = "completed"
+                        WHEN status = 'completed'
                         THEN elapsed_ms
                     END
                 ) AS average_time,
 
                 AVG(
                     CASE
-                        WHEN status = "completed"
+                        WHEN status = 'completed'
                         THEN moves
                     END
                 ) AS average_moves
 
              FROM game_sessions
              WHERE user_id = ?
-             AND status IN ("completed", "abandoned")',
+             AND status IN ('completed', 'abandoned')",
             [$userId]
         )->fetch();
 
@@ -1440,19 +1585,21 @@ final class Gameplay
         ];
     }
 
-    // Retrieve completed games for future adaptive difficulty.
+    // Retrieve completed games for adaptive difficulty.
     public static function recentCompleted(
         int $userId,
         int $limit = 3
     ): array {
         $limit = max(1, min(20, $limit));
 
+        // Abandoned and unfinished games must not affect difficulty.
         $games = Database::query(
-            'SELECT
+            "SELECT
                 id,
                 board_size,
                 theme,
                 difficulty,
+                status,
                 moves,
                 invalid_moves,
                 hints_used,
@@ -1462,9 +1609,9 @@ final class Gameplay
                 ended_at
              FROM game_sessions
              WHERE user_id = ?
-             AND status = "completed"
+             AND status = 'completed'
              ORDER BY ended_at DESC, id DESC
-             LIMIT ' . $limit,
+             LIMIT " . $limit,
             [$userId]
         )->fetchAll();
 
