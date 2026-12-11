@@ -1,0 +1,618 @@
+/* Leaderboard page layout */
+
+.leaderboard-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+    min-width: 0;
+}
+
+.leaderboard-layout > .panel {
+    min-width: 0;
+}
+
+.leaderboard-layout h2 {
+    margin-top: 0;
+}
+
+.leaderboard-layout .muted {
+    line-height: 1.6;
+}
+
+/* Leaderboard filter controls */
+
+.leaderboard-filter-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: end;
+    margin-top: 20px;
+}
+
+.leaderboard-filter-form .form-group {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.leaderboard-filter-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.leaderboard-filter-form select {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+}
+
+.leaderboard-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    grid-column: 1 / -1;
+    margin-top: 4px;
+}
+
+.leaderboard-filter-actions .button {
+    text-align: center;
+}
+
+/* Notices and filter warnings */
+
+.leaderboard-notice {
+    padding: 14px 16px;
+    margin-top: 16px;
+    border: 1px solid #d5b36b;
+    border-left: 4px solid #b7791f;
+    border-radius: 8px;
+    background: #fff8e7;
+    color: #654710;
+    line-height: 1.6;
+}
+
+/* Competition summary */
+
+.leaderboard-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(150px, 1fr)
+    );
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.leaderboard-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #dce4df;
+    border-radius: 10px;
+    background: #f5f9f6;
+}
+
+.leaderboard-stat span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #526158;
+    line-height: 1.4;
+}
+
+.leaderboard-stat strong {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #174d32;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Personal ranking */
+
+.leaderboard-personal-content {
+    display: grid;
+    grid-template-columns: minmax(140px, 0.7fr)
+        minmax(0, 2fr);
+    gap: 20px;
+    align-items: stretch;
+    margin: 20px 0;
+}
+
+.leaderboard-personal-rank {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px 16px;
+    border: 2px solid #38764f;
+    border-radius: 12px;
+    background: #edf7ef;
+    color: #174d32;
+    text-align: center;
+}
+
+.leaderboard-personal-rank strong {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+.leaderboard-personal-rank span {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.leaderboard-personal-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    min-width: 0;
+}
+
+.leaderboard-personal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Ranking results heading */
+
+.leaderboard-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.leaderboard-results-heading h2 {
+    margin-bottom: 6px;
+}
+
+.leaderboard-results-heading p {
+    margin: 0;
+}
+
+.leaderboard-result-count {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    border: 1px solid #dce4df;
+    border-radius: 8px;
+    background: #f5f9f6;
+    color: #345343;
+}
+
+/* Responsive leaderboard table */
+
+.leaderboard-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid #dce4df;
+    border-radius: 10px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.leaderboard-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.92rem;
+}
+
+.leaderboard-table-caption {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 0.9rem;
+    color: #526158;
+    background: #f5f9f6;
+}
+
+.leaderboard-table thead {
+    background: #24573b;
+    color: #ffffff;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #dce4df;
+    vertical-align: middle;
+}
+
+.leaderboard-table thead th {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.leaderboard-table tbody th {
+    text-align: left;
+    font-weight: normal;
+}
+
+.leaderboard-table tbody tr:nth-child(even) {
+    background: #f7faf8;
+}
+
+.leaderboard-table tbody tr:last-child th,
+.leaderboard-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.leaderboard-table tbody tr:hover {
+    background: #edf4ef;
+}
+
+.leaderboard-table td {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.leaderboard-table-note {
+    margin-top: 14px;
+    font-size: 0.88rem;
+}
+
+/* Player names and usernames */
+
+.leaderboard-player-name {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 150px;
+    max-width: 240px;
+}
+
+.leaderboard-player-name strong {
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+.leaderboard-username {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    color: #637168;
+    overflow-wrap: anywhere;
+    max-width: 240px;
+}
+
+/* Ranking positions */
+
+.leaderboard-rank {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 40px;
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: #edf1ee;
+    color: #34483a;
+    font-weight: 700;
+}
+
+.leaderboard-rank.rank-1 {
+    background: #f8e7a8;
+    color: #6b4c00;
+}
+
+.leaderboard-rank.rank-2 {
+    background: #e4e9ef;
+    color: #39495b;
+}
+
+.leaderboard-rank.rank-3 {
+    background: #f1d8c4;
+    color: #70401f;
+}
+
+/* Current authenticated player */
+
+.leaderboard-table tbody tr.current-player-row {
+    background: #e1f3e5;
+}
+
+.leaderboard-table tbody tr.current-player-row:hover {
+    background: #d4ebd9;
+}
+
+.current-player-row > :first-child {
+    box-shadow: inset 4px 0 0 #38764f;
+}
+
+.current-player-label {
+    display: inline-block;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: #24573b;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.ranking-active-column {
+    font-weight: 700;
+    color: #174d32;
+}
+
+/* Difficulty indicators */
+
+.leaderboard-difficulty {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.difficulty-easy {
+    background: #e0f3e5;
+    color: #205d35;
+}
+
+.difficulty-normal {
+    background: #e3edf9;
+    color: #254f85;
+}
+
+.difficulty-hard {
+    background: #fff0d9;
+    color: #84510e;
+}
+
+.difficulty-expert {
+    background: #f6e1e4;
+    color: #8a263b;
+}
+
+/* Empty and unavailable states */
+
+.leaderboard-empty {
+    text-align: center;
+    padding: 32px 20px;
+}
+
+.leaderboard-empty h2,
+.leaderboard-empty h3 {
+    margin-top: 0;
+}
+
+.leaderboard-empty p {
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.leaderboard-empty .button {
+    margin-top: 12px;
+}
+
+/* Ranking explanation */
+
+.leaderboard-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.leaderboard-rule {
+    padding: 18px;
+    border: 1px solid #dce4df;
+    border-radius: 10px;
+    background: #f5f9f6;
+}
+
+.leaderboard-rule h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.leaderboard-rule p {
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+.leaderboard-rules > p {
+    line-height: 1.7;
+}
+
+/* Keyboard accessibility */
+
+.leaderboard-layout select:focus-visible,
+.leaderboard-layout button:focus-visible,
+.leaderboard-layout a:focus-visible,
+.leaderboard-table-wrapper:focus-visible {
+    outline: 3px solid #38764f;
+    outline-offset: 3px;
+}
+
+/* Night display mode */
+
+body[data-display-mode="night"] .leaderboard-stat,
+body[data-display-mode="night"] .leaderboard-rule,
+body[data-display-mode="night"] .leaderboard-result-count,
+body[data-display-mode="night"] .leaderboard-table-caption {
+    background: #20362c;
+    border-color: #435b4c;
+    color: #e5f0e8;
+}
+
+body[data-display-mode="night"] .leaderboard-stat span {
+    color: #c0d1c4;
+}
+
+body[data-display-mode="night"] .leaderboard-stat strong {
+    color: #b9e6c5;
+}
+
+body[data-display-mode="night"] .leaderboard-personal-rank {
+    background: #203c2b;
+    border-color: #6fa982;
+    color: #c5efd0;
+}
+
+body[data-display-mode="night"] .leaderboard-table-wrapper,
+body[data-display-mode="night"] .leaderboard-table th,
+body[data-display-mode="night"] .leaderboard-table td {
+    border-color: #435b4c;
+}
+
+body[data-display-mode="night"] .leaderboard-table thead {
+    background: #193e2a;
+    color: #ffffff;
+}
+
+body[data-display-mode="night"] .leaderboard-table tbody {
+    color: #e5f0e8;
+}
+
+body[data-display-mode="night"] .leaderboard-table tbody tr {
+    background: #192b23;
+}
+
+body[data-display-mode="night"] .leaderboard-table tbody tr:nth-child(even) {
+    background: #20362c;
+}
+
+body[data-display-mode="night"] .leaderboard-table tbody tr:hover {
+    background: #2b4636;
+}
+
+body[data-display-mode="night"] .leaderboard-table tbody tr.current-player-row {
+    background: #284b35;
+}
+
+body[data-display-mode="night"] .leaderboard-table tbody tr.current-player-row:hover {
+    background: #315b40;
+}
+
+body[data-display-mode="night"] .leaderboard-username {
+    color: #b9cbbf;
+}
+
+body[data-display-mode="night"] .ranking-active-column {
+    color: #b9e6c5;
+}
+
+body[data-display-mode="night"] .leaderboard-notice {
+    background: #44391f;
+    border-color: #9c8143;
+    color: #f6e3b2;
+}
+
+body[data-display-mode="night"] .current-player-label {
+    background: #c0e8ca;
+    color: #174d32;
+}
+
+body[data-display-mode="night"] .leaderboard-layout select:focus-visible,
+body[data-display-mode="night"] .leaderboard-layout button:focus-visible,
+body[data-display-mode="night"] .leaderboard-layout a:focus-visible,
+body[data-display-mode="night"] .leaderboard-table-wrapper:focus-visible {
+    outline-color: #a7dfb7;
+}
+
+/* Tablet layout */
+
+@media (max-width: 800px) {
+
+    .leaderboard-layout {
+        gap: 18px;
+    }
+
+    .leaderboard-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .leaderboard-rules-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .leaderboard-personal-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+
+    .leaderboard-filter-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .leaderboard-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .leaderboard-personal-details {
+        gap: 10px;
+    }
+
+    .leaderboard-stat {
+        padding: 12px;
+    }
+
+    .leaderboard-stat strong {
+        font-size: 1.3rem;
+    }
+
+    .leaderboard-stat span {
+        font-size: 0.8rem;
+    }
+
+    .leaderboard-filter-actions,
+    .leaderboard-personal-actions {
+        flex-direction: column;
+    }
+
+    .leaderboard-filter-actions .button,
+    .leaderboard-personal-actions .button {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .leaderboard-results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .leaderboard-empty {
+        padding: 24px 12px;
+    }
+
+}
+
+/* Respect reduced-motion preferences */
+
+body.reduced-motion .leaderboard-layout *,
+body[data-reduced-motion="true"] .leaderboard-layout * {
+    animation: none !important;
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .leaderboard-layout * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

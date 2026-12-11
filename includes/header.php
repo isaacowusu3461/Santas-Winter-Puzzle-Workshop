@@ -90,6 +90,8 @@ $gameplayContext = [
     <link rel="stylesheet" href="assets/css/auth.css">
     <link rel="stylesheet" href="assets/css/preferences.css">
     <link rel="stylesheet" href="assets/css/gameplay.css">
+    <link rel="stylesheet" href="assets/css/leaderboard.css">
+    <link rel="stylesheet" href="assets/css/player-statistics.css">
 
     <script src="assets/js/player-preferences.js" defer></script>
     <script src="assets/js/main.js" defer></script>

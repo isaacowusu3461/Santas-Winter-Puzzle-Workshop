@@ -10,7 +10,7 @@
 - Project Type: Individual Graduate Project
 - GitHub: https://github.com/isaacowusu3461/Santas-Winter-Puzzle-Workshop
 - Last Updated: December 11, 2026
-- Current Development Stage: Commit 12
+- Current Development Stage: Commit 13
 
 ## Testing Environment
 
@@ -1154,6 +1154,145 @@ remain fixed during active gameplay.
 
 ---
 
+## Commit 13 — Leaderboard and Player Statistics
+
+### Phase 13.1 — Leaderboard Backend
+
+- Automated suite: `php tests/leaderboard.test.php`
+- Coverage: filter validation, ranking order and tie-breakers, one best attempt per player, completed-session eligibility, active accounts, category filtering, limits, summaries, personal rank, privacy and time formatting.
+- Reported result: 54/54 PASS
+- PHP syntax validation: PASS
+
+### Phase 13.2 — Detailed Player Statistics
+
+- Automated suite: `php tests/player-statistics.test.php`
+- Coverage: overall activity, personal records, completion rate, accuracy, assistance usage, difficulty and board size breakdowns, recent history, empty accounts and account isolation.
+- Reported result: 61/61 PASS
+- PHP syntax validation: PASS
+
+### Phase 13.3 — Leaderboard Interface
+
+| Test group | Passed | Result |
+|---|---:|---|
+| Leaderboard interface | 20 | PASS |
+| Leaderboard API | 10 | PASS |
+
+PHP syntax and backend regression checks also passed. Individual test descriptions for this phase and Phase 13.2 are recorded here at suite level rather than reconstructed from unavailable test source.
+
+### Phase 13.4 — Player Profile Integration
+
+#### Manual Browser Tests
+
+| ID | Test | Result |
+|---|---|---|
+| M1 | Profile loads without PHP errors | PASS |
+| M2 | Account information, biography and avatar | PASS |
+| M3 | Edit Profile works | PASS |
+| M4 | Level, XP, gifts and magic balances | PASS |
+| M5 | Preferences and Edit Preferences | PASS |
+| M6 | Story, achievements and friends sections | PASS |
+| M7 | Finished gameplay count | PASS |
+| M8 | Completed and abandoned counts | PASS |
+| M9 | Completion rate and progress indicator | PASS |
+| M10 | Valid and invalid moves and accuracy | PASS |
+| M11 | Best and average completion times | PASS |
+| M12 | Best and average scores | PASS |
+| M13 | Fewest and average moves | PASS |
+| M14 | Assistance usage and total play time | PASS |
+| M15 | All four difficulty categories | PASS |
+| M16 | Difficulty counts, rates and records | PASS |
+| M17 | All five board sizes | PASS |
+| M18 | Board size counts and records | PASS |
+| M19 | Unused categories show missing records | PASS |
+| M20 | Completed history limited to ten | PASS |
+| M21 | Newest-first history | PASS |
+| M22 | History details and adaptive explanation | PASS |
+| M23 | Ranking links use correct filters | PASS |
+| M24 | Fresh account empty state | PASS |
+| M25 | Account isolation | PASS |
+| M26 | Active attempt excluded from statistics | PASS |
+| M27 | Guest redirected to login | PASS |
+| M28 | Mobile layout and table scrolling | PASS |
+| M29 | Night mode readability | PASS |
+| M30 | Keyboard focus, expandable details and console | PASS |
+
+- Passed: 30
+- Failed: 0
+
+#### Player Statistics API Tests
+
+| ID | Test | Result |
+|---|---|---|
+| API1 | Unauthenticated access rejected | PASS |
+| API2 | Complete authenticated report | PASS |
+| API3 | Overall statistics | PASS |
+| API4 | Difficulty breakdown | PASS |
+| API5 | Board size breakdown | PASS |
+| API6 | Recent history limit | PASS |
+| API7 | Invalid action rejected | PASS |
+| API8 | Invalid history limit rejected | PASS |
+| API9 | Player identifier rejection and response privacy | PASS |
+| API10 | Unsupported HTTP method rejected | PASS |
+
+- Passed: 10
+- Failed: 0
+
+- Backend regression executions: 255, reported PASS
+- PHP syntax validation: PASS
+
+### Phase 13.5 — Database Verification and Final Regression
+
+#### Database Verification Tests
+
+| ID | Test | Result |
+|---|---|---|
+| DB1 | Test player identification | PASS |
+| DB2 | Gameplay session counts | PASS |
+| DB3 | Overall completion rate | PASS |
+| DB4 | Personal completion times | PASS |
+| DB5 | Personal scores | PASS |
+| DB6 | Personal move records | PASS |
+| DB7 | Move accuracy | PASS |
+| DB8 | Assistance usage and total play time | PASS |
+| DB9 | Performance by difficulty | PASS |
+| DB10 | Performance by board size | PASS |
+| DB11 | Recent completed gameplay history | PASS |
+| DB12 | Leaderboard summary | PASS |
+| DB13 | Highest score rankings | PASS |
+| DB14 | Fastest time rankings | PASS |
+| DB15 | Fewest moves rankings | PASS |
+
+- Passed: 15
+- Failed: 0
+
+#### Final Regression
+
+- Complete automated regression: 404/404 PASS
+- PHP syntax validation: PASS
+- JavaScript syntax validation: PASS
+- Git whitespace validation: PASS
+
+### Summary
+
+- New automated tests: 115
+- Manual browser tests: 50
+- API tests: 20
+- Database verification tests: 15
+- Total new tests passed: 200
+- Failed: 0
+- Pending: 0
+
+## Commit 13 — Known Limitations and Follow-up Work
+
+1. Overall records combine board sizes and difficulty levels; filtered comparisons are more meaningful.
+2. Scoring remains provisional and timestamp precision remains limited.
+3. Statistics and ranking reports use multiple queries, so concurrent updates may briefly affect consistency.
+4. Active attempts and guest gameplay are excluded from finished online statistics.
+5. Rewards, magic resources, story progression and social features remain scheduled for later commits.
+6. Results reflect the developer's reported local test executions, not an independent rerun.
+
+---
+
 ## Overall Testing Summary
 
 | Commit | Automated | Manual / Setup / API | Total |
@@ -1170,14 +1309,15 @@ remain fixed during active gameplay.
 | Commit 10 | 30 | 27 | 57 |
 | Commit 11 | 65 | 48 | 113 |
 | Commit 12 | 40 | 53 | 93 |
-| Total | 289 | 245 | 534 |
+| Commit 13 | 115 | 85 | 200 |
+| Total | 404 | 330 | 734 |
 
 ### Current Test Status
 
-- Total unique test cases: 534
-- Automated test cases: 289
-- Manual, setup, API and database checks: 245
-- Tests with reported successful results: 534
+- Total unique test cases: 734
+- Automated test cases: 404
+- Manual, setup, API and database checks: 330
+- Tests with reported successful results: 734
 - Pending test confirmations: 0
 - Reported failed tests: 0
 - Final restored-backend regression: PASS
@@ -1202,10 +1342,12 @@ php tests/auth.test.php &&
 php tests/player.test.php &&
 php tests/gameplay.test.php &&
 node tests/gameplay-api.test.js &&
-php tests/adaptive-difficulty.test.php
+php tests/adaptive-difficulty.test.php &&
+php tests/leaderboard.test.php &&
+php tests/player-statistics.test.php
 ```
 
-Expected total: 289 automated tests.
+Expected total: 404 automated tests.
 
 Run PHP syntax validation:
 
@@ -1226,17 +1368,9 @@ find assets/js tests -name "*.js" \
 
 ## Next Development Phase
 
-Commit 13 — Leaderboard and Player Statistics
+Commit 14 — Advanced Festive Themes and Customization
 
-The next phase will implement:
-
-- Database-backed leaderboard rankings.
-- Completed gameplay filtering.
-- Board size and difficulty filters.
-- Rankings by score, completion time and moves.
-- Persistent personal statistics and recent completed games.
-- Player ranking and performance comparisons.
-- Secure leaderboard queries and responsive presentation.
-- Automated, browser and database verification tests.
-
-Only server-validated completed sessions qualify for rankings.
+- Expand festive theme customization and transitions.
+- Preserve saved player preferences and puzzle readability.
+- Verify responsive layouts, reduced motion and performance.
+- Add automated and browser verification tests.
