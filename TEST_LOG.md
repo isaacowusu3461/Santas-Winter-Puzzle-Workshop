@@ -1,660 +1,1034 @@
-# Project 3 - Test Log
 
-## Santa's Winter Puzzle Workshop
+# Santa's Winter Puzzle Workshop — Test Log
 
-Student: Isaac Owusu
+## Project Information
 
-Course: CSC 6370 - Web Programming
+- Student: Isaac Owusu
+- Course: CSC 6370 — Web Programming
+- Semester: Fall 2026
+- Project: Santa's Winter Puzzle Workshop
+- Project Type: Individual Graduate Project
+- GitHub: https://github.com/isaacowusu3461/Santas-Winter-Puzzle-Workshop
+- Last Updated: December 11, 2026
+- Current Development Stage: Commit 11
 
-Academic Track: Graduate
+## Testing Environment
 
-Project Version: Santa's Workshop (Adaptive Play)
-
-Team: Individual Project
+- Operating System: macOS
+- Development Environment: Visual Studio Code
+- Frontend: HTML, CSS, JavaScript
+- Backend: PHP
+- Database: MySQL
+- Database Name: santa_workshop
+- Local Development Server: PHP built-in development server
+- Version Control: Git and GitHub
+- Automated Testing: JavaScript and PHP test scripts
+- Manual Testing: Browser testing and database verification
 
 ## Testing Approach
 
-Each feature is tested after implementation.
-Test results are recorded before moving to the
-next development phase.
+The project is developed incrementally. Each development
+phase introduces a specific feature and includes automated
+or manual tests to verify its functionality.
 
-## Commit 1 - Initial Project Setup
+Regression tests are performed to ensure that new features
+do not break previously implemented functionality.
 
-| Test | Description | Result |
+Database tests use temporary records where possible.
+Temporary automated test accounts and associated gameplay
+records are removed after testing.
+
+PASS indicates a confirmed successful test.
+PENDING indicates a test that still requires confirmation.
+
+---
+
+## Commit 1 — Initial Project Setup
+
+### Objective
+
+Establish the project structure, shared PHP components,
+navigation, development environment, and Git repository.
+
+### Setup and Manual Tests
+
+| ID | Test | Result |
 |---|---|---|
-| T1 | GitHub repository created successfully | PASS |
-| T2 | Local project directory created | PASS |
-| T3 | Required folders and files created | PASS |
-| T4 | PHP installed and working | PASS |
-| T5 | Initial Git commit created | PASS |
-| T6 | Initial commit pushed to GitHub | PASS |
+| T1 | Project directory structure created | PASS |
+| T2 | PHP development server starts successfully | PASS |
+| T3 | Home page loads correctly | PASS |
+| T4 | Shared header and footer load | PASS |
+| T5 | Navigation links work correctly | PASS |
+| T6 | Git repository and GitHub connection work | PASS |
 
-Total: 6/6 passed.
+### Summary
 
-## Commit 2 - Website Layout and Navigation
+- Setup and manual tests: 6
+- Passed: 6
+- Failed: 0
 
-| Test | Description | Result |
-|---|---|---|
-| T1 | Home page displays all required interface sections | PASS |
-| T2 | Login page displays email and password fields | PASS |
-| T3 | Registration page displays all required fields | PASS |
-| T4 | Leaderboard displays filters and rankings table | PASS |
-| T5 | Profile displays all planned feature sections | PASS |
-| T6 | Navigation works and highlights the current page | PASS |
-| T7 | Responsive layout and mobile navigation work | PASS |
-| T8 | Keyboard navigation and reduced motion work | PASS |
-| T9 | PHP syntax checks and JavaScript console checks pass | PASS |
+---
 
-Total: 9/9 passed.
+## Commit 2 — Responsive Workshop Layout
 
-## Commit 3 - Puzzle Engine and Legal Tile Movement
+### Objective
 
-### Automated Tests
-
-| Test | Description | Result |
-|---|---|---|
-| T1 | Default 4x4 board is valid | PASS |
-| T2 | Unsupported board sizes are rejected | PASS |
-| T3 | Legal move completes the puzzle | PASS |
-| T4 | Illegal move does not change the board | PASS |
-| T5 | Diagonal movement is rejected | PASS |
-| T6 | Row wrapping is rejected | PASS |
-| T7 | Invalid tile indices are rejected | PASS |
-| T8 | Invalid board configurations are rejected | PASS |
-| T9 | Unsolvable 4x4 board is rejected | PASS |
-| T10 | Unsolvable 3x3 board is rejected | PASS |
-| T11 | All supported board sizes generate solvable puzzles | PASS |
-| T12 | Reset restores the original puzzle | PASS |
-| T13 | Completed puzzles reject further moves | PASS |
-| T14 | Game state returns an independent board copy | PASS |
-| T15 | Legal moves preserve the puzzle invariant | PASS |
-
-Automated tests: 15/15 passed.
-
-A total of 500 shuffled puzzle configurations were
-verified across the five supported board sizes.
-
-### Manual Browser Tests
-
-| Test | Description | Result |
-|---|---|---|
-| B1 | Default 4x4 puzzle board displays correctly | PASS |
-| B2 | Shuffle generates a new puzzle | PASS |
-| B3 | Legal moves update the board and move counter | PASS |
-| B4 | Illegal moves are rejected | PASS |
-| B5 | Reset restores the original puzzle | PASS |
-| B6 | New Puzzle generates another puzzle | PASS |
-| B7 | All five board sizes display correctly | PASS |
-| B8 | Keyboard arrow controls work | PASS |
-| B9 | Browser console contains no JavaScript errors | PASS |
-
-Manual browser tests: 9/9 passed.
-
-Total: 24/24 passed.
-
-## Commit 4 - Timer and Game Session Management
-
-### Automated Tests
-
-| Test | Description | Result |
-|---|---|---|
-| T1 | Initial session state is ready | PASS |
-| T2 | New session starts correctly | PASS |
-| T3 | Timer measures elapsed time correctly | PASS |
-| T4 | Timer formatting is correct | PASS |
-| T5 | Valid moves are recorded | PASS |
-| T6 | Invalid moves are counted separately | PASS |
-| T7 | Assistance usage is tracked | PASS |
-| T8 | Completion stops the timer | PASS |
-| T9 | Abandoned games are recorded correctly | PASS |
-| T10 | New games close unfinished sessions | PASS |
-| T11 | Reset clears time and move counts | PASS |
-| T12 | Completed sessions cannot be saved twice | PASS |
-| T13 | Inactive sessions reject actions | PASS |
-| T14 | Session history survives manager recreation | PASS |
-| T15 | Corrupted history is handled safely | PASS |
-| T16 | Abandoned fourth game is excluded | PASS |
-| T17 | Performance statistics are calculated correctly | PASS |
-| T18 | Solving a puzzle completes its game session | PASS |
-| T19 | Session history returns independent copies | PASS |
-| T20 | Storage failures do not stop gameplay | PASS |
-
-Automated tests: 20/20 passed.
-
-### Manual Browser Tests
-
-| Test | Description | Result |
-|---|---|---|
-| B1 | Initial timer and Ready status display correctly | PASS |
-| B2 | Timer starts when a puzzle begins | PASS |
-| B3 | Legal and illegal moves are tracked correctly | PASS |
-| B4 | Reset abandons the old session and starts a new one | PASS |
-| B5 | New Puzzle closes the previous session | PASS |
-| B6 | Board size changes start a new session | PASS |
-| B7 | Game history survives page refreshes | PASS |
-| B8 | Navigation records unfinished games as abandoned | PASS |
-| B9 | Timer remains accurate in background tabs | PASS |
-| B10 | PHP syntax and browser console checks pass | PASS |
-
-Manual browser tests: 10/10 passed.
-
-### Regression Testing
-
-All 15 previous puzzle engine tests passed again.
-
-Total new tests: 30/30 passed.
-
-### Architecture Anchor Evidence
-
-Three completed sessions were recorded during
-automated testing. A fourth abandoned session was
-excluded from the recent completed game history.
-
-The completed game average remained unchanged
-after the abandoned attempt.
-
-This verifies the completed-session filtering
-required for the upcoming adaptive difficulty system.
-
-## Commit 5 - Hints and Undo Functionality
-
-### Automated Tests
-
-| Test | Description | Result |
-|---|---|---|
-| T1 | Initial assistance allowances are correct | PASS |
-| T2 | Inactive puzzles reject assistance | PASS |
-| T3 | Solved board has zero Manhattan distance | PASS |
-| T4 | Near-solved board has Manhattan distance one | PASS |
-| T5 | Hint identifies the solving move | PASS |
-| T6 | Hint does not modify the puzzle | PASS |
-| T7 | Hint usage is recorded correctly | PASS |
-| T8 | Hint limit is enforced | PASS |
-| T9 | Hints are legal for every board size | PASS |
-| T10 | Hint selects the best legal heuristic move | PASS |
-| T11 | Undo requires a previous move | PASS |
-| T12 | Undo restores the previous puzzle state | PASS |
-| T13 | Undo preserves cumulative move counts | PASS |
-| T14 | Undo updates session state correctly | PASS |
-| T15 | Undo limit is enforced | PASS |
-| T16 | Assistance preserves elapsed time | PASS |
-| T17 | Completed puzzles disable assistance | PASS |
-| T18 | New attempts reset assistance allowances | PASS |
-| T19 | Successful moves clear previous hints | PASS |
-| T20 | Completed history preserves assistance usage | PASS |
-
-Automated tests: 20/20 passed.
-
-Hint recommendations were also verified across
-100 randomly generated puzzles covering all five
-supported board sizes.
-
-### Manual Browser Tests
-
-| Test | Description | Result |
-|---|---|---|
-| B1 | Initial assistance buttons and counters are correct | PASS |
-| B2 | Hint highlights a legal tile | PASS |
-| B3 | Hint counters update without changing the board | PASS |
-| B4 | Hint limit disables the hint button | PASS |
-| B5 | Legal movement removes the previous highlight | PASS |
-| B6 | Undo restores the previous board | PASS |
-| B7 | Undo counters and limits work correctly | PASS |
-| B8 | Assistance preserves the timer and move count | PASS |
-| B9 | Reset and New Puzzle restore assistance allowances | PASS |
-| B10 | Hints work across all five board sizes | PASS |
-| B11 | Reduced motion disables hint animation | PASS |
-| B12 | Assistance usage persists in session history | PASS |
-| B13 | PHP syntax and browser console checks pass | PASS |
-
-Manual browser tests: 13/13 passed.
-
-### Regression Testing
-
-All 15 puzzle engine tests and all 20 game session
-tests passed again.
-
-Total regression tests: 35/35 passed.
-
-Total new tests: 33/33 passed.
-
-### Implementation Notes
-
-Hints use Manhattan distance to recommend a legal
-move without automatically changing the puzzle.
-
-Undo restores the previous board while preserving
-the cumulative successful move count.
-
-Each attempt currently allows three hints and
-three undo actions.
-
-Assistance usage is recorded in game session
-history for future adaptive difficulty calculations.
-
-## Commit 6 - Festive Image Tiles and Visual Modes
-
-### Automated Tests
-
-| Test | Description | Result |
-|---|---|---|
-| T1 | Default visual preferences are correct | PASS |
-| T2 | All three festive themes are supported | PASS |
-| T3 | Invalid themes are rejected | PASS |
-| T4 | All visual modes are supported | PASS |
-| T5 | Invalid visual modes are rejected | PASS |
-| T6 | All local theme assets exist | PASS |
-| T7 | First tile uses the top-left image section | PASS |
-| T8 | Top-right tile uses the correct image section | PASS |
-| T9 | Final numbered tile uses the correct image section | PASS |
-| T10 | Image scaling supports every board size | PASS |
-| T11 | Every tile has valid image coordinates | PASS |
-| T12 | Invalid tile values are rejected | PASS |
-| T13 | Unsupported board sizes are rejected | PASS |
-| T14 | Numbers mode hides image portions | PASS |
-| T15 | Image mode hides visible numbers | PASS |
-| T16 | Combined mode displays images and numbers | PASS |
-| T17 | Visual preferences survive recreation | PASS |
-| T18 | Corrupted preferences are handled safely | PASS |
-| T19 | Visual settings work without storage | PASS |
-| T20 | Visual changes preserve puzzle state | PASS |
-
-Automated tests: 20/20 passed.
-
-### Manual Browser Tests
-
-| Test | Description | Result |
-|---|---|---|
-| B1 | Default visual mode displays correctly | PASS |
-| B2 | Santa's Workshop image displays correctly | PASS |
-| B3 | Christmas Village theme displays correctly | PASS |
-| B4 | Winter Wonderland theme displays correctly | PASS |
-| B5 | Combined mode displays images and numbers | PASS |
-| B6 | Image-only mode hides visible numbers | PASS |
-| B7 | Numbers-only mode removes image portions | PASS |
-| B8 | Image portions move with their corresponding tiles | PASS |
-| B9 | Visual changes preserve board, timer and moves | PASS |
-| B10 | Images scale across all five board sizes | PASS |
-| B11 | Hints and undo work with image tiles | PASS |
-| B12 | Visual preferences survive page refreshes | PASS |
-| B13 | Images display correctly on narrow screens | PASS |
-| B14 | Reduced motion disables theme transitions | PASS |
-| B15 | Missing images trigger numbers-only fallback | PASS |
-| B16 | PHP and JavaScript syntax checks pass | PASS |
-
-Manual browser tests: 16/16 passed.
-
-### Regression Testing
-
-Puzzle engine: 15/15 passed.
-Game session: 20/20 passed.
-Puzzle assistance: 20/20 passed.
-
-Total regression tests: 55/55 passed.
-
-Total new tests: 36/36 passed.
-
-### Issues Encountered and Resolved
-
-During initial regression testing, the assistance
-test file could not be located. One or more SVG
-assets were also empty, causing the local asset
-validation test to fail.
-
-The required files were corrected and all automated
-and manual tests subsequently passed.
-
-### Implementation Notes
-
-Three original festive SVG illustrations are stored
-locally within the project.
-
-CSS background positioning assigns image sections
-according to each tile's correct position.
-
-The visual controller updates tile presentation
-without modifying the underlying puzzle state.
-
-Theme and visual mode preferences are saved using
-local storage.
-
-## Commit 7 - Audio and Victory Animations
-
-### Automated Tests
-
-| Test | Description | Result |
-|---|---|---|
-| T1 | Default audio settings are correct | PASS |
-| T2 | Initial music tempo is calm | PASS |
-| T3 | Music intensifies after 30 seconds | PASS |
-| T4 | Music intensifies after 60 seconds | PASS |
-| T5 | Music reaches maximum tempo after 120 seconds | PASS |
-| T6 | Invalid elapsed time uses the default tempo | PASS |
-| T7 | Music intensity labels are correct | PASS |
-| T8 | Valid volume settings are accepted | PASS |
-| T9 | Invalid volume settings are rejected | PASS |
-| T10 | All required sound effects are supported | PASS |
-| T11 | Invalid sound effects are rejected | PASS |
-| T12 | Audio cannot play before initialization | PASS |
-| T13 | Audio initialization resumes the context | PASS |
-| T14 | Unsupported audio does not crash the game | PASS |
-| T15 | Sound and volume preferences persist | PASS |
-| T16 | Music remains disabled after recreation | PASS |
-| T17 | Corrupted audio preferences are handled safely | PASS |
-| T18 | Audio works when storage is unavailable | PASS |
-| T19 | Background music starts and stops correctly | PASS |
-| T20 | Disabled sound effects do not play | PASS |
-| T21 | Victory effect schedules the correct notes | PASS |
-| T22 | Volume changes update both audio channels | PASS |
-| T23 | Music tempo updates without restarting audio | PASS |
-| T24 | Shutdown stops music and sound effects | PASS |
-
-Automated tests: 24/24 passed.
-
-### Manual Browser Tests
-
-| Test | Description | Result |
-|---|---|---|
-| B1 | Audio does not autoplay after page refresh | PASS |
-| B2 | Background music plays after user interaction | PASS |
-| B3 | Disabling music immediately stops playback | PASS |
-| B4 | Volume control adjusts audio correctly | PASS |
-| B5 | Legal moves produce the correct sound | PASS |
-| B6 | Illegal moves produce the error sound | PASS |
-| B7 | Hints produce a magical chime | PASS |
-| B8 | Undo produces a descending chime | PASS |
-| B9 | Sound effects can be disabled | PASS |
-| B10 | Music intensity increases during gameplay | PASS |
-| B11 | Tiles animate smoothly during movement | PASS |
-| B12 | Tile animations work with image modes | PASS |
-| B13 | Victory melody, confetti and completion panel work | PASS |
-| B14 | Background music stops when a puzzle is completed | PASS |
-| B15 | Starting another puzzle clears the celebration | PASS |
-| B16 | Reduced motion disables movement and confetti | PASS |
-| B17 | Audio preferences persist without music autoplay | PASS |
-| B18 | Navigation stops active game audio | PASS |
-| B19 | PHP and JavaScript syntax checks pass | PASS |
-
-Manual browser tests: 19/19 passed.
-
-### Regression Testing
-
-Puzzle engine: 15/15 passed.
-Game session: 20/20 passed.
-Puzzle assistance: 20/20 passed.
-Puzzle visuals: 20/20 passed.
-
-Total regression tests: 75/75 passed.
-
-Total new tests: 43/43 passed.
-
-### Issues Encountered and Resolved
-
-An unexpected closing parenthesis initially caused
-a JavaScript syntax error in effects-controller.js.
-
-The issue was resolved before final browser testing.
-
-### Implementation Notes
-
-The Web Audio API generates an original festive
-melody and six different sound effects.
-
-Background music increases in tempo according to
-the elapsed game time.
-
-Audio requires user interaction before playback.
-
-Tile movement animations use the Web Animations API.
-
-Victory celebrations include a completion panel,
-victory melody and temporary confetti animation.
-
-Reduced motion preferences disable movement
-animations while preserving completion feedback.
-
-The near-solved architecture anchor board was
-used to verify the victory completion boundary.
-
-## Commit 8 - MySQL Database Schema and PHP Connection
-
-### Automated Database Tests
-
-| Test | Description | Result |
-|---|---|---|
-| T1 | PDO MySQL driver is available | PASS |
-| T2 | Database connection succeeds | PASS |
-| T3 | PDO connection is reused | PASS |
-| T4 | Native prepared statements are enabled | PASS |
-| T5 | Database connection uses utf8mb4 | PASS |
-| T6 | All 17 required tables exist | PASS |
-| T7 | Initial achievements exist | PASS |
-| T8 | Initial story chapters exist | PASS |
-| T9 | Story branching choices are stored | PASS |
-| T10 | User records can be created | PASS |
-| T11 | Duplicate emails are rejected | PASS |
-| T12 | Duplicate usernames are rejected | PASS |
-| T13 | Player profiles can be created | PASS |
-| T14 | Default player preferences are correct | PASS |
-| T15 | Invalid profile references are rejected | PASS |
-| T16 | Puzzle configurations can be stored | PASS |
-| T17 | Unsupported board sizes are rejected | PASS |
-| T18 | Abandoned games are excluded from completed history | PASS |
-| T19 | Prepared statements treat SQL input as data | PASS |
-| T20 | Failed transactions are rolled back | PASS |
-| T21 | Deleting a user removes the related profile | PASS |
-| T22 | Duplicate achievements are rejected | PASS |
-| T23 | Duplicate gift transactions are rejected | PASS |
-| T24 | Collaborative games have a state version | PASS |
-| T25 | Predictions and baseline values can be stored | PASS |
-
-Automated database tests: 25/25 passed.
+Create the main workshop interface and ensure that the
+application works across different screen sizes.
 
 ### Manual Tests
 
-| Test | Description | Result |
+| ID | Test | Result |
 |---|---|---|
-| B1 | MySQL installation and service verified | PASS |
-| B2 | All 17 database tables exist | PASS |
-| B3 | Eight achievements and four story chapters exist | PASS |
-| B4 | Application uses a restricted database account | PASS |
-| B5 | Health endpoint returns HTTP 200 | PASS |
-| B6 | Unsupported HTTP method returns HTTP 405 | PASS |
-| B7 | Database failure returns HTTP 503 | PASS |
-| B8 | Database connection recovers after restart | PASS |
-| B9 | Repeated imports do not duplicate seed data | PASS |
-| B10 | Private database credentials are excluded from Git | PASS |
-| B11 | Temporary database test records are cleaned up | PASS |
-| B12 | Existing frontend gameplay remains functional | PASS |
-| B13 | PHP syntax checks pass | PASS |
+| T1 | Desktop layout displays correctly | PASS |
+| T2 | Tablet layout displays correctly | PASS |
+| T3 | Mobile layout displays correctly | PASS |
+| T4 | Mobile navigation opens and closes | PASS |
+| T5 | Navigation identifies the active page | PASS |
+| T6 | Puzzle settings panel displays correctly | PASS |
+| T7 | Puzzle board and progress panel display correctly | PASS |
+| T8 | Keyboard navigation and focus indicators work | PASS |
+| T9 | Reduced-motion setting works | PASS |
 
-Manual tests: 13/13 passed.
+### Summary
+
+- Manual tests: 9
+- Passed: 9
+- Failed: 0
+
+---
+
+## Commit 3 — Sliding Puzzle Engine
+
+### Objective
+
+Implement the sliding puzzle engine with supported board
+sizes, legal moves, solvable shuffling, and completion
+detection.
+
+### Automated Test File
+
+tests/puzzle-engine.test.js
+
+### Automated Tests
+
+| ID | Test | Result |
+|---|---|---|
+| T1 | Default 4x4 board initialization | PASS |
+| T2 | Supported board sizes | PASS |
+| T3 | Unsupported board size rejection | PASS |
+| T4 | Correct solved board generation | PASS |
+| T5 | Valid board detection | PASS |
+| T6 | Invalid board detection | PASS |
+| T7 | Empty tile position detection | PASS |
+| T8 | Legal move detection | PASS |
+| T9 | Illegal move rejection | PASS |
+| T10 | Correct tile movement | PASS |
+| T11 | Move counter accuracy | PASS |
+| T12 | Puzzle completion detection | PASS |
+| T13 | Solvability verification | PASS |
+| T14 | Solvable shuffle generation | PASS |
+| T15 | Puzzle reset behavior | PASS |
+
+### Manual Tests
+
+| ID | Test | Result |
+|---|---|---|
+| M1 | Default board displays correctly | PASS |
+| M2 | All five board sizes display correctly | PASS |
+| M3 | Shuffle generates a playable puzzle | PASS |
+| M4 | Adjacent tiles move correctly | PASS |
+| M5 | Nonadjacent tiles cannot move | PASS |
+| M6 | Movable tiles are highlighted | PASS |
+| M7 | Keyboard controls work | PASS |
+| M8 | Reset restores the initial puzzle | PASS |
+| M9 | Puzzle completion is recognized | PASS |
+
+### Summary
+
+- Automated tests: 15
+- Manual tests: 9
+- Total passed: 24
+- Failed: 0
+
+---
+
+## Commit 4 — Game Timer and Session Management
+
+### Objective
+
+Implement gameplay timing, session lifecycle management,
+local gameplay history, and player statistics.
+
+### Automated Test File
+
+tests/game-session.test.js
+
+### Automated Tests
+
+| ID | Test | Result |
+|---|---|---|
+| T1 | Session initialization | PASS |
+| T2 | Unique session identifier generation | PASS |
+| T3 | Initial session metadata | PASS |
+| T4 | Timer starts correctly | PASS |
+| T5 | Elapsed time calculation | PASS |
+| T6 | Timer formatting | PASS |
+| T7 | Move recording | PASS |
+| T8 | Invalid move recording | PASS |
+| T9 | Hint recording | PASS |
+| T10 | Undo recording | PASS |
+| T11 | Completed session recording | PASS |
+| T12 | Abandoned session recording | PASS |
+| T13 | Timer stops after completion | PASS |
+| T14 | Timer stops after abandonment | PASS |
+| T15 | Duplicate completion prevention | PASS |
+| T16 | Previous session abandonment | PASS |
+| T17 | Local history persistence | PASS |
+| T18 | Invalid stored history handling | PASS |
+| T19 | Player statistics calculation | PASS |
+| T20 | Recent completed session filtering | PASS |
+
+### Manual Tests
+
+| ID | Test | Result |
+|---|---|---|
+| M1 | Timer starts when gameplay begins | PASS |
+| M2 | Timer updates during gameplay | PASS |
+| M3 | Move counter updates correctly | PASS |
+| M4 | Invalid moves preserve the board | PASS |
+| M5 | Completed game stops the timer | PASS |
+| M6 | Reset records an abandoned attempt | PASS |
+| M7 | New puzzle records the previous attempt | PASS |
+| M8 | Leaving the page records abandonment | PASS |
+| M9 | Local gameplay history survives refresh | PASS |
+| M10 | Player statistics update correctly | PASS |
+
+### Summary
+
+- Automated tests: 20
+- Manual tests: 10
+- Total passed: 30
+- Failed: 0
+
+---
+
+## Commit 5 — Puzzle Assistance and Undo
+
+### Objective
+
+Implement puzzle hints, undo functionality, assistance
+limits, and assistance tracking.
+
+### Automated Test File
+
+tests/puzzle-assistance.test.js
+
+### Automated Tests
+
+| ID | Test | Result |
+|---|---|---|
+| T1 | Assistance initialization | PASS |
+| T2 | Default hint allowance | PASS |
+| T3 | Default undo allowance | PASS |
+| T4 | Custom assistance limits | PASS |
+| T5 | Manhattan distance calculation | PASS |
+| T6 | Solved board distance calculation | PASS |
+| T7 | Legal hint generation | PASS |
+| T8 | Hint selection near completion | PASS |
+| T9 | Hint usage recording | PASS |
+| T10 | Hint allowance decreases | PASS |
+| T11 | Hint limit enforcement | PASS |
+| T12 | Hint rejection before gameplay | PASS |
+| T13 | Undo restores previous board | PASS |
+| T14 | Undo usage recording | PASS |
+| T15 | Undo allowance decreases | PASS |
+| T16 | Undo limit enforcement | PASS |
+| T17 | Undo without history rejected | PASS |
+| T18 | Undo preserves cumulative move count | PASS |
+| T19 | Assistance reset | PASS |
+| T20 | Assistance state reporting | PASS |
+
+### Manual Tests
+
+| ID | Test | Result |
+|---|---|---|
+| M1 | Assistance controls initially disabled | PASS |
+| M2 | Hint control enabled during gameplay | PASS |
+| M3 | Hint highlights a legal tile | PASS |
+| M4 | Hint message displays correctly | PASS |
+| M5 | Remaining hint count updates | PASS |
+| M6 | Hint limit enforced | PASS |
+| M7 | Undo restores previous board | PASS |
+| M8 | Undo allowance updates | PASS |
+| M9 | Undo limit enforced | PASS |
+| M10 | Undo preserves elapsed time | PASS |
+| M11 | Undo preserves cumulative moves | PASS |
+| M12 | New game resets assistance | PASS |
+| M13 | Assistance controls work with keyboard navigation | PASS |
+
+### Summary
+
+- Automated tests: 20
+- Manual tests: 13
+- Total passed: 33
+- Failed: 0
+
+---
+
+## Commit 6 — Festive Themes and Puzzle Visual Modes
+
+### Objective
+
+Implement three festive image themes, image-based puzzle
+tiles, visual modes, reference images, and visual
+preferences.
+
+### Automated Test File
+
+tests/puzzle-visuals.test.js
+
+### Automated Tests
+
+| ID | Test | Result |
+|---|---|---|
+| T1 | Default theme initialization | PASS |
+| T2 | Default visual mode initialization | PASS |
+| T3 | Workshop theme validation | PASS |
+| T4 | Christmas Village theme validation | PASS |
+| T5 | Winter Wonderland theme validation | PASS |
+| T6 | Invalid theme rejection | PASS |
+| T7 | Numbers-only mode validation | PASS |
+| T8 | Image-only mode validation | PASS |
+| T9 | Combined mode validation | PASS |
+| T10 | Invalid visual mode rejection | PASS |
+| T11 | Theme metadata retrieval | PASS |
+| T12 | Tile background image generation | PASS |
+| T13 | Tile background size calculation | PASS |
+| T14 | Tile background position calculation | PASS |
+| T15 | Supported board size image mapping | PASS |
+| T16 | Invalid tile rejection | PASS |
+| T17 | Empty tile handling | PASS |
+| T18 | Visual presentation configuration | PASS |
+| T19 | Visual preference persistence | PASS |
+| T20 | Invalid stored preferences handling | PASS |
+
+### Manual Tests
+
+| ID | Test | Result |
+|---|---|---|
+| M1 | Workshop image loads correctly | PASS |
+| M2 | Christmas Village image loads correctly | PASS |
+| M3 | Winter Wonderland image loads correctly | PASS |
+| M4 | Numbers-only mode displays correctly | PASS |
+| M5 | Image-only mode displays correctly | PASS |
+| M6 | Combined mode displays correctly | PASS |
+| M7 | Reference image updates with theme | PASS |
+| M8 | Image mapping works on 3x3 boards | PASS |
+| M9 | Image mapping works on 4x4 boards | PASS |
+| M10 | Image mapping works on 6x6 boards | PASS |
+| M11 | Image mapping works on 8x8 boards | PASS |
+| M12 | Image mapping works on 10x10 boards | PASS |
+| M13 | Theme changes preserve gameplay | PASS |
+| M14 | Visual mode changes preserve gameplay | PASS |
+| M15 | Visual preferences survive refresh | PASS |
+| M16 | Image loading failure has a usable fallback | PASS |
+
+### Summary
+
+- Automated tests: 20
+- Manual tests: 16
+- Total passed: 36
+- Failed: 0
+
+---
+
+## Commit 7 — Audio, Animations and Victory Effects
+
+### Objective
+
+Implement festive background music, sound effects,
+dynamic music intensity, tile animations, victory effects,
+and accessible audio controls.
+
+### Automated Test File
+
+tests/game-audio.test.js
+
+### Automated Tests
+
+| ID | Test | Result |
+|---|---|---|
+| T1 | Default audio initialization | PASS |
+| T2 | Music disabled by default | PASS |
+| T3 | Default sound preference | PASS |
+| T4 | Default volume | PASS |
+| T5 | Valid volume changes | PASS |
+| T6 | Invalid volume rejection | PASS |
+| T7 | Sound preference changes | PASS |
+| T8 | Music preference changes | PASS |
+| T9 | Audio context initialization | PASS |
+| T10 | Audio initialization failure handling | PASS |
+| T11 | Music starts when enabled | PASS |
+| T12 | Duplicate music loop prevention | PASS |
+| T13 | Music stops correctly | PASS |
+| T14 | Move sound effect | PASS |
+| T15 | Invalid move sound effect | PASS |
+| T16 | Hint sound effect | PASS |
+| T17 | Undo sound effect | PASS |
+| T18 | Start sound effect | PASS |
+| T19 | Victory sound effect | PASS |
+| T20 | Disabled sound effects do not play | PASS |
+| T21 | Dynamic music tempo calculation | PASS |
+| T22 | Audio preference persistence | PASS |
+| T23 | Invalid stored audio preferences | PASS |
+| T24 | Audio shutdown and cleanup | PASS |
+
+### Manual Tests
+
+| ID | Test | Result |
+|---|---|---|
+| M1 | No automatic music on initial page load | PASS |
+| M2 | Audio requires user interaction | PASS |
+| M3 | Background music can be enabled | PASS |
+| M4 | Background music can be disabled | PASS |
+| M5 | Sound effects can be enabled | PASS |
+| M6 | Sound effects can be disabled | PASS |
+| M7 | Volume control works | PASS |
+| M8 | Move sound plays correctly | PASS |
+| M9 | Invalid move sound plays correctly | PASS |
+| M10 | Hint sound plays correctly | PASS |
+| M11 | Undo sound plays correctly | PASS |
+| M12 | Music intensity changes during gameplay | PASS |
+| M13 | Tile movement animation works | PASS |
+| M14 | Undo animation works | PASS |
+| M15 | Victory sound and celebration display | PASS |
+| M16 | Reduced motion disables unnecessary animations | PASS |
+| M17 | New game clears previous victory effects | PASS |
+| M18 | Audio stops when leaving the page | PASS |
+| M19 | Music does not automatically resume after refresh | PASS |
+
+### Summary
+
+- Automated tests: 24
+- Manual tests: 19
+- Total passed: 43
+- Failed: 0
+
+---
+
+## Commit 8 — MySQL Database and Secure PDO Connection
+
+### Objective
+
+Implement the relational database schema, secure PDO
+connection, prepared statements, database transactions,
+and initial achievement and story data.
+
+### Automated Test File
+
+tests/database.test.php
+
+### Automated Tests
+
+| ID | Test | Result |
+|---|---|---|
+| T1 | PDO MySQL driver available | PASS |
+| T2 | Database connection successful | PASS |
+| T3 | Database connection reuse | PASS |
+| T4 | Native prepared statements enabled | PASS |
+| T5 | UTF-8 character encoding | PASS |
+| T6 | All 17 database tables exist | PASS |
+| T7 | Achievement seed data exists | PASS |
+| T8 | Story chapter seed data exists | PASS |
+| T9 | Story choices stored correctly | PASS |
+| T10 | User record creation | PASS |
+| T11 | Duplicate email rejection | PASS |
+| T12 | Duplicate username rejection | PASS |
+| T13 | Player profile creation | PASS |
+| T14 | Player preference creation | PASS |
+| T15 | Invalid foreign key rejection | PASS |
+| T16 | Puzzle configuration creation | PASS |
+| T17 | Unsupported board size rejection | PASS |
+| T18 | Completed game filtering | PASS |
+| T19 | SQL injection protection | PASS |
+| T20 | Database transaction rollback | PASS |
+| T21 | Cascading user record deletion | PASS |
+| T22 | Duplicate achievement prevention | PASS |
+| T23 | Duplicate gift transaction prevention | PASS |
+| T24 | Collaborative state version storage | PASS |
+| T25 | Prediction and baseline data storage | PASS |
+
+### Manual Tests
+
+| ID | Test | Result |
+|---|---|---|
+| M1 | Local MySQL installation and connection | PASS |
+| M2 | All 17 tables created successfully | PASS |
+| M3 | Eight achievements and four chapters seeded | PASS |
+| M4 | Restricted application database user works | PASS |
+| M5 | Database health endpoint returns HTTP 200 | PASS |
+| M6 | Unsupported health endpoint method returns 405 | PASS |
+| M7 | Database outage returns HTTP 503 | PASS |
+| M8 | Database recovery restores endpoint access | PASS |
+| M9 | Repeated schema and seed imports work | PASS |
+| M10 | Local database credentials excluded from Git | PASS |
+| M11 | Temporary test records removed | PASS |
+| M12 | Existing puzzle gameplay remains functional | PASS |
+| M13 | PHP syntax validation | PASS |
 
 ### Regression Testing
 
-Puzzle engine: 15/15 passed.
-Game session: 20/20 passed.
-Puzzle assistance: 20/20 passed.
-Puzzle visuals: 20/20 passed.
-Game audio: 24/24 passed.
+- Previous automated tests executed: 99
+- Result: PASS
 
-Total regression tests: 99/99 passed.
+### Summary
 
-Total new tests: 38/38 passed.
+- New automated tests: 25
+- Manual tests: 13
+- Total new tests passed: 38
+- Failed: 0
 
-### Issues Encountered and Resolved
+---
 
-Two separate MySQL installations were running
-or attempting to use the same ports and sockets.
+## Commit 9 — User Registration and Authentication
 
-The standalone MySQL service was stopped to
-resolve the conflict with Homebrew MySQL.
+### Objective
 
-The Homebrew MySQL root password was reset
-without deleting existing database files.
+Implement secure user registration, login, logout,
+password hashing, session authentication, CSRF protection,
+and protected player pages.
 
-An application account authentication error
-was resolved by resetting the application
-password and granting the required permissions.
+### Automated Test File
 
-### Implementation Notes
+tests/auth.test.php
 
-The database contains 17 relational tables
-supporting authentication, player profiles,
-preferences, gameplay, achievements, rewards,
-story progression, social features and analytics.
+### Automated Tests
 
-PDO prepared statements protect parameterized
-queries against SQL injection.
-
-Database transactions support atomic operations
-and automatic rollback on failure.
-
-The application uses a restricted MySQL account
-instead of the root account.
-
-Private database credentials are excluded from Git.
-
-Three completed sessions and one abandoned session
-were used to verify the adaptive gameplay
-architecture requirement.
-
-Abandoned sessions are excluded from completed
-game performance calculations.
-
-The database schema and seed scripts can be
-executed repeatedly without duplicating seed data.
-
-## Commit 9 - User Registration, Login and Authentication
-
-### Automated Authentication Tests
-
-| Test | Description | Result |
+| ID | Test | Result |
 |---|---|---|
-| T1 | Valid registration data is accepted | PASS |
-| T2 | Missing registration fields are rejected | PASS |
-| T3 | Invalid usernames are rejected | PASS |
-| T4 | Short usernames are rejected | PASS |
-| T5 | Long usernames are rejected | PASS |
-| T6 | Invalid email addresses are rejected | PASS |
-| T7 | Empty display names are rejected | PASS |
-| T8 | Long display names are rejected | PASS |
-| T9 | Short passwords are rejected | PASS |
-| T10 | Oversized passwords are rejected | PASS |
-| T11 | Password confirmation is validated | PASS |
-| T12 | Invalid input types are rejected | PASS |
-| T13 | Registration creates a user account | PASS |
-| T14 | Passwords are stored securely | PASS |
-| T15 | Registration creates a player profile | PASS |
-| T16 | Registration creates default preferences | PASS |
-| T17 | Duplicate email registration is rejected | PASS |
-| T18 | Duplicate username registration is rejected | PASS |
-| T19 | Correct credentials authenticate the player | PASS |
-| T20 | Incorrect passwords are rejected | PASS |
-| T21 | Unknown accounts are rejected | PASS |
-| T22 | Email login is case insensitive | PASS |
-| T23 | Disabled accounts cannot log in | PASS |
-| T24 | SQL injection login attempts fail | PASS |
-| T25 | Login responses exclude password hashes | PASS |
-| T26 | Registered player profiles can be retrieved | PASS |
-| T27 | CSRF tokens are generated correctly | PASS |
-| T28 | Valid CSRF tokens are accepted | PASS |
-| T29 | Invalid CSRF tokens are rejected | PASS |
-| T30 | HTML output is escaped safely | PASS |
+| T1 | Valid registration data | PASS |
+| T2 | Missing registration fields | PASS |
+| T3 | Invalid username characters | PASS |
+| T4 | Username minimum length | PASS |
+| T5 | Username maximum length | PASS |
+| T6 | Invalid email rejection | PASS |
+| T7 | Empty display name rejection | PASS |
+| T8 | Oversized display name rejection | PASS |
+| T9 | Short password rejection | PASS |
+| T10 | Oversized password rejection | PASS |
+| T11 | Password confirmation mismatch | PASS |
+| T12 | Invalid array input rejection | PASS |
+| T13 | Account registration | PASS |
+| T14 | Password hashing and verification | PASS |
+| T15 | Default profile creation | PASS |
+| T16 | Default preference creation | PASS |
+| T17 | Duplicate email rejection | PASS |
+| T18 | Duplicate username rejection | PASS |
+| T19 | Valid login | PASS |
+| T20 | Incorrect password rejection | PASS |
+| T21 | Unknown account rejection | PASS |
+| T22 | Case-insensitive email login | PASS |
+| T23 | Disabled account rejection | PASS |
+| T24 | SQL injection input rejection | PASS |
+| T25 | Password hash excluded from login response | PASS |
+| T26 | Password hash excluded from profile response | PASS |
+| T27 | Secure CSRF token generation | PASS |
+| T28 | Valid CSRF token accepted | PASS |
+| T29 | Invalid CSRF token rejected | PASS |
+| T30 | HTML output escaping | PASS |
 
-Automated authentication tests: 30/30 passed.
+### Manual Browser and Security Tests
 
-### Manual Browser Tests
-
-| Test | Description | Result |
+| ID | Test | Result |
 |---|---|---|
-| B1 | Guest navigation and gameplay work | PASS |
-| B2 | Protected profile redirects guests | PASS |
-| B3 | Successful registration redirects to login | PASS |
-| B4 | Duplicate registration is prevented | PASS |
-| B5 | Invalid registration is rejected | PASS |
-| B6 | Incorrect login credentials are rejected | PASS |
-| B7 | Successful login redirects to profile | PASS |
-| B8 | Authenticated navigation displays correctly | PASS |
-| B9 | Player profile information is correct | PASS |
-| B10 | Authentication persists across pages | PASS |
-| B11 | Session ID changes after authentication | PASS |
-| B12 | Session cookie security attributes are correct | PASS |
-| B13 | Authenticated gameplay remains functional | PASS |
-| B14 | Logout removes authenticated access | PASS |
-| B15 | Logout rejects unsupported HTTP methods | PASS |
-| B16 | Logout rejects invalid CSRF tokens | PASS |
-| B17 | Registration rejects invalid CSRF tokens | PASS |
-| B18 | Login rejects invalid CSRF tokens | PASS |
-| B19 | Login attempt throttling works | PASS |
-| B20 | Responsive layout and keyboard accessibility work | PASS |
-| B21 | Account, profile and preference records are verified | PASS |
-| B22 | PHP syntax and browser console checks pass | PASS |
-
-Manual browser tests: 22/22 passed.
+| M1 | Guest navigation and gameplay | PASS |
+| M2 | Guest redirected from protected profile | PASS |
+| M3 | Successful account registration | PASS |
+| M4 | Duplicate registration rejected | PASS |
+| M5 | Invalid registration rejected | PASS |
+| M6 | Incorrect login rejected | PASS |
+| M7 | Successful login | PASS |
+| M8 | Authenticated navigation displays correctly | PASS |
+| M9 | Default player profile displays correctly | PASS |
+| M10 | Authentication persists across page navigation | PASS |
+| M11 | Session identifier regenerated after login | PASS |
+| M12 | Session cookie security attributes | PASS |
+| M13 | Authenticated player can access gameplay | PASS |
+| M14 | Logout removes authenticated access | PASS |
+| M15 | GET logout request rejected | PASS |
+| M16 | Invalid logout CSRF token rejected | PASS |
+| M17 | Invalid registration CSRF token rejected | PASS |
+| M18 | Invalid login CSRF token rejected | PASS |
+| M19 | Repeated failed login attempts limited | PASS |
+| M20 | Mobile and keyboard accessibility | PASS |
+| M21 | Account, profile and preferences verified in MySQL | PASS |
+| M22 | PHP syntax and browser console checks | PASS |
 
 ### Regression Testing
 
-Puzzle engine: 15/15 passed.
-Game session: 20/20 passed.
-Puzzle assistance: 20/20 passed.
-Puzzle visuals: 20/20 passed.
-Game audio: 24/24 passed.
-Database: 25/25 passed.
+- Previous automated tests executed: 124
+- Result: PASS
 
-Total regression tests: 124/124 passed.
+### Summary
 
-Total new tests: 52/52 passed.
+- New automated tests: 30
+- Manual tests: 22
+- Total new tests passed: 52
+- Failed: 0
 
-### Implementation Notes
+---
 
-Registration creates a user account, player profile
-and default preferences in a single database transaction.
+## Commit 10 — Player Profiles and Persistent Preferences
 
-Passwords are hashed using PHP password_hash()
-and verified using password_verify().
+### Objective
 
-Authentication uses PHP sessions with session ID
-regeneration after successful login.
+Allow authenticated players to manage their profiles and
+save personalized gameplay, visual, audio, and accessibility
+preferences in MySQL.
 
-Sessions expire after 30 minutes of inactivity.
+### Automated Test File
 
-Registration, login and logout forms use CSRF tokens.
+tests/player.test.php
 
-Login attempts are limited to five failed attempts
-within a five-minute browser session window.
+### Automated Test Coverage
 
-Protected profile pages require authentication.
+The 30 automated player tests cover:
 
-Navigation changes according to authentication status.
+- Player profile retrieval.
+- Profile field validation.
+- Display name and biography updates.
+- Invalid profile input rejection.
+- Player preference retrieval.
+- Theme validation.
+- Visual mode validation.
+- Day and night display modes.
+- Supported board size validation.
+- Music and sound preferences.
+- Reduced-motion preferences.
+- Volume validation.
+- Persistent preference updates.
+- Invalid preference rejection.
+- Account ownership and isolation.
+- Disabled account handling.
+- Database persistence.
+- Safe handling of submitted player data.
 
-Guest gameplay remains available without registration.
+### Automated Test Results
 
-Temporary automated test accounts are removed
-after testing.
+| Test IDs | Tests | Result |
+|---|---:|---|
+| T1–T30 | 30 | PASS |
 
-Persistent account preferences and online gameplay
-history will be implemented in subsequent commits.
+### Manual Browser Test Coverage
 
-## Overall Test Summary
+The 27 manual tests cover:
 
-| Commit | Passed | Failed |
-|---|---:|---:|
-| Commit 1 | 6 | 0 |
-| Commit 2 | 9 | 0 |
-| Commit 3 | 24 | 0 |
-| Commit 4 | 30 | 0 |
-| Commit 5 | 33 | 0 |
-| Commit 6 | 36 | 0 |
-| Commit 7 | 43 | 0 |
-| Commit 8 | 38 | 0 |
-| Commit 9 | 52 | 0 |
-| Total | 271 | 0 |
+- Authenticated profile access.
+- Profile editing and validation.
+- Persistent display name and biography.
+- Updated navigation display name.
+- Preferences page access.
+- Theme selection and persistence.
+- Visual mode selection and persistence.
+- Day and night display modes.
+- Preferred puzzle board size.
+- Music preference persistence.
+- Prevention of automatic music playback.
+- Sound effect preferences.
+- Reduced-motion preferences.
+- Volume preference persistence.
+- Account preference restoration after refresh.
+- Account preference restoration after login.
+- Guest and authenticated preference behavior.
+- Account preference isolation.
+- Mobile and keyboard accessibility.
+- Database verification and syntax checks.
 
-Unique automated tests: 154
+### Manual Test Results
 
-Setup and manual tests: 117
+| Test IDs | Tests | Result |
+|---|---:|---|
+| M1–M27 | 27 | PASS |
 
-Regression tests are not counted twice.
+### Regression Testing
 
-All tests completed so far have passed.
+- Previous automated tests executed: 154
+- Result: PASS
+
+### Summary
+
+- New automated tests: 30
+- Manual tests: 27
+- Total new tests passed: 57
+- Failed: 0
+
+---
+
+## Commit 11 — Server-side Game Sessions and Gameplay Persistence
+
+### Objective
+
+Move authenticated gameplay management from browser-only
+storage to a server-side PHP and MySQL implementation.
+
+The server generates puzzle configurations, validates
+gameplay actions, records gameplay history, determines
+puzzle completion, and provides persistent statistics.
+
+Guest players continue to use the existing browser-based
+gameplay system.
+
+### Phase 11.1 — Backend Gameplay Implementation
+
+#### Automated Test File
+
+tests/gameplay.test.php
+
+#### Automated Tests
+
+| ID | Test | Result |
+|---|---|---|
+| T1 | Solved 4x4 board generation | PASS |
+| T2 | All supported board sizes | PASS |
+| T3 | Unsupported board size rejection | PASS |
+| T4 | Valid board acceptance | PASS |
+| T5 | Duplicate tile rejection | PASS |
+| T6 | Missing tile rejection | PASS |
+| T7 | Noninteger tile rejection | PASS |
+| T8 | Solved board recognition | PASS |
+| T9 | Solved board solvability | PASS |
+| T10 | Unsolvable board rejection | PASS |
+| T11 | Generated boards are solvable | PASS |
+| T12 | Generated boards are not already solved | PASS |
+| T13 | Legal move identification | PASS |
+| T14 | Nonadjacent move rejection | PASS |
+| T15 | Legal move swaps the empty tile | PASS |
+| T16 | Illegal move rejection | PASS |
+| T17 | Manhattan distance calculation | PASS |
+| T18 | Hint identifies the completing move | PASS |
+| T19 | Persistent game session creation | PASS |
+| T20 | Puzzle configuration persistence | PASS |
+| T21 | Invalid configuration rejection | PASS |
+| T22 | Duplicate session creation prevention | PASS |
+| T23 | Previous unfinished game abandonment | PASS |
+| T24 | Legal move persistence | PASS |
+| T25 | Illegal server-side move rejection | PASS |
+| T26 | Invalid action preserves the board | PASS |
+| T27 | Duplicate move prevention | PASS |
+| T28 | Incorrect action sequence rejection | PASS |
+| T29 | Hint recording | PASS |
+| T30 | Hint allowance enforcement | PASS |
+| T31 | Duplicate hint recovery | PASS |
+| T32 | Undo restores previous board | PASS |
+| T33 | Undo without history rejected | PASS |
+| T34 | Undo allowance enforcement | PASS |
+| T35 | Unauthorized game access rejected | PASS |
+| T36 | Unauthorized gameplay modification rejected | PASS |
+| T37 | Server-side completion validation | PASS |
+| T38 | Completed game modification rejected | PASS |
+| T39 | Abandonment and statistics persistence | PASS |
+| T40 | Recent completed games exclude abandoned attempts | PASS |
+
+Note: The original backend phase passed all 40 automated
+tests. The backend files were subsequently restored.
+A fresh execution of the restored test suite is required
+before finalizing this commit.
+
+#### Backend API Checks
+
+| Test IDs | Tests | Result |
+|---|---:|---|
+| API1–API6 | 6 | PASS |
+
+The backend API checks were completed during the original
+backend implementation phase.
+
+The API includes authentication, CSRF protection, request
+validation, ownership checks, and JSON responses.
+
+#### Regression Testing
+
+- Previous automated tests executed: 184
+- Result: PASS
+
+#### Syntax Validation
+
+PHP syntax checks passed during the original backend
+implementation phase.
+
+#### Phase 11.1 Summary
+
+- Backend automated tests: 40
+- Backend API checks: 6
+- Originally passed: 46
+- Restored backend regression: PENDING
+
+---
+
+### Phase 11.2 — Frontend Gameplay Integration
+
+#### Objective
+
+Connect the browser gameplay interface to the PHP gameplay
+API while preserving guest gameplay functionality.
+
+Authenticated gameplay uses server-owned puzzle state.
+The frontend communicates gameplay actions to the server
+and updates the displayed board and counters using the
+returned state.
+
+#### Frontend Automated Test File
+
+tests/gameplay-api.test.js
+
+#### Automated Test Coverage
+
+- Gameplay API initialization.
+- Authenticated request handling.
+- JSON request construction.
+- CSRF token submission.
+- Game session creation.
+- Gameplay action submission.
+- Server state retrieval.
+- Statistics retrieval.
+- Session abandonment.
+- Invalid response handling.
+- Network failure handling.
+- Request retry behavior.
+- Action synchronization.
+- Error response handling.
+
+#### Automated Test Results
+
+| Test IDs | Tests | Result |
+|---|---:|---|
+| T1–T25 | 25 | PENDING |
+
+#### Manual Browser Test Coverage
+
+The 30 frontend browser tests cover the integration of
+authenticated gameplay with the server-side gameplay API.
+
+Coverage includes:
+
+- Guest gameplay compatibility.
+- Authenticated gameplay initialization.
+- Server-generated puzzle boards.
+- Gameplay connection status.
+- Legal tile movement.
+- Invalid move handling.
+- Server-side move synchronization.
+- Hint requests and allowances.
+- Undo requests and allowances.
+- Timer behavior.
+- Gameplay counters.
+- New puzzle creation.
+- Reset behavior.
+- Board size changes.
+- Puzzle themes and visual modes.
+- Game completion and abandonment.
+- Persistent player statistics.
+- Browser refresh and navigation.
+- Error handling and interface behavior.
+
+#### Manual Test Results
+
+| Test IDs | Tests | Result |
+|---|---:|---|
+| M1–M30 | 30 | PASS |
+
+#### Phase 11.2 Summary
+
+- Frontend automated tests: 25
+- Frontend automated confirmation: PENDING
+- Manual browser tests: 30
+- Manual browser tests passed: 30
+- Reported manual failures: 0
+
+---
+
+### Phase 11.3 — Database Record Verification
+
+#### Objective
+
+Verify that gameplay actions performed through the browser
+are correctly recorded in MySQL and that persistent
+gameplay records remain consistent.
+
+#### Database Verification Tests
+
+| ID | Test | Result |
+|---|---|---|
+| DB1 | Required gameplay tables exist | PASS |
+| DB2 | Authenticated player account identified | PASS |
+| DB3 | Gameplay sessions persist in MySQL | PASS |
+| DB4 | Puzzle configurations and tile counts are correct | PASS |
+| DB5 | Initial and final board records are consistent | PASS |
+| DB6 | Gameplay action history persists | PASS |
+| DB7 | No duplicate action sequence records | PASS |
+| DB8 | Gameplay action sequences are consistent | PASS |
+| DB9 | Session counters agree with recorded actions | PASS |
+| DB10 | Session statuses and timestamps are consistent | PASS |
+| DB11 | Persistent statistics agree with the interface | PASS |
+| DB12 | Recent completed games exclude abandoned attempts | PASS |
+
+#### Verification Findings
+
+Authenticated gameplay sessions are stored in the
+game_sessions table.
+
+Puzzle configurations are stored in the
+puzzle_configurations table.
+
+Gameplay actions are stored in the game_moves table.
+
+Database verification confirmed that gameplay action
+sequences are consistent and that duplicate action
+sequence records are not present.
+
+Session counters agree with the recorded gameplay
+actions, including moves, invalid moves, hints, and undo
+actions.
+
+Completed and abandoned sessions contain the expected
+lifecycle information.
+
+Persistent player statistics agree with the information
+displayed in the browser.
+
+Completed gameplay records are available for the next
+development phase, which will implement adaptive
+difficulty based on player performance.
+
+#### Phase 11.3 Summary
+
+- Database verification tests: 12
+- Passed: 12
+- Failed: 0
+
+---
+
+## Commit 11 — Known Limitations and Follow-up Work
+
+1. Authenticated reset currently starts a newly generated
+   puzzle instead of restoring the original shuffled
+   configuration. This requires a reset-specific server
+   operation.
+
+2. Server-side elapsed time is stored in milliseconds,
+   but the database session start timestamp does not
+   currently provide fractional-second precision.
+
+3. Persistent gameplay statistics count completed and
+   abandoned attempts rather than unfinished attempts.
+
+4. The current scoring formula is provisional.
+
+5. Adaptive difficulty is not yet implemented. The
+   current server-generated puzzles use normal difficulty.
+
+6. Hint and undo allowances currently use fixed limits.
+   Difficulty-dependent allowances will be implemented
+   in a later development phase.
+
+7. Browser page-exit requests may not always reach the
+   server during abrupt browser or network termination.
+   Unfinished sessions are abandoned when a new
+   authenticated session is created.
+
+8. The restored backend automated tests and frontend
+   API automated tests require final regression
+   confirmation.
+
+---
+
+## Overall Testing Summary
+
+| Commit | Automated | Manual / Setup / API | Total |
+|---|---:|---:|---:|
+| Commit 1 | 0 | 6 | 6 |
+| Commit 2 | 0 | 9 | 9 |
+| Commit 3 | 15 | 9 | 24 |
+| Commit 4 | 20 | 10 | 30 |
+| Commit 5 | 20 | 13 | 33 |
+| Commit 6 | 20 | 16 | 36 |
+| Commit 7 | 24 | 19 | 43 |
+| Commit 8 | 25 | 13 | 38 |
+| Commit 9 | 30 | 22 | 52 |
+| Commit 10 | 30 | 27 | 57 |
+| Commit 11 | 65 | 48 | 113 |
+| Total | 249 | 192 | 441 |
+
+### Current Test Status
+
+- Total unique test cases: 441
+- Automated test cases: 249
+- Manual, setup, API and database checks: 192
+- Tests with reported successful results: 416
+- Frontend automated tests awaiting confirmation: 25
+- Reported failed tests: 0
+- Final restored-backend regression: PENDING
+
+Repeated regression executions are not counted as new
+unique test cases.
+
+---
+
+## Final Regression Commands
+
+Run the complete automated test suite:
+
+```bash
+node tests/puzzle-engine.test.js &&
+node tests/game-session.test.js &&
+node tests/puzzle-assistance.test.js &&
+node tests/puzzle-visuals.test.js &&
+node tests/game-audio.test.js &&
+php tests/database.test.php &&
+php tests/auth.test.php &&
+php tests/player.test.php &&
+php tests/gameplay.test.php &&
+node tests/gameplay-api.test.js
+```
+
+Expected total: 249 automated tests.
+
+Run PHP syntax validation:
+
+```bash
+find . -name "*.php" \
+    -not -path "./.git/*" \
+    -exec php -l {} \;
+```
+
+Run JavaScript syntax validation:
+
+```bash
+find assets/js tests -name "*.js" \
+    -exec node --check {} \;
+```
+
+---
+
+## Next Development Phase
+
+Commit 12 — Adaptive Difficulty Based on Player Performance
+
+The next phase will implement:
+
+- Retrieval of the three most recent completed games.
+- Exclusion of abandoned gameplay attempts.
+- Analysis of previous completion times.
+- Analysis of move efficiency.
+- Analysis of invalid moves and assistance usage.
+- Performance-based difficulty selection.
+- Difficulty-dependent puzzle generation.
+- Difficulty-dependent assistance allowances.
+- Human-readable difficulty adjustment explanations.
+- Persistent difficulty decisions.
+- Automated and manual adaptive difficulty testing.
+
+The adaptive difficulty decision will be made before a
+new puzzle begins and will remain unchanged throughout
+that gameplay session.

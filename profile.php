@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/session.php';
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/player.php';
 
 requireLogin();
 
@@ -15,6 +16,10 @@ try {
 
     $user = Auth::getUser(currentUserId());
 
+    $preferences = Player::getPreferences(
+        currentUserId()
+    );
+
 } catch (Throwable $error) {
 
     error_log('Workshop profile could not be loaded.');
@@ -24,8 +29,7 @@ try {
     exit('Your profile is temporarily unavailable.');
 }
 
-// Remove the session if the account is no longer active.
-if ($user === null) {
+if ($user === null || $preferences === null) {
 
     $_SESSION = [];
 
@@ -38,6 +42,12 @@ if ($user === null) {
 
     redirectTo('login.php');
 }
+
+$themeNames = [
+    'workshop' => "Santa's Workshop",
+    'village' => 'Christmas Village',
+    'winter' => 'Winter Wonderland'
+];
 
 require_once __DIR__ . '/includes/header.php';
 
@@ -52,8 +62,8 @@ require_once __DIR__ . '/includes/header.php';
     </h1>
 
     <p>
-        Manage your workshop account and follow
-        your Christmas adventure.
+        Manage your account, personalize your workshop
+        and follow your Christmas adventure.
     </p>
 
 </section>
@@ -105,11 +115,35 @@ require_once __DIR__ . '/includes/header.php';
                 ) ?>
             </dd>
 
+            <dt>Biography</dt>
+
+            <dd class="profile-bio">
+
+                <?= trim($user['bio'] ?? '') !== ''
+                    ? escapeHtml($user['bio'])
+                    : 'No biography added yet.' ?>
+
+            </dd>
+
         </dl>
 
-        <a href="index.php" class="button full-width">
-            Play a Puzzle
-        </a>
+        <div class="settings-actions">
+
+            <a
+                href="edit-profile.php"
+                class="button"
+            >
+                Edit Profile
+            </a>
+
+            <a
+                href="index.php"
+                class="button secondary"
+            >
+                Play a Puzzle
+            </a>
+
+        </div>
 
     </section>
 
@@ -132,9 +166,7 @@ require_once __DIR__ . '/includes/header.php';
             <span>Experience Points</span>
 
             <strong>
-                <?= escapeHtml(
-                    $user['experience_points']
-                ) ?>
+                <?= escapeHtml($user['experience_points']) ?>
             </strong>
 
         </div>
@@ -168,6 +200,83 @@ require_once __DIR__ . '/includes/header.php';
 
     <section class="panel">
 
+        <h2>Player Preferences</h2>
+
+        <dl class="profile-details">
+
+            <dt>Festive Theme</dt>
+
+            <dd>
+                <?= escapeHtml(
+                    $themeNames[$preferences['theme']]
+                    ?? 'Workshop'
+                ) ?>
+            </dd>
+
+            <dt>Visual Mode</dt>
+
+            <dd>
+                <?= escapeHtml(
+                    ucfirst($preferences['visual_mode'])
+                ) ?>
+            </dd>
+
+            <dt>Display Mode</dt>
+
+            <dd>
+                <?= escapeHtml(
+                    ucfirst($preferences['display_mode'])
+                ) ?>
+            </dd>
+
+            <dt>Preferred Board Size</dt>
+
+            <dd>
+                <?= $preferences['preferred_board_size'] ?>
+                ×
+                <?= $preferences['preferred_board_size'] ?>
+            </dd>
+
+            <dt>Background Music Preference</dt>
+
+            <dd>
+                <?= $preferences['music_enabled']
+                    ? 'Enabled' : 'Disabled' ?>
+            </dd>
+
+            <dt>Sound Effects</dt>
+
+            <dd>
+                <?= $preferences['sound_enabled']
+                    ? 'Enabled' : 'Disabled' ?>
+            </dd>
+
+            <dt>Audio Volume</dt>
+
+            <dd>
+                <?= $preferences['volume'] ?>%
+            </dd>
+
+            <dt>Reduced Motion</dt>
+
+            <dd>
+                <?= $preferences['reduced_motion']
+                    ? 'Enabled' : 'Disabled' ?>
+            </dd>
+
+        </dl>
+
+        <a
+            href="preferences.php"
+            class="button full-width"
+        >
+            Edit Preferences
+        </a>
+
+    </section>
+
+    <section class="panel">
+
         <h2>Christmas Story</h2>
 
         <h3>Chapter 1: The Missing Gifts</h3>
@@ -194,22 +303,6 @@ require_once __DIR__ . '/includes/header.php';
 
         <p class="muted">
             Achievement tracking is coming in a future update.
-        </p>
-
-    </section>
-
-    <section class="panel">
-
-        <h2>Player Preferences</h2>
-
-        <p>
-            Personalize your puzzle theme, audio
-            and accessibility settings.
-        </p>
-
-        <p class="muted">
-            Account-based preference editing will
-            be available in the next development phase.
         </p>
 
     </section>

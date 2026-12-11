@@ -1,0 +1,310 @@
+/* Player profile and preference forms. */
+
+.settings-page {
+    max-width: 800px;
+    margin: 32px auto;
+    padding: 28px;
+}
+
+.settings-page h1 {
+    margin: 8px 0 16px;
+}
+
+.settings-form {
+    margin-top: 24px;
+}
+
+.settings-form fieldset {
+    min-width: 0;
+    margin: 0 0 24px;
+    padding: 20px;
+    border: 1px solid #aeb9b1;
+    border-radius: 8px;
+}
+
+.settings-form legend {
+    padding: 0 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.settings-form .form-group {
+    margin-bottom: 18px;
+}
+
+.settings-form .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.settings-form input:not([type="checkbox"])
+    :not([type="hidden"]) {
+    font: inherit;
+}
+
+.settings-form input[type="text"],
+.settings-form input[type="email"],
+.settings-form textarea,
+.settings-form select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid #87938b;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #222222;
+    font: inherit;
+}
+
+.settings-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.settings-form input[readonly] {
+    background: #eeeeee;
+    color: #555555;
+}
+
+.settings-form input[type="range"] {
+    width: 100%;
+    accent-color: #286447;
+}
+
+.settings-form output {
+    display: block;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.settings-form small {
+    display: block;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.settings-form .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.settings-form input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #286447;
+}
+
+.settings-form input:focus-visible,
+.settings-form textarea:focus-visible,
+.settings-form select:focus-visible {
+    outline: 3px solid #286447;
+    outline-offset: 2px;
+}
+
+.settings-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.profile-bio {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+.music-preference-note {
+    display: block;
+    margin: 6px 0 12px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+/* Night mode keeps the interface readable. */
+
+body[data-display-mode="night"] {
+    color-scheme: dark;
+
+    --background: #101b19;
+    --surface: #1c2a27;
+    --text: #f1f5f3;
+    --muted: #bac9c2;
+    --border: #52665c;
+
+    background: #101b19;
+    color: #f1f5f3;
+}
+
+body[data-display-mode="night"] .site-header {
+    background: #173b2c;
+    color: #ffffff;
+}
+
+body[data-display-mode="night"] .panel,
+body[data-display-mode="night"] .hero {
+    background: #1c2a27;
+    color: #f1f5f3;
+    border-color: #52665c;
+}
+
+body[data-display-mode="night"] h1,
+body[data-display-mode="night"] h2,
+body[data-display-mode="night"] h3,
+body[data-display-mode="night"] .eyebrow {
+    color: #e5d39c;
+}
+
+body[data-display-mode="night"] .muted,
+body[data-display-mode="night"] small,
+body[data-display-mode="night"] .theme-caption,
+body[data-display-mode="night"] .assistance-note {
+    color: #bac9c2;
+}
+
+body[data-display-mode="night"] .panel a:not(.button) {
+    color: #a6e1bd;
+}
+
+body[data-display-mode="night"] input:not([type="range"])
+    :not([type="checkbox"]) {
+    color: #f1f5f3;
+}
+
+body[data-display-mode="night"] input[type="text"],
+body[data-display-mode="night"] input[type="email"],
+body[data-display-mode="night"] input[type="password"],
+body[data-display-mode="night"] textarea,
+body[data-display-mode="night"] select {
+    background: #101b19;
+    color: #f1f5f3;
+    border-color: #71877a;
+}
+
+body[data-display-mode="night"] input[readonly] {
+    background: #283a33;
+    color: #c8d6cf;
+}
+
+body[data-display-mode="night"] .settings-form fieldset {
+    border-color: #52665c;
+}
+
+body[data-display-mode="night"] .button {
+    background: #286447;
+    color: #ffffff;
+    border-color: #8cb49d;
+}
+
+body[data-display-mode="night"] .button.secondary {
+    background: #283a33;
+    color: #f1f5f3;
+    border-color: #8cb49d;
+}
+
+body[data-display-mode="night"] .game-stats,
+body[data-display-mode="night"] .stat,
+body[data-display-mode="night"] .theme-preview {
+    background: #283a33;
+    color: #f1f5f3;
+    border-color: #52665c;
+}
+
+body[data-display-mode="night"] .game-message {
+    background: #283a33;
+    color: #f1f5f3;
+}
+
+body[data-display-mode="night"] .game-message.success {
+    background: #193f2b;
+    color: #c4f3d4;
+}
+
+body[data-display-mode="night"] .game-message.error {
+    background: #492626;
+    color: #ffd5d5;
+}
+
+body[data-display-mode="night"] .game-message.hint {
+    background: #443a20;
+    color: #fff0bb;
+}
+
+body[data-display-mode="night"] .puzzle-board {
+    background: #132e24;
+}
+
+body[data-display-mode="night"]
+.puzzle-board[data-visual-mode="numbers"]
+.tile:not(.empty) {
+    background: #e7eee9;
+    color: #17251e;
+}
+
+body[data-display-mode="night"] .puzzle-board .empty {
+    background: #132e24;
+}
+
+body[data-display-mode="night"] .victory-panel {
+    background: #283a33;
+    color: #f1f5f3;
+}
+
+body[data-display-mode="night"] .auth-success {
+    background: #193f2b;
+    border-color: #76ba8b;
+    color: #c4f3d4;
+}
+
+body[data-display-mode="night"] .auth-error {
+    background: #492626;
+    border-color: #db8c8c;
+    color: #ffd5d5;
+}
+
+body[data-display-mode="night"] :focus-visible {
+    outline-color: #e5d39c;
+}
+
+/* Responsive preference controls. */
+
+@media (max-width: 600px) {
+
+    .settings-page {
+        margin: 16px auto;
+        padding: 18px;
+    }
+
+    .settings-form fieldset {
+        padding: 14px;
+    }
+
+    .settings-actions {
+        flex-direction: column;
+    }
+
+    .settings-actions .button {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .settings-page *,
+    .profile-layout * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+body.reduced-motion .settings-page *,
+body.reduced-motion .profile-layout * {
+    animation: none !important;
+    transition: none !important;
+}

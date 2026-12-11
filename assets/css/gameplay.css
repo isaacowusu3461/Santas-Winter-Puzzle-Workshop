@@ -1,0 +1,89 @@
+/* Gameplay connection and persistence indicators. */
+
+.gameplay-connection {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 18px;
+    padding: 10px 12px;
+    border: 1px solid #b8c4bc;
+    border-radius: 6px;
+    background-color: #f3f7f4;
+    color: #243b2c;
+    font-size: 0.85rem;
+}
+
+#gameplay-mode {
+    font-weight: 600;
+}
+
+#connection-status {
+    font-weight: 600;
+}
+
+#connection-status[data-state="ready"] {
+    color: #24643d;
+}
+
+#connection-status[data-state="saving"] {
+    color: #805400;
+}
+
+#connection-status[data-state="error"] {
+    color: #a12632;
+}
+
+/* Prevent overlapping tile actions while saving. */
+
+.puzzle-board[aria-busy="true"] {
+    cursor: wait;
+}
+
+.puzzle-board[aria-busy="true"] .tile {
+    cursor: wait;
+}
+
+.puzzle-board .tile[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+#retry-gameplay-button {
+    margin: 8px 0 16px;
+}
+
+#retry-gameplay-button[hidden] {
+    display: none;
+}
+
+/* Keep the connection information readable in night mode. */
+
+body[data-display-mode="night"] .gameplay-connection {
+    background-color: #25332d;
+    border-color: #667b70;
+    color: #f0f5f1;
+}
+
+body[data-display-mode="night"]
+#connection-status[data-state="ready"] {
+    color: #a5e5b7;
+}
+
+body[data-display-mode="night"]
+#connection-status[data-state="saving"] {
+    color: #ffdb85;
+}
+
+body[data-display-mode="night"]
+#connection-status[data-state="error"] {
+    color: #ffb1b8;
+}
+
+@media (max-width: 480px) {
+
+    .gameplay-connection {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

@@ -86,6 +86,11 @@ require_once "includes/header.php";
 
         <h2>Assistance</h2>
 
+        <div class="assistance-counter">
+            <span>Hints Remaining</span>
+            <strong id="hints-remaining">3</strong>
+        </div>
+
         <button class="button secondary full-width"
                 id="hint-button"
                 type="button"
@@ -93,12 +98,22 @@ require_once "includes/header.php";
             Get Hint
         </button>
 
+        <div class="assistance-counter">
+            <span>Undos Remaining</span>
+            <strong id="undos-remaining">3</strong>
+        </div>
+
         <button class="button secondary full-width"
                 id="undo-button"
                 type="button"
                 disabled>
             Undo Move
         </button>
+
+        <p class="assistance-note">
+            Each puzzle currently includes three hints
+            and three undo actions.
+        </p>
 
         <hr>
 
@@ -129,6 +144,25 @@ require_once "includes/header.php";
         <p class="muted">
             Arrange the tiles in the correct order.
         </p>
+
+        <div class="gameplay-connection">
+
+            <span id="gameplay-mode">
+                <?= isLoggedIn()
+                    ? 'Account Gameplay'
+                    : 'Guest Gameplay' ?>
+            </span>
+
+            <span id="connection-status"
+                  role="status"
+                  aria-live="polite"
+                  data-state="ready">
+                <?= isLoggedIn()
+                    ? 'Connecting...'
+                    : 'Local gameplay' ?>
+            </span>
+
+        </div>
 
         <div class="game-stats">
 
@@ -215,6 +249,27 @@ require_once "includes/header.php";
             Select Shuffle or New Puzzle to begin.
         </p>
 
+        <button id="retry-gameplay-button"
+                class="button secondary"
+                type="button"
+                hidden>
+            Retry Connection
+        </button>
+
+        <div class="assistance-summary">
+
+            <span>
+                Hints Used:
+                <strong id="hints-used">0</strong>
+            </span>
+
+            <span>
+                Undos Used:
+                <strong id="undos-used">0</strong>
+            </span>
+
+        </div>
+
     </section>
 
     <!-- Player progress -->
@@ -263,8 +318,20 @@ require_once "includes/header.php";
         </div>
 
         <p class="muted">
-            Guest progress is temporarily saved in
-            this browser.
+
+            <?php if (isLoggedIn()): ?>
+
+                Your completed and abandoned attempts
+                are saved to your account.
+
+            <?php else: ?>
+
+                Guest progress is temporarily saved in
+                this browser. Log in to save your progress
+                to your account.
+
+            <?php endif; ?>
+
         </p>
 
         <hr>
@@ -281,8 +348,12 @@ require_once "includes/header.php";
         <hr>
 
         <a class="button secondary full-width"
-           href="profile.php">
-            View Profile
+           href="<?= isLoggedIn()
+               ? 'profile.php'
+               : 'login.php' ?>">
+            <?= isLoggedIn()
+                ? 'View Profile'
+                : 'Log In' ?>
         </a>
 
         <a class="button secondary full-width"
@@ -302,6 +373,8 @@ require_once "includes/header.php";
         <li>Select your preferred board size and theme.</li>
         <li>Shuffle the puzzle to begin a new game.</li>
         <li>Move tiles adjacent to the empty space.</li>
+        <li>Use hints when you need assistance.</li>
+        <li>Undo a move to restore the previous board.</li>
         <li>Arrange all tiles in the correct order.</li>
         <li>Complete puzzles to earn rewards.</li>
     </ol>
@@ -312,8 +385,13 @@ require_once "includes/header.php";
     </p>
 
     <p>
+        Undoing a move does not reset your timer or
+        cumulative move count.
+    </p>
+
+    <p>
         Resetting or leaving an unfinished puzzle records
-        the current attempt as abandoned.
+        the current attempt as abandoned when possible.
     </p>
 
     <p>
