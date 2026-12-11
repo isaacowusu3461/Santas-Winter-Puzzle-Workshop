@@ -525,6 +525,117 @@ game performance calculations.
 The database schema and seed scripts can be
 executed repeatedly without duplicating seed data.
 
+## Commit 9 - User Registration, Login and Authentication
+
+### Automated Authentication Tests
+
+| Test | Description | Result |
+|---|---|---|
+| T1 | Valid registration data is accepted | PASS |
+| T2 | Missing registration fields are rejected | PASS |
+| T3 | Invalid usernames are rejected | PASS |
+| T4 | Short usernames are rejected | PASS |
+| T5 | Long usernames are rejected | PASS |
+| T6 | Invalid email addresses are rejected | PASS |
+| T7 | Empty display names are rejected | PASS |
+| T8 | Long display names are rejected | PASS |
+| T9 | Short passwords are rejected | PASS |
+| T10 | Oversized passwords are rejected | PASS |
+| T11 | Password confirmation is validated | PASS |
+| T12 | Invalid input types are rejected | PASS |
+| T13 | Registration creates a user account | PASS |
+| T14 | Passwords are stored securely | PASS |
+| T15 | Registration creates a player profile | PASS |
+| T16 | Registration creates default preferences | PASS |
+| T17 | Duplicate email registration is rejected | PASS |
+| T18 | Duplicate username registration is rejected | PASS |
+| T19 | Correct credentials authenticate the player | PASS |
+| T20 | Incorrect passwords are rejected | PASS |
+| T21 | Unknown accounts are rejected | PASS |
+| T22 | Email login is case insensitive | PASS |
+| T23 | Disabled accounts cannot log in | PASS |
+| T24 | SQL injection login attempts fail | PASS |
+| T25 | Login responses exclude password hashes | PASS |
+| T26 | Registered player profiles can be retrieved | PASS |
+| T27 | CSRF tokens are generated correctly | PASS |
+| T28 | Valid CSRF tokens are accepted | PASS |
+| T29 | Invalid CSRF tokens are rejected | PASS |
+| T30 | HTML output is escaped safely | PASS |
+
+Automated authentication tests: 30/30 passed.
+
+### Manual Browser Tests
+
+| Test | Description | Result |
+|---|---|---|
+| B1 | Guest navigation and gameplay work | PASS |
+| B2 | Protected profile redirects guests | PASS |
+| B3 | Successful registration redirects to login | PASS |
+| B4 | Duplicate registration is prevented | PASS |
+| B5 | Invalid registration is rejected | PASS |
+| B6 | Incorrect login credentials are rejected | PASS |
+| B7 | Successful login redirects to profile | PASS |
+| B8 | Authenticated navigation displays correctly | PASS |
+| B9 | Player profile information is correct | PASS |
+| B10 | Authentication persists across pages | PASS |
+| B11 | Session ID changes after authentication | PASS |
+| B12 | Session cookie security attributes are correct | PASS |
+| B13 | Authenticated gameplay remains functional | PASS |
+| B14 | Logout removes authenticated access | PASS |
+| B15 | Logout rejects unsupported HTTP methods | PASS |
+| B16 | Logout rejects invalid CSRF tokens | PASS |
+| B17 | Registration rejects invalid CSRF tokens | PASS |
+| B18 | Login rejects invalid CSRF tokens | PASS |
+| B19 | Login attempt throttling works | PASS |
+| B20 | Responsive layout and keyboard accessibility work | PASS |
+| B21 | Account, profile and preference records are verified | PASS |
+| B22 | PHP syntax and browser console checks pass | PASS |
+
+Manual browser tests: 22/22 passed.
+
+### Regression Testing
+
+Puzzle engine: 15/15 passed.
+Game session: 20/20 passed.
+Puzzle assistance: 20/20 passed.
+Puzzle visuals: 20/20 passed.
+Game audio: 24/24 passed.
+Database: 25/25 passed.
+
+Total regression tests: 124/124 passed.
+
+Total new tests: 52/52 passed.
+
+### Implementation Notes
+
+Registration creates a user account, player profile
+and default preferences in a single database transaction.
+
+Passwords are hashed using PHP password_hash()
+and verified using password_verify().
+
+Authentication uses PHP sessions with session ID
+regeneration after successful login.
+
+Sessions expire after 30 minutes of inactivity.
+
+Registration, login and logout forms use CSRF tokens.
+
+Login attempts are limited to five failed attempts
+within a five-minute browser session window.
+
+Protected profile pages require authentication.
+
+Navigation changes according to authentication status.
+
+Guest gameplay remains available without registration.
+
+Temporary automated test accounts are removed
+after testing.
+
+Persistent account preferences and online gameplay
+history will be implemented in subsequent commits.
+
 ## Overall Test Summary
 
 | Commit | Passed | Failed |
@@ -537,11 +648,12 @@ executed repeatedly without duplicating seed data.
 | Commit 6 | 36 | 0 |
 | Commit 7 | 43 | 0 |
 | Commit 8 | 38 | 0 |
-| Total | 219 | 0 |
+| Commit 9 | 52 | 0 |
+| Total | 271 | 0 |
 
-Unique automated tests: 124
+Unique automated tests: 154
 
-Setup and manual tests: 95
+Setup and manual tests: 117
 
 Regression tests are not counted twice.
 

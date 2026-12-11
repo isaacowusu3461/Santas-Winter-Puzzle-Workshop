@@ -1,106 +1,216 @@
 <?php
-$pageTitle = "Profile";
-require_once "includes/header.php";
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/includes/session.php';
+require_once __DIR__ . '/includes/auth.php';
+
+requireLogin();
+
+header('Cache-Control: no-store');
+
+$pageTitle = 'Player Profile';
+
+try {
+
+    $user = Auth::getUser(currentUserId());
+
+} catch (Throwable $error) {
+
+    error_log('Workshop profile could not be loaded.');
+
+    http_response_code(503);
+
+    exit('Your profile is temporarily unavailable.');
+}
+
+// Remove the session if the account is no longer active.
+if ($user === null) {
+
+    $_SESSION = [];
+
+    session_regenerate_id(true);
+
+    setFlashMessage(
+        'error',
+        'Your account is unavailable. Please log in again.'
+    );
+
+    redirectTo('login.php');
+}
+
+require_once __DIR__ . '/includes/header.php';
+
 ?>
 
-<section class="page-heading">
+<section class="hero">
 
-    <h1>Player Profile</h1>
+    <p class="eyebrow">Workshop Player Profile</p>
+
+    <h1>
+        Welcome, <?= escapeHtml($user['display_name']) ?>!
+    </h1>
 
     <p>
-        Track your progress, rewards, and achievements.
+        Manage your workshop account and follow
+        your Christmas adventure.
     </p>
 
 </section>
 
-<section class="panel profile-summary">
-
-    <h2>Guest Player</h2>
-
-    <p>
-        Create an account or log in to save your progress.
-    </p>
-
-    <div class="game-actions">
-
-        <a href="login.php" class="button">
-            Login
-        </a>
-
-        <a href="register.php" class="button secondary">
-            Register
-        </a>
-
-    </div>
-
-</section>
-
-<div class="profile-grid">
+<div class="profile-layout">
 
     <section class="panel">
 
-        <h2>Performance Statistics</h2>
+        <h2>Account Information</h2>
 
-        <div class="progress-item">
-            <span>Games Played</span>
-            <strong>0</strong>
+        <div class="profile-avatar" aria-hidden="true">
+
+            <?= escapeHtml(
+                strtoupper(
+                    substr($user['username'], 0, 1)
+                )
+            ) ?>
+
         </div>
 
-        <div class="progress-item">
-            <span>Games Completed</span>
-            <strong>0</strong>
-        </div>
+        <dl class="profile-details">
 
-        <div class="progress-item">
-            <span>Average Completion Time</span>
-            <strong>--:--</strong>
-        </div>
+            <dt>Display Name</dt>
 
-        <div class="progress-item">
-            <span>Average Moves</span>
-            <strong>0</strong>
-        </div>
+            <dd>
+                <?= escapeHtml($user['display_name']) ?>
+            </dd>
 
-        <div class="progress-item">
-            <span>Recommended Difficulty</span>
-            <strong>Normal</strong>
-        </div>
+            <dt>Username</dt>
+
+            <dd>
+                <?= escapeHtml($user['username']) ?>
+            </dd>
+
+            <dt>Email Address</dt>
+
+            <dd>
+                <?= escapeHtml($user['email']) ?>
+            </dd>
+
+            <dt>Member Since</dt>
+
+            <dd>
+                <?= escapeHtml(
+                    date(
+                        'F j, Y',
+                        strtotime($user['created_at'])
+                    )
+                ) ?>
+            </dd>
+
+        </dl>
+
+        <a href="index.php" class="button full-width">
+            Play a Puzzle
+        </a>
 
     </section>
 
     <section class="panel">
 
-        <h2>Achievements and Gifts</h2>
-
-        <p>No achievements unlocked yet.</p>
+        <h2>Player Progress</h2>
 
         <div class="progress-item">
-            <span>Total Gifts</span>
-            <strong>0</strong>
+
+            <span>Player Level</span>
+
+            <strong>
+                <?= escapeHtml($user['player_level']) ?>
+            </strong>
+
         </div>
 
         <div class="progress-item">
+
+            <span>Experience Points</span>
+
+            <strong>
+                <?= escapeHtml(
+                    $user['experience_points']
+                ) ?>
+            </strong>
+
+        </div>
+
+        <div class="progress-item">
+
+            <span>Gifts Earned</span>
+
+            <strong>
+                <?= escapeHtml($user['gifts_balance']) ?>
+            </strong>
+
+        </div>
+
+        <div class="progress-item">
+
             <span>Magic Resources</span>
-            <strong>0</strong>
+
+            <strong>
+                <?= escapeHtml($user['magic_balance']) ?>
+            </strong>
+
         </div>
+
+        <p class="muted">
+            Online puzzle statistics and rewards
+            will be connected in upcoming updates.
+        </p>
 
     </section>
 
     <section class="panel">
 
-        <h2>Story Progress</h2>
+        <h2>Christmas Story</h2>
 
         <h3>Chapter 1: The Missing Gifts</h3>
 
         <p>
-            Complete puzzles to unlock the next chapter.
+            Santa needs your help recovering the gifts
+            scattered across his workshop.
         </p>
 
-        <progress value="0" max="100">
-            0%
-        </progress>
+        <p class="muted">
+            Story progression will be unlocked
+            as the workshop expands.
+        </p>
 
-        <p>0% completed</p>
+    </section>
+
+    <section class="panel">
+
+        <h2>Achievements</h2>
+
+        <p>
+            Complete puzzles to earn festive achievements.
+        </p>
+
+        <p class="muted">
+            Achievement tracking is coming in a future update.
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Player Preferences</h2>
+
+        <p>
+            Personalize your puzzle theme, audio
+            and accessibility settings.
+        </p>
+
+        <p class="muted">
+            Account-based preference editing will
+            be available in the next development phase.
+        </p>
 
     </section>
 
@@ -109,41 +219,17 @@ require_once "includes/header.php";
         <h2>Friends and Challenges</h2>
 
         <p>
-            Log in to connect with friends, share
-            challenges, and solve puzzles together.
+            Connect with other workshop players
+            and solve Christmas puzzles together.
         </p>
 
-    </section>
-
-    <section class="panel">
-
-        <h2>Predictive Analytics</h2>
-
-        <p>
-            Complete more games to receive personalized
-            performance predictions.
+        <p class="muted">
+            Social features will be introduced
+            in a later update.
         </p>
-
-        <div class="progress-item">
-            <span>Predicted Completion Time</span>
-            <strong>Unavailable</strong>
-        </div>
-
-        <div class="progress-item">
-            <span>Predicted Moves</span>
-            <strong>Unavailable</strong>
-        </div>
-
-    </section>
-
-    <section class="panel">
-
-        <h2>Recent Games</h2>
-
-        <p>No game history available yet.</p>
 
     </section>
 
 </div>
 
-<?php require_once "includes/footer.php"; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

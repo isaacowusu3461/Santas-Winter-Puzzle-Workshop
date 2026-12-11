@@ -1,19 +1,39 @@
 <?php
-$pageTitle = $pageTitle ?? "Home";
-$currentPage = basename($_SERVER['PHP_SELF']);
-?>
 
+require_once __DIR__ . '/session.php';
+
+$pageTitle = $pageTitle ?? 'Home';
+
+$currentPage = basename($_SERVER['PHP_SELF']);
+
+$flash = getFlashMessage();
+
+$pages = [
+    'index.php' => 'Home',
+    'leaderboard.php' => 'Leaderboard'
+];
+
+if (isLoggedIn()) {
+    $pages['profile.php'] = 'Profile';
+} else {
+    $pages['login.php'] = 'Login';
+    $pages['register.php'] = 'Register';
+}
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>
-        <?= htmlspecialchars($pageTitle) ?> |
-        Santa's Winter Puzzle Workshop
+        <?= escapeHtml($pageTitle) ?>
+        | Santa's Winter Puzzle Workshop
     </title>
 
     <link rel="stylesheet" href="assets/css/style.css">
@@ -21,6 +41,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     <link rel="stylesheet" href="assets/css/assistance.css">
     <link rel="stylesheet" href="assets/css/themes.css">
     <link rel="stylesheet" href="assets/css/effects.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
 
     <script src="assets/js/main.js" defer></script>
     <script src="assets/js/puzzle-engine.js" defer></script>
@@ -47,39 +68,62 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             Santa's Winter Puzzle Workshop
         </a>
 
-        <button id="menu-toggle"
-                class="menu-toggle"
-                type="button"
-                aria-label="Toggle navigation"
-                aria-controls="main-nav"
-                aria-expanded="false">
+        <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-controls="main-nav"
+            aria-expanded="false"
+        >
             Menu
         </button>
 
         <nav id="main-nav" aria-label="Main navigation">
 
-            <?php
-            $pages = [
-                "index.php" => "Home",
-                "leaderboard.php" => "Leaderboard",
-                "profile.php" => "Profile",
-                "login.php" => "Login",
-                "register.php" => "Register"
-            ];
+            <?php foreach ($pages as $file => $label): ?>
 
-            foreach ($pages as $file => $label):
-                $active = $currentPage === $file;
-            ?>
+                <?php $active = $currentPage === $file; ?>
 
-                <a href="<?= htmlspecialchars($file) ?>"
-                   class="<?= $active ? 'active' : '' ?>"
-                   <?= $active ? 'aria-current="page"' : '' ?>>
-
-                    <?= htmlspecialchars($label) ?>
-
+                <a
+                    href="<?= escapeHtml($file) ?>"
+                    class="<?= $active ? 'active' : '' ?>"
+                    <?= $active ? 'aria-current="page"' : '' ?>
+                >
+                    <?= escapeHtml($label) ?>
                 </a>
 
             <?php endforeach; ?>
+
+            <?php if (isLoggedIn()): ?>
+
+                <span class="nav-player">
+                    Hello,
+                    <?= escapeHtml(
+                        $_SESSION['display_name'] ?? 'Player'
+                    ) ?>
+                </span>
+
+                <form
+                    action="logout.php"
+                    method="POST"
+                    class="logout-form"
+                >
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="<?= escapeHtml(csrfToken()) ?>"
+                    >
+
+                    <button
+                        type="submit"
+                        class="nav-logout"
+                    >
+                        Logout
+                    </button>
+                </form>
+
+            <?php endif; ?>
 
         </nav>
 
@@ -88,3 +132,16 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 </header>
 
 <main id="main-content" class="container">
+
+    <?php if ($flash !== null): ?>
+
+        <div
+            class="auth-alert <?= $flash['type'] === 'success'
+                ? 'auth-success'
+                : 'auth-error' ?>"
+            role="status"
+        >
+            <?= escapeHtml($flash['message']) ?>
+        </div>
+
+    <?php endif; ?>
