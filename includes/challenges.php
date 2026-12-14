@@ -491,15 +491,6 @@ final class Challenges
             );
         }
 
-        if (
-            $challenge['expires_at'] === null ||
-            $session['ended_at'] > $challenge['expires_at']
-        ) {
-            throw new DomainException(
-                'The challenge deadline has passed.'
-            );
-        }
-
         // Read both completed results. Zero is a valid score.
         $results = self::query(
             $connection,

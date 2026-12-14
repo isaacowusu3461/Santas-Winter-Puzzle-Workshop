@@ -609,3 +609,51 @@ body.reduced-motion *::after {
     transition: none !important;
     scroll-behavior: auto !important;
 }
+
+/* Final keyboard accessibility improvements. */
+
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+[contenteditable="true"]:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* Keep keyboard focus visible in night mode. */
+body[data-display-mode="night"] textarea:focus-visible,
+body[data-display-mode="night"] summary:focus-visible,
+body[data-display-mode="night"] [tabindex]:focus-visible,
+body[data-display-mode="night"] [contenteditable="true"]:focus-visible {
+    outline-color: #fbbf24;
+}
+
+/* Keep the skip-navigation link above other page elements. */
+.skip-link:focus,
+.skip-link:focus-visible {
+    z-index: 10000;
+}
+
+/* Respect the operating system's accessibility preference. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Preserve visible keyboard focus in high-contrast mode. */
+@media (forced-colors: active) {
+    :focus-visible {
+        outline: 3px solid Highlight !important;
+        outline-offset: 3px;
+    }
+}

@@ -2,18 +2,51 @@
 
 declare(strict_types=1);
 
+// Apply security headers before returning an application response.
+function sendSecurityHeaders(): void
+{
+    if (headers_sent()) {
+        return;
+    }
+
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: DENY');
+
+    header(
+        'Referrer-Policy: strict-origin-when-cross-origin'
+    );
+
+    header(
+        'Permissions-Policy: camera=(), microphone=(), geolocation=()'
+    );
+
+    // Prevent authenticated pages and tokens from being cached.
+    header('Cache-Control: no-store, private');
+
+    header('Pragma: no-cache');
+}
+
 // Start a secure session before displaying any HTML.
 function startSecureSession(): void
 {
+    sendSecurityHeaders();
+
     if (session_status() === PHP_SESSION_ACTIVE) {
         return;
     }
 
     $secure = !empty($_SERVER['HTTPS'])
-        && $_SERVER['HTTPS'] !== 'off';
+        && strtolower((string) $_SERVER['HTTPS']) !== 'off'
+        && $_SERVER['HTTPS'] !== '0';
 
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
+
+    // Never include session identifiers in page URLs.
+    ini_set('session.use_trans_sid', '0');
+
+    // Use the application's explicit cache-control headers.
+    session_cache_limiter('');
 
     session_name('santa_workshop_session');
 
@@ -50,7 +83,14 @@ function startSecureSession(): void
 // Generate a token to protect forms against CSRF.
 function csrfToken(): string
 {
-    if (empty($_SESSION['csrf_token'])) {
+    $token = $_SESSION['csrf_token'] ?? null;
+
+    // Replace missing or malformed session tokens.
+    if (
+        !is_string($token)
+        || strlen($token) !== 64
+        || !ctype_xdigit($token)
+    ) {
         $_SESSION['csrf_token'] = bin2hex(
             random_bytes(32)
         );
@@ -62,15 +102,23 @@ function csrfToken(): string
 // Check whether a submitted CSRF token is valid.
 function verifyCsrfToken(mixed $token): bool
 {
+    $expected = $_SESSION['csrf_token'] ?? null;
+
     return is_string($token)
-        && isset($_SESSION['csrf_token'])
-        && hash_equals($_SESSION['csrf_token'], $token);
+        && is_string($expected)
+        && strlen($token) === 64
+        && strlen($expected) === 64
+        && ctype_xdigit($token)
+        && ctype_xdigit($expected)
+        && hash_equals($expected, $token);
 }
 
 // Check whether the player is logged in.
 function isLoggedIn(): bool
 {
-    return isset($_SESSION['user_id']);
+    $userId = $_SESSION['user_id'] ?? null;
+
+    return is_int($userId) && $userId > 0;
 }
 
 // Return the current player's ID.
@@ -99,7 +147,7 @@ function getFlashMessage(): ?array
 
     unset($_SESSION['flash']);
 
-    return $message;
+    return is_array($message) ? $message : null;
 }
 
 // Redirect to another application page.
@@ -116,7 +164,7 @@ function requireLogin(): void
     if (!isLoggedIn()) {
         setFlashMessage(
             'error',
-            'Please log in to access your player profile.'
+            'Please log in to access this page.'
         );
 
         redirectTo('login.php');

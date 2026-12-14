@@ -1,0 +1,29 @@
+# Santa's Winter Puzzle Workshop
+# Protect internal application files.
+
+Options -Indexes
+
+DirectoryIndex index.php
+
+# Block access to internal application directories.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^(config|includes|database|tests|docs|node_modules|vendor|coverage)(/|$) - [F,L,NC]
+
+    # Block hidden files and directories.
+    RewriteRule (^|/)\. - [F,L]
+</IfModule>
+
+# Prevent access to sensitive files and backups.
+<FilesMatch "(?i)(^\.|\.sql$|\.log$|\.bak$|\.tmp$|\.dump$|\.ini$|\.md$|\.sh$|\.sql\.gz$|^composer\.(json|lock)$|^package(-lock)?\.json$)">
+    Require all denied
+</FilesMatch>
+
+# Apply additional browser security protections.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>

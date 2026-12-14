@@ -241,7 +241,7 @@ $gameplayContext = [
 
 </header>
 
-<main id="main-content" class="container">
+<main id="main-content" class="container" tabindex="-1">
 
     <?php if ($flash !== null): ?>
 

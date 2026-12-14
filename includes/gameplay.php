@@ -395,6 +395,43 @@ final class Gameplay
         }
     }
 
+    // Lock competitive players in a consistent order.
+    private static function lockChallengePlayers(
+        PDO $connection,
+        int $userId,
+        int $challengeId
+    ): void {
+        $challenge = self::query(
+            $connection,
+            'SELECT creator_id, receiver_id
+             FROM challenges
+             WHERE id = ?
+             AND (creator_id = ? OR receiver_id = ?)',
+            [$challengeId, $userId, $userId]
+        )->fetch();
+
+        if (!$challenge) {
+            throw new GameplayException(
+                'Challenge not found.',
+                404
+            );
+        }
+
+        $players = [
+            (int) $challenge['creator_id'],
+            (int) $challenge['receiver_id']
+        ];
+
+        sort($players, SORT_NUMERIC);
+
+        foreach ($players as $playerId) {
+            self::lockPlayer(
+                $connection,
+                $playerId
+            );
+        }
+    }
+
     // Retrieve a game owned by the authenticated player.
     private static function getSession(
         PDO $connection,
@@ -814,10 +851,21 @@ final class Gameplay
                 $data
             ) {
 
-                self::lockPlayer(
-                    $connection,
-                    $userId
-                );
+                // Competitive starts follow the same player locking order.
+                $requestedChallenge = $data['challenge_id'] ?? null;
+
+                if ($requestedChallenge !== null) {
+                    self::lockChallengePlayers(
+                        $connection,
+                        $userId,
+                        $requestedChallenge
+                    );
+                } else {
+                    self::lockPlayer(
+                        $connection,
+                        $userId
+                    );
+                }
 
                 // Return the existing game when a start is retried.
                 $existing = self::query(
@@ -1234,10 +1282,35 @@ final class Gameplay
                 $data
             ) {
 
-                self::lockPlayer(
+                // Read the session association before acquiring player locks.
+                $sessionReference = self::query(
                     $connection,
-                    $userId
-                );
+                    'SELECT challenge_id
+                     FROM game_sessions
+                     WHERE id = ?
+                     AND user_id = ?',
+                    [$sessionId, $userId]
+                )->fetch();
+
+                if (!$sessionReference) {
+                    throw new GameplayException(
+                        'Game session not found.',
+                        404
+                    );
+                }
+
+                if ($sessionReference['challenge_id'] !== null) {
+                    self::lockChallengePlayers(
+                        $connection,
+                        $userId,
+                        (int) $sessionReference['challenge_id']
+                    );
+                } else {
+                    self::lockPlayer(
+                        $connection,
+                        $userId
+                    );
+                }
 
                 $session = self::getSession(
                     $connection,

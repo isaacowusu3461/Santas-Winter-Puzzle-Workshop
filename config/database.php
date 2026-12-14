@@ -8,6 +8,8 @@ final class Database
 {
     private static ?PDO $connection = null;
 
+    private const MAX_TRANSACTION_ATTEMPTS = 3;
+
     // Load database credentials from the local configuration.
     private static function getConfig(): array
     {
@@ -122,28 +124,76 @@ final class Database
         }
     }
 
+    // Only retry errors caused by database locking conflicts.
+    public static function isRetryableTransactionError(
+        Throwable $error
+    ): bool {
+        if (!$error instanceof PDOException) {
+            return false;
+        }
+
+        $driverCode = (int) (
+            $error->errorInfo[1] ?? 0
+        );
+
+        return in_array(
+            $driverCode,
+            [1205, 1213],
+            true
+        );
+    }
+
     // Run related database operations as one transaction.
     public static function transaction(
         callable $callback
     ): mixed {
         $connection = self::connect();
 
-        $connection->beginTransaction();
-
-        try {
-            $result = $callback($connection);
-
-            $connection->commit();
-
-            return $result;
-
-        } catch (Throwable $error) {
-            if ($connection->inTransaction()) {
-                $connection->rollBack();
-            }
-
-            throw $error;
+        // Nested transactions are not supported.
+        if ($connection->inTransaction()) {
+            throw new LogicException(
+                'A database transaction is already active.'
+            );
         }
+
+        for (
+            $attempt = 1;
+            $attempt <= self::MAX_TRANSACTION_ATTEMPTS;
+            $attempt++
+        ) {
+            $connection->beginTransaction();
+
+            try {
+                $result = $callback($connection);
+
+                $connection->commit();
+
+                return $result;
+
+            } catch (Throwable $error) {
+
+                // Undo partial changes before attempting a retry.
+                if ($connection->inTransaction()) {
+                    $connection->rollBack();
+                }
+
+                if (
+                    $attempt >= self::MAX_TRANSACTION_ATTEMPTS ||
+                    !self::isRetryableTransactionError($error)
+                ) {
+                    throw $error;
+                }
+
+                // Give competing transactions time to finish.
+                usleep(
+                    random_int(20000, 60000) * $attempt
+                );
+            }
+        }
+
+        throw new RuntimeException(
+            'Database transaction could not be completed.'
+        );
     }
 
     // Release the shared connection.

@@ -3067,3 +3067,137 @@ All 1023 automated regression tests passed.
 
 Regression reruns and supplementary database verification
 checks are not counted as additional unique tests.
+
+
+---
+
+## Commit 21 - Security, Accessibility and Final Quality Assurance
+
+Date: 2026-12-14
+
+### Objective
+
+Strengthen application security, improve keyboard accessibility,
+reduce competitive gameplay locking conflicts, and verify existing
+functionality before production deployment.
+
+### Implementation
+
+- Restored the competitive challenge database migration.
+- Added Apache access restrictions for internal directories.
+- Added browser security response headers.
+- Strengthened session and CSRF token validation.
+- Disabled session identifiers in URLs.
+- Prevented caching of authenticated responses.
+- Removed duplicated challenge deadline validation.
+- Added consistent competitive player locking order.
+- Added bounded database transaction retries.
+- Improved skip-navigation keyboard focus.
+- Improved day and night mode focus indicators.
+- Added operating system reduced-motion support.
+- Added high-contrast keyboard focus support.
+- Added automated security tests.
+
+### Automated Security Testing
+
+| Category | Result |
+|---|---|
+| Session configuration and cookie protection | PASS |
+| CSRF generation and validation | PASS |
+| Session identity validation | PASS |
+| HTML output escaping | PASS |
+| Flash message handling | PASS |
+| Database retry error classification | PASS |
+| Bounded transaction recovery | PASS |
+| Nested transaction protection | PASS |
+
+Automated security tests: 42 passed, 0 failed.
+
+### Concurrent Competitive Gameplay Testing
+
+| Test range | Description | Result |
+|---|---|---|
+| T1-T7 | Independent accounts and challenge preparation | PASS |
+| T8-T12 | Concurrent final moves and completion | PASS |
+| T13-T15 | Score persistence and winner determination | PASS |
+| T16-T18 | Refresh, replay and reward duplication protection | PASS |
+
+Concurrent gameplay tests: 18 passed, 0 failed.
+
+### Manual Accessibility Testing
+
+| Test range | Description | Result |
+|---|---|---|
+| T19-T28 | Keyboard navigation and puzzle interaction | PASS |
+| T29-T38 | Visual accessibility and responsive layouts | PASS |
+
+Manual accessibility tests: 20 passed, 0 failed.
+
+### HTTP Security Testing
+
+| Test range | Description | Result |
+|---|---|---|
+| T39-T43 | Security and cache-control headers | PASS |
+| T44-T46 | Session cookie and URL protection | PASS |
+| T47-T48 | Guest page and API access restrictions | PASS |
+
+HTTP security tests: 10 passed, 0 failed.
+
+### Authentication Security Testing
+
+| Test range | Description | Result |
+|---|---|---|
+| T49-T51 | Invalid credentials and login attempt limiting | PASS |
+| T52-T53 | Invalid CSRF token rejection | PASS |
+| T54-T55 | Successful login and session regeneration | PASS |
+| T56-T58 | Logout and protected resource access | PASS |
+
+Authentication security tests: 10 passed, 0 failed.
+
+### Regression Testing
+
+All 28 automated test suites passed.
+
+- Existing automated tests: 1,023
+- New automated security tests: 42
+- Total automated regression tests: 1,065
+- Failed automated regression tests: 0
+
+### Commit 21 Test Summary
+
+| Test category | Passed | Failed |
+|---|---:|---:|
+| Automated security | 42 | 0 |
+| Concurrent gameplay | 18 | 0 |
+| Manual accessibility | 20 | 0 |
+| HTTP security | 10 | 0 |
+| Authentication security | 10 | 0 |
+| Total new tests | 100 | 0 |
+
+### Cumulative Project Test Results
+
+| Category | Total passed |
+|---|---:|
+| Automated tests | 1,065 |
+| Manual, integration, API and other verification tests | 953 |
+| Total unique tests | 2,018 |
+
+Previously executed regression tests are not counted again
+toward the cumulative unique test total.
+
+### Limitations and Deployment Follow-up
+
+- Apache access restrictions must be verified on Codd.
+- HTTPS Secure cookie behavior must be verified after deployment.
+- Login attempt limiting is session-based rather than account-wide.
+- Concurrent gameplay testing verifies the tested scenario but
+  does not guarantee the absence of all possible database deadlocks.
+- Database transaction retries provide bounded recovery from
+  recognized locking conflicts.
+- Accessibility checks are functional checks rather than a formal
+  WCAG compliance certification.
+
+### Final Status
+
+All Commit 21 tests passed. The application is ready for
+production deployment verification in Commit 22.
