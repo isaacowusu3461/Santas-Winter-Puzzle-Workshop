@@ -469,7 +469,26 @@ require_once "includes/header.php";
 
         <?php endif; ?>
 
-        <h2>Adaptive Play</h2>
+        <?php if (isLoggedIn()): ?>
+
+        <div class="story-home-entry">
+
+            <h3>Christmas Adventure</h3>
+
+            <p>
+                Complete puzzles, choose your story route
+                and earn additional Christmas gifts.
+            </p>
+
+            <a href="story.php" class="button secondary">
+                Continue Christmas Story
+            </a>
+
+        </div>
+
+    <?php endif; ?>
+
+    <h2>Adaptive Play</h2>
 
         <?php if (isLoggedIn()): ?>
 

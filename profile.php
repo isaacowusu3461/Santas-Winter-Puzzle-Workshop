@@ -7,6 +7,7 @@ require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/player.php';
 require_once __DIR__ . '/includes/player-statistics.php';
 require_once __DIR__ . '/includes/rewards.php';
+require_once __DIR__ . '/includes/story.php';
 
 requireLogin();
 
@@ -80,6 +81,22 @@ try {
 } catch (Throwable $error) {
 
     error_log('Profile achievements could not be loaded.');
+}
+
+$storyProgress = null;
+
+try {
+
+    $storyProgress = Story::getProgress(
+        currentUserId()
+    );
+
+} catch (Throwable $exception) {
+
+    error_log(
+        'Profile story: ' .
+        $exception->getMessage()
+    );
 }
 
 $themeNames = [
@@ -1731,5 +1748,64 @@ require_once __DIR__ . '/includes/header.php';
     <?php endif; ?>
 
 </div>
+
+<section class="panel">
+
+    <h2>Christmas Adventure Progress</h2>
+
+    <?php if ($storyProgress !== null): ?>
+
+        <p>
+
+            Chapters completed:
+
+            <?= $storyProgress['completed_chapters'] ?>
+
+            /
+
+            <?= $storyProgress['required_chapters'] ?>
+
+        </p>
+
+        <p>
+
+            Story gifts earned:
+
+            <?= $storyProgress['story_gifts_earned'] ?>
+
+        </p>
+
+        <label for="profile-story-progress">
+
+            Adventure progress:
+
+            <?= $storyProgress['story_progress'] ?>%
+
+        </label>
+
+        <progress
+            id="profile-story-progress"
+            class="story-progress"
+            value="<?= $storyProgress['story_progress'] ?>"
+            max="100"
+        ></progress>
+
+        <?php if ($storyProgress['finished']): ?>
+
+            <p>Christmas adventure completed!</p>
+
+        <?php endif; ?>
+
+    <?php else: ?>
+
+        <p>Story progress is temporarily unavailable.</p>
+
+    <?php endif; ?>
+
+    <a href="story.php" class="button">
+        View Christmas Adventure
+    </a>
+
+</section>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

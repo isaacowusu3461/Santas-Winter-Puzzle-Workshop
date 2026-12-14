@@ -2223,3 +2223,364 @@ regression tests passed.
 
 Commit 16 is ready for version control.
 
+
+
+---
+
+## Commit 17 - Branching Christmas Story
+
+**Date:** 2026-12-14
+
+**Status:** All tests passed.
+
+### Objective
+
+Implement an interactive Christmas storyline that allows
+players to make meaningful decisions, unlock different
+story chapters, earn gifts and progress through a
+persistent Christmas adventure.
+
+### Features Implemented
+
+- Four interactive Christmas story chapters.
+- Two alternative adventure routes.
+- Permanent player story decisions.
+- Puzzle completion-based progression.
+- Persistent chapter unlock and completion states.
+- Server-side story eligibility validation.
+- Transaction-safe chapter reward distribution.
+- Duplicate chapter reward prevention.
+- Account-specific story progression.
+- Overall story progress tracking.
+- Individual chapter milestone indicators.
+- Christmas adventure completion screen.
+- Gift transaction history integration.
+- Magic resource shop integration.
+- Authenticated story navigation.
+- Home page story entry point.
+- Player profile story progress.
+- CSRF-protected story decisions.
+- Responsive chapter layouts.
+- Accessible story decision controls.
+- Day and night mode compatibility.
+- Reduced motion compatibility.
+
+### Story Progression Rules
+
+| Chapter | Required Completed Puzzles | Gift Reward |
+| --- | ---: | ---: |
+| The Missing Gifts | 1 | 10 |
+| Village Rescue | 3 | 25 |
+| Winter Journey | 3 | 25 |
+| Final Delivery | 5 | 50 |
+
+The player begins with the Missing Gifts chapter.
+
+After completing the first puzzle milestone, the player
+chooses between visiting the Christmas Village and
+exploring the Winter Forest.
+
+The selected decision unlocks the corresponding
+intermediate chapter while the alternate route remains
+unavailable.
+
+Both routes eventually lead to the Final Delivery chapter.
+
+Each complete adventure consists of three chapters and
+awards a total of 85 gifts.
+
+### Automated Story Tests
+
+**Test file:** tests/story.test.php
+
+| ID | Test | Result |
+| --- | --- | --- |
+| T1 | Story service loads | PASS |
+| T2 | Four chapters configured | PASS |
+| T3 | Correct starting chapter | PASS |
+| T4 | Starting chapter has two choices | PASS |
+| T5 | Village decision unlocks village chapter | PASS |
+| T6 | Forest decision unlocks winter chapter | PASS |
+| T7 | Village chapter leads to final delivery | PASS |
+| T8 | Winter chapter leads to final delivery | PASS |
+| T9 | Final chapter ends story | PASS |
+| T10 | Empty final choice accepted | PASS |
+| T11 | Unknown chapter rejected | PASS |
+| T12 | Unknown choice rejected | PASS |
+| T13 | Missing branch choice rejected | PASS |
+| T14 | Skipping directly to final chapter rejected | PASS |
+| T15 | Switching from village to forest rejected | PASS |
+| T16 | Additional final chapter choice rejected | PASS |
+| T17 | Zero completions cannot finish first chapter | PASS |
+| T18 | First puzzle meets first milestone | PASS |
+| T19 | Two puzzles do not meet branch milestone | PASS |
+| T20 | Three puzzles meet branch milestone | PASS |
+| T21 | Four puzzles do not meet final milestone | PASS |
+| T22 | Five puzzles meet final milestone | PASS |
+| T23 | Additional completions remain eligible | PASS |
+| T24 | Negative completion count rejected | PASS |
+| T25 | Zero milestone rejected | PASS |
+| T26 | Negative milestone rejected | PASS |
+| T27 | Initial progress is zero | PASS |
+| T28 | One of five puzzles is twenty percent | PASS |
+| T29 | One of three puzzles is 33.3 percent | PASS |
+| T30 | Completed milestone is one hundred percent | PASS |
+| T31 | Progress capped at one hundred percent | PASS |
+| T32 | Invalid progress values rejected | PASS |
+| T33 | Deterministic reward transaction key | PASS |
+| T34 | Repeated reward key remains identical | PASS |
+| T35 | Different players have different reward keys | PASS |
+| T36 | Different chapters have different reward keys | PASS |
+| T37 | Invalid reward account rejected | PASS |
+| T38 | Invalid reward chapter rejected | PASS |
+| T39 | Invalid account progress rejected | PASS |
+| T40 | Invalid account completion rejected | PASS |
+| T41 | All four story chapters seeded | PASS |
+| T42 | First chapter requires one puzzle | PASS |
+| T43 | Village chapter requires three puzzles | PASS |
+| T44 | Winter chapter requires three puzzles | PASS |
+| T45 | Final chapter requires five puzzles | PASS |
+| T46 | First chapter awards ten gifts | PASS |
+| T47 | Village chapter awards twenty-five gifts | PASS |
+| T48 | Winter chapter awards twenty-five gifts | PASS |
+| T49 | Final chapter awards fifty gifts | PASS |
+| T50 | Both story routes have equal total rewards | PASS |
+
+**Passed:** 50
+
+**Failed:** 0
+
+### Manual Story and Frontend Tests
+
+#### Initial Story Progression
+
+| ID | Test | Result |
+| --- | --- | --- |
+| T1 | Register a new test account | PASS |
+| T2 | Story appears in authenticated navigation | PASS |
+| T3 | Story page loads successfully | PASS |
+| T4 | First chapter is unlocked | PASS |
+| T5 | Both intermediate chapters are locked | PASS |
+| T6 | Final delivery chapter is locked | PASS |
+| T7 | Initial story progress is zero | PASS |
+| T8 | First chapter requires a completed puzzle | PASS |
+| T9 | Abandoned puzzles do not count | PASS |
+| T10 | First completed puzzle enables chapter completion | PASS |
+
+#### Village Adventure Route
+
+| ID | Test | Result |
+| --- | --- | --- |
+| T11 | Both initial story choices are displayed | PASS |
+| T12 | Select the Christmas Village route | PASS |
+| T13 | First chapter becomes completed | PASS |
+| T14 | Gift balance increases by ten | PASS |
+| T15 | Village chapter becomes unlocked | PASS |
+| T16 | Winter chapter remains unavailable | PASS |
+| T17 | Refresh does not duplicate chapter reward | PASS |
+| T18 | Selected route persists after logout and login | PASS |
+| T19 | Three completed puzzles enable village completion | PASS |
+| T20 | Village chapter awards twenty-five gifts | PASS |
+| T21 | Final delivery chapter becomes unlocked | PASS |
+| T22 | Final chapter requires five completed puzzles | PASS |
+| T23 | Complete five puzzles and finish final delivery | PASS |
+| T24 | Final chapter awards fifty gifts | PASS |
+| T25 | Christmas Saved message appears | PASS |
+| T26 | Overall story progress reaches one hundred percent | PASS |
+| T27 | Total story rewards equal eighty-five gifts | PASS |
+
+#### Winter Adventure Route
+
+| ID | Test | Result |
+| --- | --- | --- |
+| T28 | Register a second fresh test account | PASS |
+| T29 | Complete one puzzle and select Winter Forest | PASS |
+| T30 | Winter chapter unlocks and village stays unavailable | PASS |
+| T31 | First account story progress remains unchanged | PASS |
+| T32 | Complete three puzzles and finish winter chapter | PASS |
+| T33 | Winter chapter awards twenty-five gifts | PASS |
+| T34 | Complete five puzzles and finish final delivery | PASS |
+| T35 | Winter route completes with eighty-five gifts | PASS |
+
+#### Integration and Accessibility
+
+| ID | Test | Result |
+| --- | --- | --- |
+| T36 | Profile displays correct story progress | PASS |
+| T37 | Story rewards appear in gift transaction history | PASS |
+| T38 | Story gifts can purchase magic resources | PASS |
+| T39 | Guest cannot access private story page | PASS |
+| T40 | Keyboard navigation supports story decisions | PASS |
+| T41 | Mobile layout displays chapter cards correctly | PASS |
+| T42 | Day mode readability | PASS |
+| T43 | Night mode readability | PASS |
+| T44 | Chrome and Safari compatibility | PASS |
+| T45 | Reduced motion settings respected | PASS |
+
+**Passed:** 45
+
+**Failed:** 0
+
+### Security and Duplicate Reward Tests
+
+| ID | Test | Expected Result | Result |
+| --- | --- | --- | --- |
+| T1 | Missing CSRF token | HTTP 403 | PASS |
+| T2 | Invalid CSRF token | HTTP 403 | PASS |
+| T3 | Unknown chapter | HTTP 400 | PASS |
+| T4 | Unknown choice | HTTP 400 | PASS |
+| T5 | Account override attempt | HTTP 400 | PASS |
+| T6 | Arbitrary reward amount | HTTP 400 | PASS |
+| T7 | SQL injection input | HTTP 400 | PASS |
+| T8 | Alternate locked chapter access | HTTP 400 | PASS |
+| T9 | Previous decision modification | HTTP 400 | PASS |
+| T10 | Duplicate chapter completion | No additional reward | PASS |
+| T11 | Premature chapter completion | HTTP 400 | PASS |
+| T12 | Unauthenticated story access | Login redirect | PASS |
+
+**Passed:** 12
+
+**Failed:** 0
+
+### Security and Data Integrity
+
+- Story decisions require authenticated player accounts.
+- Player identity is obtained from the authenticated session.
+- Story decisions require valid CSRF tokens.
+- Unknown chapter identifiers and decisions are rejected.
+- Clients cannot provide arbitrary gift reward amounts.
+- Locked chapters cannot be completed.
+- Puzzle milestones are validated using database records.
+- Abandoned puzzles do not contribute to story progression.
+- Previously confirmed story decisions cannot be changed.
+- Chapter completion and rewards use database transactions.
+- Deterministic transaction identifiers prevent duplicate rewards.
+- Prepared statements protect database queries.
+- Story progression remains isolated between player accounts.
+
+### Database Integration
+
+The implementation uses the existing database tables:
+
+- story_chapters
+- user_story_progress
+- game_sessions
+- user_profiles
+- gift_transactions
+- users
+
+The story chapter definitions provide puzzle milestones
+and gift reward amounts.
+
+Player decisions and completion states are stored in
+user_story_progress.
+
+Gift rewards are recorded in gift_transactions and added
+to the player's persistent gift balance.
+
+No additional database tables or schema migrations were
+required.
+
+### Graduate Requirement Coverage
+
+The branching Christmas story provides meaningful player
+decisions that determine the available progression path.
+
+The village and winter routes contain different narrative
+content and mutually exclusive intermediate chapters.
+
+Player decisions affect persistent chapter availability
+and cannot be changed after confirmation.
+
+Story progression is connected to puzzle completion,
+gift rewards, player profiles and the strategic magic
+resource system.
+
+### Design Decisions and Scope
+
+Story milestones use lifetime completed authenticated
+puzzles rather than requiring additional puzzles after
+each chapter.
+
+Both adventure routes provide equal total rewards to
+avoid making one route financially preferable.
+
+Players explicitly complete chapters and confirm story
+decisions before receiving rewards.
+
+Story decisions are processed through protected PHP
+forms rather than a separate JSON API.
+
+The automated tests focus on story rules, validation,
+progress calculations and seeded database configuration.
+
+Actual chapter persistence, reward distribution, branch
+isolation and duplicate submission behavior were verified
+through manual and security testing.
+
+### Full Automated Regression Results
+
+| Test Suite | Passed | Failed |
+| --- | ---: | ---: |
+| Puzzle engine | 15 | 0 |
+| Game session | 20 | 0 |
+| Puzzle assistance | 20 | 0 |
+| Puzzle visuals | 20 | 0 |
+| Game audio | 24 | 0 |
+| Database | 25 | 0 |
+| Authentication | 30 | 0 |
+| Player profiles and preferences | 30 | 0 |
+| Server-side gameplay | 40 | 0 |
+| Gameplay API client | 25 | 0 |
+| Adaptive difficulty | 40 | 0 |
+| Leaderboard | 54 | 0 |
+| Player statistics | 61 | 0 |
+| Theme customization | 40 | 0 |
+| Customization persistence | 30 | 0 |
+| Frontend theme customization | 50 | 0 |
+| Achievement engine | 50 | 0 |
+| Achievement reward persistence | 35 | 0 |
+| Reward integration | 32 | 0 |
+| Magic resources | 24 | 0 |
+| Christmas story | 50 | 0 |
+| **Total** | **715** | **0** |
+
+### Commit 17 Test Summary
+
+| Category | Passed | Failed |
+| --- | ---: | ---: |
+| New automated story tests | 50 | 0 |
+| Manual story and frontend tests | 45 | 0 |
+| Security and duplicate reward tests | 12 | 0 |
+| **Total new tests** | **107** | **0** |
+| Previous automated regression tests | 665 | 0 |
+
+### Cumulative Project Testing
+
+| Category | Total Passed |
+| --- | ---: |
+| Automated tests | 715 |
+| Manual, API, setup and database checks | 612 |
+| **Total cumulative tests** | **1327** |
+
+Repeated regression executions and preliminary syntax
+checks are not counted as additional unique tests.
+
+### Conclusion
+
+The branching Christmas story was successfully
+implemented and tested.
+
+Players can choose between two Christmas adventure
+routes, unlock chapters through puzzle completion,
+receive persistent gift rewards and complete the
+Christmas storyline.
+
+Both adventure routes were tested using separate
+player accounts.
+
+All 107 newly counted tests and all 665 previous
+automated regression tests passed.
+
+Commit 17 is ready for version control.
+

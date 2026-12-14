@@ -1,0 +1,200 @@
+/* Christmas story progression and chapter layouts. */
+
+.story-hero {
+    margin-bottom: 1.5rem;
+}
+
+.story-overview {
+    margin-bottom: 1.5rem;
+}
+
+.story-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0;
+}
+
+.story-summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid var(--border, #888);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.story-summary-item span {
+    font-size: 0.9rem;
+}
+
+.story-summary-item strong {
+    font-size: 1.75rem;
+}
+
+.story-progress {
+    display: block;
+    width: 100%;
+    height: 16px;
+    margin: 0.75rem 0 1rem;
+    accent-color: var(--primary, #237a43);
+}
+
+.story-chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.story-chapter {
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--border, #888);
+    border-radius: 12px;
+}
+
+.story-chapter-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.story-chapter-heading h3 {
+    margin: 0;
+}
+
+.story-state {
+    display: inline-block;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid currentColor;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.story-unlocked {
+    border: 2px solid var(--primary, #237a43);
+}
+
+.story-completed {
+    border: 2px solid var(--primary, #237a43);
+}
+
+.story-locked {
+    border-style: dashed;
+}
+
+.story-completed-label {
+    font-weight: 600;
+}
+
+.story-note {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.story-choice-form {
+    margin-top: 1.25rem;
+}
+
+.story-choice-form fieldset {
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 0 0 1rem;
+}
+
+.story-choice-form legend {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.story-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--border, #888);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.story-choice input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--primary, #237a43);
+}
+
+.story-choice:focus-within {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.story-choice:has(input:checked) {
+    border: 2px solid var(--primary, #237a43);
+}
+
+.story-choice-form button {
+    min-height: 44px;
+    max-width: 100%;
+    white-space: normal;
+}
+
+.story-message,
+.story-error,
+.story-victory {
+    padding: 1rem 1.25rem;
+    border: 1px solid currentColor;
+    border-radius: 10px;
+    margin: 1rem 0;
+    line-height: 1.6;
+}
+
+.story-error {
+    border-width: 2px;
+}
+
+.story-victory {
+    text-align: center;
+    border: 2px solid var(--primary, #237a43);
+}
+
+.story-victory h3 {
+    margin-top: 0;
+}
+
+@media (max-width: 700px) {
+
+    .story-chapter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-chapter {
+        padding: 1rem;
+    }
+
+    .story-choice-form button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .story-chapter,
+    .story-choice,
+    .story-progress {
+        animation: none !important;
+        transition: none !important;
+    }
+}

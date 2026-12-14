@@ -52,6 +52,7 @@ if (isLoggedIn()) {
 
     $pages['achievements.php'] = 'Achievements';
     $pages['magic.php'] = 'Magic';
+    $pages['story.php'] = 'Story';
 
     $pages['preferences.php'] = 'Preferences';
 
@@ -98,6 +99,7 @@ $gameplayContext = [
     <link rel="stylesheet" href="assets/css/customization.css">
     <link rel="stylesheet" href="assets/css/workshop-customization.css">
     <link rel="stylesheet" href="assets/css/achievements.css">
+    <link rel="stylesheet" href="assets/css/story.css">
 
     <script src="assets/js/player-preferences.js" defer></script>
     <script src="assets/js/main.js" defer></script>
