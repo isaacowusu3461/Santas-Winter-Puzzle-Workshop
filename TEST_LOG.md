@@ -2887,3 +2887,183 @@ All 25 automated test suites passed.
 All 209 new tests passed. All 904 automated regression
 tests passed. Regression reruns are not counted as new
 unique tests.
+
+---
+
+## Commit 20 - Predictive Analytics and Baseline Comparison
+
+**Date:** 2026-12-14
+**Status:** Passed
+
+### Implementation Summary
+
+- Implemented a recency-weighted statistical prediction model.
+- Used the three most recent completed individual gameplay sessions.
+- Assigned historical weights of 50%, 30% and 20%.
+- Implemented an equally weighted historical-average baseline.
+- Integrated predicted difficulty into adaptive puzzle generation.
+- Implemented board-size normalization for completion-time estimates.
+- Added normal-difficulty fallback for new players.
+- Stored predictions before gameplay begins.
+- Linked predictions to server-authoritative gameplay sessions.
+- Evaluated predictions only after successful puzzle completion.
+- Implemented absolute prediction error and mean absolute error.
+- Added percentage improvement and model comparison calculations.
+- Excluded abandoned games from prediction evaluation.
+- Preserved fixed difficulty for competitive challenges.
+- Excluded reset attempts and collaborative rooms from new predictions.
+- Implemented a secure, authenticated, read-only analytics API.
+- Added a responsive predictive analytics dashboard.
+- Added prediction previews, history and error trend comparisons.
+- Supported day mode, night mode and reduced motion.
+- Reused the existing difficulty_predictions database table.
+
+### Automated Predictive Model Tests
+
+| Category | Result |
+|---|---|
+| Historical gameplay validation | Passed |
+| Invalid and duplicate session exclusion | Passed |
+| Board-size normalization | Passed |
+| Recency-weighted calculations | Passed |
+| Historical baseline calculations | Passed |
+| Difficulty prediction | Passed |
+| New-player fallback | Passed |
+| Absolute prediction error | Passed |
+| Mean absolute error | Passed |
+| Percentage improvement | Passed |
+| Invalid input handling | Passed |
+
+**Result: 64/64 passed.**
+
+### Automated Database Integration Tests
+
+| Category | Result |
+|---|---|
+| Database structure verification | Passed |
+| Historical session retrieval | Passed |
+| Source session ordering | Passed |
+| Prediction persistence | Passed |
+| Prediction ownership | Passed |
+| Duplicate prediction prevention | Passed |
+| Completion boundary enforcement | Passed |
+| Actual completion-time persistence | Passed |
+| Prediction error calculations | Passed |
+| Model and baseline MAE | Passed |
+| Abandoned session exclusion | Passed |
+| Disabled account restrictions | Passed |
+| Temporary test data rollback | Passed |
+
+**Result: 55/55 passed.**
+
+### Controlled Model Evaluation
+
+The automated integration tests used three historical
+completion times of 60, 90 and 120 seconds.
+
+| Metric | Result |
+|---|---:|
+| Weighted predicted completion time | 81 seconds |
+| Historical baseline prediction | 90 seconds |
+| Controlled actual completion time | 85 seconds |
+| Predictive model absolute error | 4 seconds |
+| Baseline absolute error | 5 seconds |
+| Controlled error reduction | 20% |
+
+The 20% reduction applies only to the controlled integration
+test dataset. It does not establish that the predictive model
+consistently outperforms the baseline during real gameplay.
+
+### Manual Predictive Analytics Tests
+
+| Test Range | Category | Passed |
+|---|---|---:|
+| T1-T10 | Dashboard and navigation | 10/10 |
+| T11-T18 | New-player behavior | 8/8 |
+| T19-T28 | Personalized predictions | 10/10 |
+| T29-T38 | Prediction lifecycle | 10/10 |
+| T39-T45 | Baseline comparison and exclusions | 7/7 |
+| T46-T50 | Responsive design and accessibility | 5/5 |
+
+**Result: 50/50 passed.**
+
+### Security and API Tests
+
+| Test Range | Category | Passed |
+|---|---|---:|
+| S1-S7 | Authentication and valid API requests | 7/7 |
+| S8-S20 | Input validation | 13/13 |
+| S21-S25 | Unauthorized modifications | 5/5 |
+| S26-S32 | Account isolation and response security | 7/7 |
+| S33-S40 | Prediction lifecycle integrity | 8/8 |
+
+**Result: 40/40 passed.**
+
+### Database Persistence Verification
+
+| Verification | Result |
+|---|---|
+| Persisted prediction records | Passed |
+| Prediction status summary | Passed |
+| Measured model comparison | Passed |
+| Duplicate prediction detection | Passed |
+| Incorrect evaluation detection | Passed |
+| Incorrect error calculation detection | Passed |
+| Competitive session exclusion | Passed |
+| Account ownership verification | Passed |
+
+All database persistence verification checks passed,
+as confirmed during local testing.
+
+### Full Automated Regression
+
+All 27 automated test suites passed.
+
+- Previous automated tests: 904
+- New predictive analytics automated tests: 119
+- Total automated regression tests: 1023
+- Failed tests: 0
+
+### Implementation Decisions and Limitations
+
+- The predictive model uses statistical recency weighting
+  rather than a trained neural network.
+- The model requires three completed individual games
+  before generating personalized time predictions.
+- Board-size normalization assumes completion time scales
+  proportionally with the number of puzzle tiles.
+- Both time prediction models are evaluated against the
+  same completed gameplay sessions.
+- Mean absolute error measures completion-time prediction
+  accuracy, not difficulty classification accuracy.
+- No independent ground-truth difficulty labels are used.
+- Real gameplay results may favor either prediction model.
+- Actual gameplay MAE values are available through the
+  analytics dashboard but were not transcribed into this log.
+- Security testing covers the implemented API boundaries
+  but does not constitute exhaustive penetration testing.
+
+### Commit 20 Test Summary
+
+| Test Category | Passed | Failed | Total |
+|---|---:|---:|---:|
+| Predictive model tests | 64 | 0 | 64 |
+| Database integration tests | 55 | 0 | 55 |
+| Manual integration tests | 50 | 0 | 50 |
+| Security and API tests | 40 | 0 | 40 |
+| Total | 209 | 0 | 209 |
+
+### Cumulative Project Testing Summary
+
+| Category | Previous Total | New Tests | Current Total |
+|---|---:|---:|---:|
+| Automated tests | 904 | 119 | 1023 |
+| Manual, API, security and other checks | 805 | 90 | 895 |
+| Total unique tests | 1709 | 209 | 1918 |
+
+All 209 new tests passed.
+
+All 1023 automated regression tests passed.
+
+Regression reruns and supplementary database verification
+checks are not counted as additional unique tests.

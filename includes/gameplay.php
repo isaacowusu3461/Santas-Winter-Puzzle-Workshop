@@ -7,6 +7,7 @@ require_once __DIR__ . '/adaptive-difficulty.php';
 require_once __DIR__ . '/rewards.php';
 require_once __DIR__ . '/magic.php';
 require_once __DIR__ . '/challenges.php';
+require_once __DIR__ . '/predictive-analytics.php';
 
 // Handle errors that can safely be returned to the player.
 class GameplayException extends RuntimeException
@@ -904,6 +905,9 @@ final class Gameplay
 
                 $challengeId = $data['challenge_id'] ?? null;
 
+                // Only newly generated individual puzzles receive predictions.
+                $prediction = null;
+
                 if ($challengeId !== null) {
 
                     try {
@@ -1019,17 +1023,19 @@ final class Gameplay
 
                 } else {
 
-                    // Retrieve only the three latest completed games.
-                    $recentGames = self::recentCompleted(
-                        $userId,
-                        3
+                    // Retrieve only completed individual gameplay sessions.
+                    $recentGames = PredictiveAnalytics::getSourceGames(
+                        $connection,
+                        $userId
                     );
 
-                    // Select the difficulty before generating the board.
-                    $decision = AdaptiveDifficulty::evaluate(
+                    // Predict difficulty before generating the next board.
+                    $prediction = PredictiveAnalytics::predict(
                         $recentGames,
                         $size
                     );
+
+                    $decision = $prediction;
 
                     $difficulty =
                         $decision['difficulty'];
@@ -1118,6 +1124,17 @@ final class Gameplay
 
                 $sessionId = (int)
                     $connection->lastInsertId();
+
+                // Save the prediction before returning the playable board.
+                if ($prediction !== null) {
+
+                    PredictiveAnalytics::savePrediction(
+                        $connection,
+                        $userId,
+                        $sessionId,
+                        $prediction
+                    );
+                }
 
                 $session = self::getSession(
                     $connection,
@@ -1629,6 +1646,13 @@ final class Gameplay
                         'solved',
                         $board
                     );
+
+                // Evaluate predictions using the saved completion time.
+                PredictiveAnalytics::evaluateCompletion(
+                    $connection,
+                    $userId,
+                    $sessionId
+                );
 
                 // Save the competitive result before awarding achievements.
                 if ($session['challenge_id'] !== null) {
