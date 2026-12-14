@@ -1,0 +1,202 @@
+/* Collaborative room creation and history. */
+
+.collaboration-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+    );
+    gap: 1.25rem;
+}
+
+.collaboration-history {
+    margin-top: 1.5rem;
+}
+
+.collaboration-room-card {
+    border: 1px solid currentColor;
+    border-radius: 12px;
+    padding: 1rem;
+    min-width: 0;
+}
+
+.collaboration-room-card h3 {
+    overflow-wrap: anywhere;
+}
+
+.collaboration-message:not(:empty) {
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+}
+
+/* Shared gameplay layout. */
+
+.collaborative-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 290px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.collaboration-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.collaboration-details dt {
+    font-weight: 600;
+}
+
+.collaboration-details dd {
+    margin: 0;
+    text-align: right;
+}
+
+#shared-room-code {
+    display: block;
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+    overflow-wrap: anywhere;
+    margin-bottom: 0.75rem;
+}
+
+#shared-member-list {
+    list-style: none;
+    padding: 0;
+}
+
+#shared-member-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid currentColor;
+    overflow-wrap: anywhere;
+}
+
+#shared-member-list span {
+    font-size: 0.875rem;
+}
+
+/* Shared puzzle board and festive themes. */
+
+.shared-puzzle-board {
+    --shared-size: 4;
+    --shared-tile-color: #236443;
+
+    display: grid;
+    grid-template-columns: repeat(
+        var(--shared-size),
+        minmax(0, 1fr)
+    );
+    gap: 4px;
+    width: 100%;
+    max-width: 620px;
+    aspect-ratio: 1;
+    margin: 1.25rem auto;
+    padding: 6px;
+    border: 2px solid currentColor;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.shared-puzzle-board[data-theme="village"] {
+    --shared-tile-color: #9c3038;
+}
+
+.shared-puzzle-board[data-theme="winter"] {
+    --shared-tile-color: #245b91;
+}
+
+.shared-tile {
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 5px;
+    background: var(--shared-tile-color);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: clamp(0.7rem, 2vw, 1.5rem);
+    cursor: pointer;
+    transition: filter 150ms ease;
+}
+
+.shared-tile:hover:not(:disabled) {
+    filter: brightness(1.15);
+}
+
+.shared-tile:focus-visible {
+    outline: 3px solid #f2b84b;
+    outline-offset: -3px;
+}
+
+.shared-tile[aria-disabled="true"] {
+    cursor: default;
+}
+
+.shared-empty {
+    background: rgba(128, 128, 128, 0.15);
+    border-radius: 5px;
+}
+
+.shared-completion {
+    margin-top: 1.25rem;
+    padding: 1.25rem;
+    border: 2px solid currentColor;
+    border-radius: 12px;
+}
+
+#shared-game-message {
+    min-height: 2rem;
+    overflow-wrap: anywhere;
+}
+
+.collaborative-layout .button,
+.collaboration-grid .button {
+    min-height: 44px;
+}
+
+#collaborative-game [hidden] {
+    display: none !important;
+}
+
+/* Responsive layout for smaller screens. */
+
+@media (max-width: 760px) {
+
+    .collaborative-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .shared-puzzle-board {
+        gap: 3px;
+        padding: 4px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .shared-puzzle-board {
+        gap: 2px;
+    }
+
+    .shared-tile {
+        border-radius: 3px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shared-tile {
+        transition: none;
+    }
+}
+
+body[data-reduced-motion="true"] .shared-tile {
+    transition: none;
+}

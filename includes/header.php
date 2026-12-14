@@ -55,6 +55,7 @@ if (isLoggedIn()) {
     $pages['story.php'] = 'Story';
     $pages['social.php'] = 'Friends';
     $pages['challenges.php'] = 'Challenges';
+    $pages['collaboration.php'] = 'Collaboration';
 
     $pages['preferences.php'] = 'Preferences';
 
@@ -103,6 +104,7 @@ $gameplayContext = [
     <link rel="stylesheet" href="assets/css/achievements.css">
     <link rel="stylesheet" href="assets/css/story.css">
     <link rel="stylesheet" href="assets/css/social.css">
+    <link rel="stylesheet" href="assets/css/collaboration.css">
 
     <script src="assets/js/player-preferences.js" defer></script>
     <script src="assets/js/main.js" defer></script>
@@ -119,6 +121,8 @@ $gameplayContext = [
     <script src="assets/js/theme-customization.js" defer></script>
     <script src="assets/js/achievements.js" defer></script>
     <script src="assets/js/magic.js" defer></script>
+    <script src="assets/js/collaboration-api.js" defer></script>
+    <script src="assets/js/collaboration.js" defer></script>
 
 </head>
 

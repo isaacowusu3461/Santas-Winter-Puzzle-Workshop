@@ -480,6 +480,176 @@ final class Rewards
         ];
     }
 
+    // Award Christmas Teamwork after a valid shared puzzle completion.
+    public static function awardCollaborativeCompletion(
+        PDO $connection,
+        int $userId,
+        int $gameId
+    ): bool {
+
+        if (!$connection->inTransaction()) {
+
+            throw new LogicException(
+                'Collaborative rewards require an active transaction.'
+            );
+        }
+
+        self::validatePlayer(
+            $connection,
+            $userId,
+            true
+        );
+
+        // Only players who contributed to a completed room qualify.
+        $completion = self::query(
+            $connection,
+            "SELECT g.id
+             FROM collaborative_games g
+             INNER JOIN collaborative_members m
+                 ON m.game_id = g.id
+             WHERE g.id = ?
+               AND g.status = 'completed'
+               AND g.completed_at IS NOT NULL
+               AND m.user_id = ?
+               AND m.moves_made > 0",
+            [$gameId, $userId]
+        )->fetch();
+
+        if (!$completion) {
+
+            throw new DomainException(
+                'A valid collaborative contribution is required.'
+            );
+        }
+
+        $balances = self::getBalances(
+            $connection,
+            $userId,
+            true
+        );
+
+        $definition = self::query(
+            $connection,
+            "SELECT
+                id,
+                title,
+                gift_reward,
+                xp_reward
+             FROM achievements
+             WHERE achievement_code = 'collaborative_win'"
+        )->fetch();
+
+        if (!$definition) {
+
+            throw new RuntimeException(
+                'Collaborative achievement is missing.'
+            );
+        }
+
+        // Check the unlock while holding the player's account lock.
+        $existing = self::query(
+            $connection,
+            'SELECT user_id
+             FROM user_achievements
+             WHERE user_id = ?
+               AND achievement_id = ?
+             FOR UPDATE',
+            [
+                $userId,
+                $definition['id']
+            ]
+        )->fetch();
+
+        if ($existing) {
+
+            return false;
+        }
+
+        $giftReward = (int) $definition['gift_reward'];
+
+        $xpReward = (int) $definition['xp_reward'];
+
+        $newGifts =
+            $balances['gifts_balance'] + $giftReward;
+
+        $newExperience =
+            $balances['experience_points'] + $xpReward;
+
+        if (
+            $newGifts > 4294967295 ||
+            $newExperience > 4294967295
+        ) {
+
+            throw new OverflowException(
+                'Player reward balance exceeds the supported limit.'
+            );
+        }
+
+        $newLevel = Achievements::calculateLevel(
+            $newExperience
+        );
+
+        // Collaborative rooms are not individual gameplay sessions.
+        self::query(
+            $connection,
+            'INSERT INTO user_achievements (
+                user_id,
+                achievement_id,
+                session_id,
+                unlocked_at
+             )
+             VALUES (?, ?, NULL, UTC_TIMESTAMP())',
+            [
+                $userId,
+                $definition['id']
+            ]
+        );
+
+        if ($giftReward > 0) {
+
+            self::query(
+                $connection,
+                'INSERT INTO gift_transactions (
+                    user_id,
+                    session_id,
+                    amount,
+                    reason,
+                    transaction_key,
+                    created_at
+                 )
+                 VALUES (
+                    ?, NULL, ?, ?, ?, UTC_TIMESTAMP()
+                 )',
+                [
+                    $userId,
+                    $giftReward,
+                    'Achievement: ' . $definition['title'],
+                    Achievements::getTransactionKey(
+                        $userId,
+                        'collaborative_win'
+                    )
+                ]
+            );
+        }
+
+        self::query(
+            $connection,
+            'UPDATE user_profiles
+             SET gifts_balance = ?,
+                 experience_points = ?,
+                 player_level = ?
+             WHERE user_id = ?',
+            [
+                $newGifts,
+                $newExperience,
+                $newLevel,
+                $userId
+            ]
+        );
+
+        return true;
+    }
+
     // Award rewards independently when an existing transaction
     // is not already available.
     public static function processCompletion(
@@ -594,10 +764,8 @@ final class Rewards
             $achievement['unlocked'] =
                 $achievement['unlocked_at'] !== null;
 
-            $achievement['available'] =
-                $achievement['achievement_code']
-                    !== 'collaborative_win' ||
-                $achievement['unlocked'];
+            // All eight achievements are now available.
+            $achievement['available'] = true;
         }
 
         unset($achievement);

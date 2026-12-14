@@ -203,10 +203,10 @@ try {
     );
 
     testReward(
-        'T16 - Seven solo achievements available',
+        'T16 - All eight achievements available',
         fn () =>
             Rewards::getSummary($userId)['available_achievements']
-                === 7
+                === 8
     );
 
     testReward(
