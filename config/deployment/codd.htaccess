@@ -1,0 +1,9 @@
+# Santa's Winter Puzzle Workshop
+# Isaac Owusu
+# CSC 6370 - Web Programming
+# Codd-compatible Apache configuration
+
+# Protect hidden files and sensitive development files.
+<FilesMatch "(?i)(^\.|\.sql$|\.log$|\.bak$|\.tmp$|\.dump$|\.ini$|\.md$|\.sh$|\.sql\.gz$|^composer\.(json|lock)$|^package(-lock)?\.json$)">
+    Require all denied
+</FilesMatch>

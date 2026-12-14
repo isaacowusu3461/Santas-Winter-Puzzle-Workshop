@@ -1,0 +1,2 @@
+# Prevent direct HTTP access to internal application files.
+Require all denied

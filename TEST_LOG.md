@@ -3201,3 +3201,251 @@ toward the cumulative unique test total.
 
 All Commit 21 tests passed. The application is ready for
 production deployment verification in Commit 22.
+
+
+---
+
+## Commit 22 - Production Deployment and Documentation
+
+### Date
+
+December 14, 2026
+
+### Objective
+
+Deploy Santa's Winter Puzzle Workshop to the Georgia State University
+Codd server, configure the production database, protect sensitive
+application files, and verify all major features in the production
+environment.
+
+### Implementation
+
+- Verified the Codd hosting environment.
+- Reviewed the database schema for MariaDB compatibility.
+- Prepared the production deployment directories.
+- Installed all 17 application database tables.
+- Applied the competitive challenge migration.
+- Imported eight achievements and four story chapters.
+- Preserved the existing employees table and its three records.
+- Packaged committed application files using Git archive.
+- Uploaded and extracted the application into private staging.
+- Deployed required PHP, JavaScript, CSS, and asset files.
+- Stored production database credentials outside public_html.
+- Configured Apache access using narrowly scoped ACL permissions.
+- Protected internal configuration and include directories.
+- Resolved an Apache HTTP 500 configuration error.
+- Added a Codd-compatible Apache configuration.
+- Updated README.md.
+- Created DEPLOYMENT.md.
+
+### Production Environment
+
+- Hosting: Georgia State University Codd
+- PHP CLI: 8.5.13
+- Database: MariaDB 10.3.39
+- Web server: Apache
+
+Production URL:
+
+https://codd.cs.gsu.edu/~iowusu2/WP/PW/Santas-Winter-Puzzle-Workshop/
+
+### Database and Staging Verification
+
+| Test | Description | Result |
+| --- | --- | --- |
+| DB1 | Verify 17 application tables | PASS |
+| DB2 | Verify 18 total database tables | PASS |
+| DB3 | Verify existing employee records are preserved | PASS |
+| DB4 | Verify challenge_id column | PASS |
+| DB5 | Verify competitive challenge index | PASS |
+| DB6 | Verify competitive challenge foreign key | PASS |
+| DB7 | Verify eight seeded achievements | PASS |
+| DB8 | Verify four seeded story chapters | PASS |
+| DB9 | Verify clean initial user database | PASS |
+| DB10 | Verify application archive extraction | PASS |
+
+Result: 10/10 passed.
+
+### Production Database Connection
+
+| Test | Description | Result |
+| --- | --- | --- |
+| DC1 | Load production configuration | PASS |
+| DC2 | Establish PDO database connection | PASS |
+| DC3 | Verify production database name | PASS |
+| DC4 | Verify MariaDB server version | PASS |
+| DC5 | Retrieve achievement count | PASS |
+| DC6 | Retrieve story chapter count | PASS |
+
+Result: 6/6 passed.
+
+### Production Security Tests
+
+| Test | Description | Result |
+| --- | --- | --- |
+| S1 | Access production homepage | PASS |
+| S2 | Access index.php directly | PASS |
+| S3 | Reject direct database configuration access | PASS |
+| S4 | Reject direct configuration loader access | PASS |
+| S5 | Reject direct internal session file access | PASS |
+| S6 | Reject direct .htaccess access | PASS |
+| S7 | Prevent public database schema access | PASS |
+| S8 | Prevent public Git metadata access | PASS |
+| S9 | Prevent public test log access | PASS |
+| S10 | Prevent public automated test access | PASS |
+
+Result: 10/10 passed.
+
+### Initial Website Functionality
+
+| Test | Description | Result |
+| --- | --- | --- |
+| F1 | Homepage loads successfully | PASS |
+| F2 | Festive CSS styling displays correctly | PASS |
+| F3 | Puzzle initializes correctly | PASS |
+| F4 | Puzzle images load | PASS |
+| F5 | Navigation links work | PASS |
+| F6 | Registration page loads | PASS |
+| F7 | Login page loads | PASS |
+| F8 | Leaderboard loads without database errors | PASS |
+| F9 | No unexpected developer console errors | PASS |
+| F10 | No unexpected HTTP 404 or 500 network errors | PASS |
+
+Result: 10/10 passed.
+
+### Production Regression Tests
+
+#### Authentication and Preferences
+
+| Test | Description | Result |
+| --- | --- | --- |
+| T1 | Register a production test account | PASS |
+| T2 | Log in with registered credentials | PASS |
+| T3 | Reject incorrect credentials | PASS |
+| T4 | Display player profile | PASS |
+| T5 | Update display name and biography | PASS |
+| T6 | Change preferred board size | PASS |
+| T7 | Change festive theme and visual mode | PASS |
+| T8 | Enable night mode and reduced motion | PASS |
+| T9 | Verify persistent preferences | PASS |
+| T10 | Verify logout and protected page access | PASS |
+
+#### Gameplay and Adaptive Difficulty
+
+| Test | Description | Result |
+| --- | --- | --- |
+| T11 | Start authenticated 3x3 puzzle | PASS |
+| T12 | Verify legal tile movement | PASS |
+| T13 | Reject illegal tile movement | PASS |
+| T14 | Verify timer and move counter | PASS |
+| T15 | Verify hint allowance | PASS |
+| T16 | Verify undo and restored board state | PASS |
+| T17 | Complete puzzle and display completion screen | PASS |
+| T18 | Verify completed session in profile | PASS |
+| T19 | Verify adaptive difficulty after three puzzles | PASS |
+| T20 | Verify abandoned session status | PASS |
+
+#### Rewards, Magic and Story
+
+| Test | Description | Result |
+| --- | --- | --- |
+| T21 | Unlock first-puzzle achievement | PASS |
+| T22 | Verify earned gifts and experience | PASS |
+| T23 | Prevent duplicate rewards after refresh | PASS |
+| T24 | Verify earned magic balance | PASS |
+| T25 | Purchase magic using gifts | PASS |
+| T26 | Verify magic hint cost | PASS |
+| T27 | Verify magic move cost | PASS |
+| T28 | Reject insufficient magic | PASS |
+| T29 | Complete and claim first story chapter | PASS |
+| T30 | Verify persistent branching story progression | PASS |
+
+#### Social and Collaborative Gameplay
+
+| Test | Description | Result |
+| --- | --- | --- |
+| T31 | Register second production account | PASS |
+| T32 | Send friend request | PASS |
+| T33 | Accept friend request | PASS |
+| T34 | Verify friendship for both players | PASS |
+| T35 | Create competitive challenge | PASS |
+| T36 | Accept competitive challenge | PASS |
+| T37 | Complete challenge and verify result | PASS |
+| T38 | Create and join collaborative room | PASS |
+| T39 | Verify synchronized collaborative moves | PASS |
+| T40 | Complete collaborative puzzle and verify rewards | PASS |
+
+#### Analytics and Production Quality
+
+| Test | Description | Result |
+| --- | --- | --- |
+| T41 | Display completed gameplay on leaderboard | PASS |
+| T42 | Verify leaderboard filters and ranking | PASS |
+| T43 | Verify personal gameplay statistics | PASS |
+| T44 | Verify eligible predictive analytics sessions | PASS |
+| T45 | Generate prediction before puzzle completion | PASS |
+| T46 | Verify actual time and prediction errors | PASS |
+| T47 | Verify baseline comparison | PASS |
+| T48 | Verify responsive mobile layout | PASS |
+| T49 | Verify keyboard navigation and reduced motion | PASS |
+| T50 | Verify Secure, HttpOnly and SameSite cookies | PASS |
+
+Production regression result: 50/50 passed.
+
+### Issue Encountered and Resolution
+
+The original Apache .htaccess configuration caused an HTTP 500
+Internal Server Error on the Codd server.
+
+The system-wide Apache error log was inaccessible because the
+student account did not have sufficient permissions.
+
+A minimal Apache configuration was tested successfully. A
+Codd-compatible FilesMatch configuration was then installed,
+while individual directory protections were retained for the
+config and includes directories.
+
+All ten production security tests subsequently passed.
+
+The exact unsupported Apache directive was not identified.
+
+### Testing Limitations
+
+- Production browser test results were manually verified.
+- Production checks are targeted regression checks rather than
+  a complete rerun of every automated test suite.
+- The exact unsupported Apache directive remains unidentified.
+- Production security checks do not constitute a formal
+  penetration test or security certification.
+- Cumulative totals represent recorded successful test
+  executions and verification checks, not unique test cases.
+
+### Commit 22 Testing Summary
+
+| Category | Passed |
+| --- | ---: |
+| Database and staging verification | 10 |
+| Production database connection | 6 |
+| Production security | 10 |
+| Initial website functionality | 10 |
+| Production regression testing | 50 |
+| Total | 86 |
+
+### Cumulative Testing Summary
+
+| Category | Total |
+| --- | ---: |
+| Previous recorded successful checks | 2018 |
+| Commit 22 production checks | 86 |
+| Automated test executions | 1065 |
+| Manual and other verification checks | 1039 |
+| Total recorded successful checks | 2104 |
+
+### Final Result
+
+All 86 production deployment and regression checks passed.
+
+Santa's Winter Puzzle Workshop was successfully deployed to
+the Georgia State University Codd server and verified in the
+production environment.
+
