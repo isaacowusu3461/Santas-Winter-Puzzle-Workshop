@@ -1374,3 +1374,542 @@ Commit 14 — Advanced Festive Themes and Customization
 - Preserve saved player preferences and puzzle readability.
 - Verify responsive layouts, reduced motion and performance.
 - Add automated and browser verification tests.
+
+
+---
+
+## Commit 14 - Advanced Festive Themes and Customization
+
+**Completion date:** 2026-12-14 02:39:53 EST
+
+**Status:** Passed
+
+### Phase 1 - Implementation
+
+#### Implemented Features
+
+- Advanced festive theme customization.
+- Evergreen, Cranberry, Gold and Ice accent palettes.
+- Classic, Rounded and Festive tile styles.
+- Configurable snowfall intensity.
+- Optional festive decorations.
+- Optional smooth appearance transitions.
+- Persistent account customization using MySQL JSON storage.
+- Live customization preview.
+- Independent customization save and reset operations.
+- Server-side customization validation.
+- Authenticated preferences API.
+- Day and night mode compatibility.
+- Reduced-motion accessibility support.
+- Performance-based snowfall particle limits.
+- Background tab animation pausing.
+- Guest defaults and account isolation.
+- Integration with existing gameplay, audio and visual modes.
+
+#### Created Files
+
+- includes/theme-customization.php
+- api/preferences.php
+- assets/css/customization.css
+- assets/css/workshop-customization.css
+- assets/js/customization-preview.js
+- assets/js/theme-customization.js
+- tests/theme-customization.test.php
+- tests/customization-persistence.test.php
+- tests/theme-customization.test.js
+
+#### Modified Files
+
+- includes/player.php
+- includes/header.php
+- preferences.php
+- TEST_LOG.md
+
+### Phase 2 - Testing and Finalization
+
+#### Phase 14.1 - Theme Customization Backend
+
+- All 40 automated backend tests passed.
+- Verified default settings, validation and normalization.
+- Verified JSON encoding and decoding.
+- Verified invalid and legacy customization fallback behavior.
+- Verified reduced-motion priority.
+- Verified snowfall particle limits.
+- Verified settings immutability.
+
+#### Phase 14.2 - Persistent Customization Preferences
+
+- All 30 automated persistence tests passed.
+- All six manual API tests passed.
+- Verified customization persistence and account isolation.
+- Verified independent preference updates and resets.
+- Verified invalid input rejection.
+- Verified authenticated API access.
+- Verified unsupported HTTP method rejection.
+- Verified protection against account identity manipulation.
+
+#### Phase 14.3 - Customization Interface and Live Preview
+
+- All 30 manual browser tests passed.
+- Verified all customization controls.
+- Verified live accent, snowfall and tile previews.
+- Verified unsaved change indicators.
+- Verified discard-preview functionality.
+- Verified save and reset operations.
+- Verified persistence after refresh and login.
+- Verified CSRF protection and invalid input handling.
+- Verified responsive layout and accessibility.
+
+#### Phase 14.4 - Advanced Festive Effects and Transitions
+
+- All 30 manual browser tests passed.
+- Verified all four accent palettes.
+- Verified all three tile styles.
+- Verified image and combined visual mode compatibility.
+- Verified snowfall particle counts.
+- Verified optional decorations and transitions.
+- Verified day and night appearance.
+- Verified reduced-motion behavior.
+- Verified large-board performance limits.
+- Verified background tab animation pausing.
+- Verified existing gameplay and assistance compatibility.
+
+#### Phase 14.5 - Frontend Integration and Automated Testing
+
+- All 50 frontend automated tests passed.
+- Default settings and normalization: 10 tests.
+- Accent, snowfall and tile validation: 10 tests.
+- Invalid types and fallback behavior: 5 tests.
+- Snowfall and performance limits: 10 tests.
+- Accessibility and settings independence: 10 tests.
+- Static frontend integration: 5 tests.
+
+#### Phase 14.6 - Manual Browser Testing
+
+- All 30 manual browser tests passed.
+- Tested in Google Chrome and Apple Safari.
+- Verified account isolation and persistence.
+- Verified end-to-end customization workflows.
+- Verified gameplay completion and statistics integration.
+- Verified keyboard navigation and gameplay.
+- Verified mobile and tablet viewport layouts.
+- Verified animation lifecycle and extended gameplay.
+- Verified cross-browser customization synchronization.
+
+#### Phase 14.7 - Database Verification and Final Regression
+
+- All 15 database verification tests passed.
+- DB1: Customization column exists.
+- DB2: Original table structure remains intact.
+- DB3: Saved customization records exist.
+- DB4: Saved customization values verified.
+- DB5: Account isolation verified.
+- DB6: Valid JSON records.
+- DB7: Valid JSON objects.
+- DB8: All five required settings present.
+- DB9: Valid accent colors.
+- DB10: Valid snowfall intensities.
+- DB11: Valid tile styles.
+- DB12: Correct boolean data types.
+- DB13: Original preference integrity.
+- DB14: Performance limits preserve saved settings.
+- DB15: Gameplay data integrity.
+
+### Commit 14 Testing Summary
+
+| Test Category | Passed |
+|---|---:|
+| Backend customization tests | 40 |
+| Customization persistence tests | 30 |
+| Frontend automated tests | 50 |
+| Customization interface manual tests | 30 |
+| Advanced festive effects manual tests | 30 |
+| End-to-end manual browser tests | 30 |
+| Manual API tests | 6 |
+| Database verification tests | 15 |
+| Total new automated tests | 120 |
+| Total new manual, API and database tests | 111 |
+| Total new unique tests | 231 |
+| Previous automated regression tests | 404 |
+| Final automated regression suite | 524 |
+| Unresolved failed tests | 0 |
+
+### Final Automated Regression Results
+
+| Test Suite | Passed |
+|---|---:|
+| Puzzle engine | 15 |
+| Game session | 20 |
+| Puzzle assistance | 20 |
+| Puzzle visuals | 20 |
+| Game audio | 24 |
+| Database | 25 |
+| Authentication | 30 |
+| Player preferences | 30 |
+| Server-side gameplay | 40 |
+| Gameplay API | 25 |
+| Adaptive difficulty | 40 |
+| Leaderboard | 54 |
+| Player statistics | 61 |
+| Theme customization backend | 40 |
+| Customization persistence | 30 |
+| Theme customization frontend | 50 |
+| Total | 524 |
+
+### Verification Checks
+
+- All PHP syntax checks passed.
+- All JavaScript syntax checks passed.
+- All Git whitespace checks passed.
+- Database structure verified.
+- No database migration required.
+- No unresolved test failures reported.
+
+### Cumulative Project Testing Results
+
+| Category | Previous | New | Total |
+|---|---:|---:|---:|
+| Automated tests | 404 | 120 | 524 |
+| Manual, API and database tests | 330 | 111 | 441 |
+| Total unique tests | 734 | 231 | 965 |
+
+Repeated regression executions are not counted as new unique tests.
+
+### Known Limitations
+
+- Snowfall is restricted to the hero section.
+- Live customization preview uses a fixed sample board.
+- Appearance transitions are independent of gameplay animations.
+- A brief default appearance may be visible before JavaScript initialization.
+- Performance verification covers responsiveness and bounded particle counts rather than measured frame rates.
+- Frontend integration tests include static source checks.
+- Physical mobile device testing was not performed.
+- Exact browser versions were not recorded for this commit.
+- Achievement rewards, magic resources, story progression and social features remain scheduled for subsequent commits.
+
+### Final Result
+
+All 231 new Commit 14 tests passed.
+
+All 524 automated regression tests passed.
+
+All syntax, database and whitespace verification checks passed.
+
+The project has now passed 965 cumulative unique tests.
+
+### Next Development Commit
+
+Commit 15 - Gifts and Achievements.
+
+Future commits will use two development phases:
+
+1. Implementation: Complete all new and updated files.
+2. Testing and Finalization: Execute tests, update TEST_LOG.md,
+   commit changes and push to GitHub.
+
+
+---
+
+## Commit 15 - Gifts, Achievements and Player Progression
+
+**Date:** 2026-12-14
+
+**Status:** All tests passed.
+
+### Objective
+
+Implement a persistent achievement and reward system that
+recognizes player milestones, distributes gifts and experience
+points, supports player level progression, and allows players
+to share and compare their achievements.
+
+### Features Implemented
+
+- Server-side achievement eligibility evaluation.
+- Automatic achievement rewards after successful puzzle completion.
+- Persistent gift balances and transaction history.
+- Experience points and player level progression.
+- Duplicate achievement and reward prevention.
+- Transaction-safe gameplay completion and reward distribution.
+- Achievement collection and progress indicators.
+- Live achievement and level-up notifications.
+- Home page reward counter synchronization.
+- Profile achievement showcase.
+- Achievement sharing through authenticated showcase links.
+- Player achievement comparison.
+- Read-only authenticated achievements API.
+- Responsive and accessible achievement dashboard.
+- Day and night mode compatibility.
+
+### Automated Achievement Engine Tests
+
+**Test file:** tests/achievements.test.php
+
+| Test category | Result |
+| --- | --- |
+| Achievement eligibility and milestone thresholds | PASS |
+| Completed gameplay validation | PASS |
+| Abandoned and unfinished gameplay exclusion | PASS |
+| Duplicate gameplay record handling | PASS |
+| Independent puzzle completion | PASS |
+| Speed-based achievement evaluation | PASS |
+| Large board achievement evaluation | PASS |
+| Theme completion tracking | PASS |
+| Gift and XP reward calculation | PASS |
+| Player level calculation and progression | PASS |
+| Deterministic reward transaction identifiers | PASS |
+
+**Passed:** 50
+
+**Failed:** 0
+
+### Automated Achievement Reward Persistence Tests
+
+**Test file:** tests/achievement-rewards.test.php
+
+| Test category | Result |
+| --- | --- |
+| Transaction requirements | PASS |
+| Initial player reward balances | PASS |
+| Achievement eligibility from stored gameplay | PASS |
+| Achievement ownership persistence | PASS |
+| Gift transaction persistence | PASS |
+| Experience point updates | PASS |
+| Player level updates | PASS |
+| Duplicate reward prevention | PASS |
+| Historical achievement evaluation | PASS |
+| Account ownership and isolation | PASS |
+| Disabled account rejection | PASS |
+| Magic balance preservation | PASS |
+| Transaction rollback behavior | PASS |
+
+**Passed:** 35
+
+**Failed:** 0
+
+### Automated Reward Integration Tests
+
+**Test file:** tests/rewards-integration.test.php
+
+| Test category | Result |
+| --- | --- |
+| Rewards service initialization | PASS |
+| Achievement definition availability | PASS |
+| Player level boundaries | PASS |
+| Transaction enforcement | PASS |
+| Invalid player identifiers | PASS |
+| Gift history limit validation | PASS |
+| Showcase username validation | PASS |
+| SQL injection input rejection | PASS |
+| New player reward defaults | PASS |
+| Achievement collection initialization | PASS |
+| Invalid completion session rejection | PASS |
+| Public achievement showcase retrieval | PASS |
+| Private account information exclusion | PASS |
+| Player achievement comparison | PASS |
+| Unknown player handling | PASS |
+| Disabled account restrictions | PASS |
+| Temporary test data rollback | PASS |
+
+**Passed:** 32
+
+**Failed:** 0
+
+### Manual Reward Verification
+
+| ID | Test | Result |
+| --- | --- | --- |
+| T1 | New account starts with level one and zero rewards | PASS |
+| T2 | Authenticated 3x3 puzzle starts successfully | PASS |
+| T3 | Independent completion unlocks eligible achievements | PASS |
+| T4 | Profile reflects earned gifts and XP | PASS |
+| T5 | Player level reflects experience points | PASS |
+| T6 | Profile refresh does not duplicate rewards | PASS |
+| T7 | Previously unlocked achievements are not rewarded again | PASS |
+| T8 | Abandoned gameplay does not earn rewards | PASS |
+| T9 | Rewards persist after logout and login | PASS |
+| T10 | Guest gameplay does not award account rewards | PASS |
+
+**Passed:** 10
+
+**Failed:** 0
+
+### Manual Frontend Tests
+
+| ID | Test | Result |
+| --- | --- | --- |
+| T1 | Authenticated achievement navigation | PASS |
+| T2 | Guest navigation restrictions | PASS |
+| T3 | Home page gift balance synchronization | PASS |
+| T4 | Home page XP and player level synchronization | PASS |
+| T5 | Home page achievement count synchronization | PASS |
+| T6 | New achievement unlocked through gameplay | PASS |
+| T7 | Achievement notification title | PASS |
+| T8 | Achievement notification reward amounts | PASS |
+| T9 | Level-up notification | PASS |
+| T10 | New puzzle clears previous notification | PASS |
+| T11 | Page refresh does not duplicate rewards | PASS |
+| T12 | Guest reward restrictions | PASS |
+| T13 | Achievement dashboard loads | PASS |
+| T14 | All eight achievement cards displayed | PASS |
+| T15 | Locked and unlocked achievement states | PASS |
+| T16 | Collaborative achievement marked upcoming | PASS |
+| T17 | Achievement progress indicators | PASS |
+| T18 | Player level progress indicator | PASS |
+| T19 | Collection completion percentage | PASS |
+| T20 | Gift transaction history | PASS |
+| T21 | Empty gift history state | PASS |
+| T22 | Profile achievement showcase | PASS |
+| T23 | Profile achievement navigation | PASS |
+| T24 | Showcase link copying or manual fallback | PASS |
+| T25 | Showcase access from another authenticated account | PASS |
+| T26 | Valid player comparison | PASS |
+| T27 | Player level comparison | PASS |
+| T28 | Achievement ownership comparison | PASS |
+| T29 | Unknown username error handling | PASS |
+| T30 | Invalid username rejection | PASS |
+| T31 | Private account information protection | PASS |
+| T32 | Chrome browser compatibility | PASS |
+| T33 | Safari browser compatibility | PASS |
+| T34 | Mobile viewport compatibility | PASS |
+| T35 | Responsive comparison and history tables | PASS |
+| T36 | Keyboard navigation | PASS |
+| T37 | Accessible progress indicator labels | PASS |
+| T38 | Day mode readability | PASS |
+| T39 | Night mode readability | PASS |
+| T40 | Reduced motion compatibility | PASS |
+
+**Passed:** 40
+
+**Failed:** 0
+
+### Achievements API Security Tests
+
+| ID | Test | Expected Status | Result |
+| --- | --- | --- | --- |
+| T1 | Authenticated reward summary | 200 | PASS |
+| T2 | Authenticated gift history | 200 | PASS |
+| T3 | Valid history limit | 200 | PASS |
+| T4 | Invalid history limit | 400 | PASS |
+| T5 | Excessive history limit | 400 | PASS |
+| T6 | Unknown API action | 400 | PASS |
+| T7 | Account ID override rejected | 400 | PASS |
+| T8 | Player ID override rejected | 400 | PASS |
+| T9 | Invalid comparison username | 400 | PASS |
+| T10 | Unsupported POST request | 405 | PASS |
+| T11 | Unauthenticated reward summary | 401 | PASS |
+| T12 | Unauthenticated gift history | 401 | PASS |
+
+**Passed:** 12
+
+**Failed:** 0
+
+### Issues Encountered and Resolved
+
+During gameplay regression testing, the new rewards service
+referenced an incorrect account status column named is_active.
+
+This caused four gameplay regression tests to fail because
+achievement distribution could not complete successfully
+within the gameplay transaction.
+
+The account validation and showcase queries were corrected
+to use the existing account_status column with the active
+status value.
+
+After the correction, all 40 gameplay regression tests
+passed. All 40 adaptive difficulty tests also passed.
+
+No database schema migration was required.
+
+### Security and Data Integrity
+
+- Achievement rewards are calculated on the server.
+- Clients cannot submit arbitrary gift or XP amounts.
+- Reward distribution requires an active database transaction.
+- Gameplay completion and reward distribution are atomic.
+- Achievement ownership prevents duplicate unlocks.
+- Deterministic transaction identifiers prevent duplicate gifts.
+- Private reward information is restricted to the authenticated account.
+- Achievement comparisons exclude email addresses, private balances,
+  internal account identifiers, and transaction histories.
+- SQL queries use prepared statements for player-supplied values.
+- Achievement dashboard output is escaped before rendering.
+
+### Scope Decisions
+
+Gifts and experience points are awarded when eligible
+achievements are unlocked rather than after every puzzle.
+
+Previously completed puzzles are evaluated during the next
+successful authenticated puzzle completion.
+
+Seven solo achievements are currently available. The
+collaborative achievement remains upcoming until collaborative
+gameplay is implemented in Commit 19.
+
+Strategic magic resource earning and consumption will be
+implemented in Commit 16.
+
+### Full Automated Regression Results
+
+| Test suite | Passed | Failed |
+| --- | ---: | ---: |
+| Puzzle engine | 15 | 0 |
+| Game session | 20 | 0 |
+| Puzzle assistance | 20 | 0 |
+| Puzzle visuals | 20 | 0 |
+| Game audio | 24 | 0 |
+| Database | 25 | 0 |
+| Authentication | 30 | 0 |
+| Player profiles and preferences | 30 | 0 |
+| Server-side gameplay | 40 | 0 |
+| Gameplay API client | 25 | 0 |
+| Adaptive difficulty | 40 | 0 |
+| Leaderboard | 54 | 0 |
+| Player statistics | 61 | 0 |
+| Theme customization | 40 | 0 |
+| Customization persistence | 30 | 0 |
+| Frontend theme customization | 50 | 0 |
+| Achievement engine | 50 | 0 |
+| Achievement reward persistence | 35 | 0 |
+| Reward integration | 32 | 0 |
+| **Total** | **641** | **0** |
+
+### Commit 15 Test Summary
+
+| Category | Passed | Failed |
+| --- | ---: | ---: |
+| New achievement engine tests | 50 | 0 |
+| New achievement reward persistence tests | 35 | 0 |
+| New reward integration tests | 32 | 0 |
+| Manual reward verification | 10 | 0 |
+| Manual frontend tests | 40 | 0 |
+| API security checks | 12 | 0 |
+| **Total new tests** | **179** | **0** |
+| Previous automated regression tests | 524 | 0 |
+
+### Cumulative Project Testing
+
+| Category | Total passed |
+| --- | ---: |
+| Automated tests | 641 |
+| Manual, API, setup and database checks | 503 |
+| **Total cumulative tests** | **1144** |
+
+Repeated regression executions and preliminary syntax checks
+are not counted as additional unique tests.
+
+### Conclusion
+
+The gifts, achievements and player progression system was
+successfully implemented and tested. Players can earn
+persistent rewards, advance their levels, track achievement
+progress, review gift transactions, share achievement
+showcases, and compare their progress with other players.
+
+All 179 newly counted tests and all 524 previous automated
+regression tests passed.
+
+Commit 15 is ready for version control.
+

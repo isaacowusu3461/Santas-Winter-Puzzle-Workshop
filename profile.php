@@ -6,6 +6,7 @@ require_once __DIR__ . '/includes/session.php';
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/player.php';
 require_once __DIR__ . '/includes/player-statistics.php';
+require_once __DIR__ . '/includes/rewards.php';
 
 requireLogin();
 
@@ -67,6 +68,18 @@ try {
     $statisticsError =
         'Your gameplay statistics are temporarily unavailable. '
         . 'Please try again later.';
+}
+
+// Load the player's achievement collection separately.
+$achievementSummary = null;
+
+try {
+
+    $achievementSummary = Rewards::getSummary($userId);
+
+} catch (Throwable $error) {
+
+    error_log('Profile achievements could not be loaded.');
 }
 
 $themeNames = [
@@ -227,7 +240,7 @@ require_once __DIR__ . '/includes/header.php';
 
         <div class="progress-item">
 
-            <span>Gifts Earned</span>
+            <span>Gift Balance</span>
 
             <strong>
                 <?= number_format(
@@ -249,11 +262,38 @@ require_once __DIR__ . '/includes/header.php';
 
         </div>
 
-        <p class="muted">
-            Your online gameplay statistics are available
-            below. Additional rewards and progression
-            features will be connected in upcoming updates.
-        </p>
+        <?php if ($achievementSummary !== null): ?>
+
+            <div class="achievement-progress">
+
+                <label for="profile-level-progress">
+                    Progress Toward Next Level
+                </label>
+
+                <progress
+                    id="profile-level-progress"
+                    max="100"
+                    value="<?= (float)
+                        $achievementSummary['level_progress']
+                            ['progress_percentage'] ?>"
+                ></progress>
+
+                <p class="muted">
+
+                    <?= $achievementSummary['level_progress']
+                        ['experience_for_next_level'] ?>
+
+                    more XP required for the next level.
+
+                </p>
+
+            </div>
+
+        <?php endif; ?>
+
+        <a href="achievements.php" class="button full-width">
+            View Rewards and Achievements
+        </a>
 
     </section>
 
@@ -356,13 +396,80 @@ require_once __DIR__ . '/includes/header.php';
 
         <h2>Achievements</h2>
 
-        <p>
-            Complete puzzles to earn festive achievements.
-        </p>
+        <?php if ($achievementSummary === null): ?>
 
-        <p class="muted">
-            Achievement tracking is coming in a future update.
-        </p>
+            <p class="muted">
+                Achievement information is temporarily unavailable.
+            </p>
+
+        <?php else: ?>
+
+            <p>
+
+                <strong>
+
+                    <?= $achievementSummary['achievement_count'] ?>
+
+                    /
+
+                    <?= $achievementSummary['available_achievements'] ?>
+
+                </strong>
+
+                achievements unlocked.
+
+            </p>
+
+            <?php if (
+                empty($achievementSummary['unlocked_achievements'])
+            ): ?>
+
+                <p class="muted">
+                    Complete puzzles to earn your first achievement.
+                </p>
+
+            <?php else: ?>
+
+                <ul class="achievement-showcase-list">
+
+                    <?php foreach (
+                        $achievementSummary['unlocked_achievements']
+                        as $achievement
+                    ): ?>
+
+                        <li>
+
+                            <strong>
+
+                                <?= escapeHtml(
+                                    $achievement['title']
+                                ) ?>
+
+                            </strong>
+
+                            <br>
+
+                            <span class="muted">
+
+                                <?= $achievement['gift_reward'] ?>
+                                gifts and
+                                <?= $achievement['xp_reward'] ?> XP
+
+                            </span>
+
+                        </li>
+
+                    <?php endforeach; ?>
+
+                </ul>
+
+            <?php endif; ?>
+
+        <?php endif; ?>
+
+        <a href="achievements.php" class="button full-width">
+            View Achievement Collection
+        </a>
 
     </section>
 

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/theme-customization.php';
 
 // Manage player profiles and account preferences.
 final class Player
@@ -339,6 +340,168 @@ final class Player
         return self::savePreferences(
             $userId,
             self::defaults()
+        );
+    }
+
+    // Retrieve the player's advanced theme customization.
+    public static function getCustomization(
+        int $userId
+    ): ?array {
+        $record = Database::query(
+            'SELECT p.customization_json
+             FROM user_preferences p
+             INNER JOIN users u
+                ON u.id = p.user_id
+             WHERE p.user_id = ?
+             AND u.account_status = ?',
+            [$userId, 'active']
+        )->fetch();
+
+        if ($record === false) {
+            return null;
+        }
+
+        // Older accounts receive defaults automatically.
+        return ThemeCustomization::decode(
+            $record['customization_json']
+        );
+    }
+
+    // Save advanced customization without changing other preferences.
+    public static function saveCustomization(
+        int $userId,
+        array $data
+    ): array {
+        $errors = ThemeCustomization::validate($data);
+
+        if (!empty($errors)) {
+            return [
+                'success' => false,
+                'errors' => $errors
+            ];
+        }
+
+        $json = ThemeCustomization::encode($data);
+
+        return Database::transaction(
+            function (PDO $pdo) use ($userId, $json): array {
+
+                // Lock the account before modifying its settings.
+                $statement = $pdo->prepare(
+                    'SELECT id
+                     FROM users
+                     WHERE id = ?
+                     AND account_status = ?
+                     FOR UPDATE'
+                );
+
+                $statement->execute([
+                    $userId,
+                    'active'
+                ]);
+
+                if ($statement->fetch() === false) {
+                    return [
+                        'success' => false,
+                        'errors' => [
+                            'general' =>
+                                'Player account is unavailable.'
+                        ]
+                    ];
+                }
+
+                // Confirm that the preference record exists.
+                $statement = $pdo->prepare(
+                    'SELECT user_id
+                     FROM user_preferences
+                     WHERE user_id = ?
+                     FOR UPDATE'
+                );
+
+                $statement->execute([$userId]);
+
+                if ($statement->fetch() === false) {
+                    return [
+                        'success' => false,
+                        'errors' => [
+                            'general' =>
+                                'Player preferences are unavailable.'
+                        ]
+                    ];
+                }
+
+                // Only update the customization column.
+                $statement = $pdo->prepare(
+                    'UPDATE user_preferences
+                     SET customization_json = ?
+                     WHERE user_id = ?'
+                );
+
+                $statement->execute([
+                    $json,
+                    $userId
+                ]);
+
+                return [
+                    'success' => true,
+                    'customization' =>
+                        ThemeCustomization::decode($json)
+                ];
+            }
+        );
+    }
+
+    // Restore only the advanced customization settings.
+    public static function resetCustomization(
+        int $userId
+    ): array {
+        return self::saveCustomization(
+            $userId,
+            ThemeCustomization::defaults()
+        );
+    }
+
+    // Retrieve the original and advanced preferences together.
+    public static function getCompletePreferences(
+        int $userId
+    ): ?array {
+        $preferences = self::getPreferences($userId);
+
+        if ($preferences === null) {
+            return null;
+        }
+
+        $customization = self::getCustomization($userId);
+
+        if ($customization === null) {
+            return null;
+        }
+
+        $preferences['customization'] = $customization;
+
+        return $preferences;
+    }
+
+    // Calculate effects without modifying the saved customization.
+    public static function getEffectiveCustomization(
+        int $userId,
+        ?int $boardSize = null
+    ): ?array {
+        $preferences = self::getCompletePreferences(
+            $userId
+        );
+
+        if ($preferences === null) {
+            return null;
+        }
+
+        $size = $boardSize
+            ?? $preferences['preferred_board_size'];
+
+        return ThemeCustomization::getEffectiveSettings(
+            $preferences['customization'],
+            $preferences['reduced_motion'],
+            $size
         );
     }
 }

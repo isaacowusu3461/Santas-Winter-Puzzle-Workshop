@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/adaptive-difficulty.php';
+require_once __DIR__ . '/rewards.php';
 
 // Handle errors that can safely be returned to the player.
 class GameplayException extends RuntimeException
@@ -516,6 +517,15 @@ final class Gameplay
         $undosUsed = (int) $session['undos_used'];
 
         return [
+            // Recover saved rewards even when a request is retried.
+            'rewards' => $session['status'] === 'completed'
+                ? Rewards::getSessionRewards(
+                    $connection,
+                    (int) $session['user_id'],
+                    (int) $session['id']
+                )
+                : null,
+
             'id' => (int) $session['id'],
 
             'client_session_id' =>
@@ -1378,6 +1388,13 @@ final class Gameplay
                         'solved',
                         $board
                     );
+
+                // Award achievements within the gameplay transaction.
+                Rewards::awardForCompletion(
+                    $connection,
+                    (int) $session['user_id'],
+                    (int) $session['id']
+                );
                 }
 
                 $session = self::getSession(

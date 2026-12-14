@@ -17,7 +17,7 @@ if (isLoggedIn()) {
 
     try {
 
-        $accountPreferences = Player::getPreferences(
+        $accountPreferences = Player::getCompletePreferences(
             currentUserId()
         );
 
@@ -49,6 +49,8 @@ $pages = [
 if (isLoggedIn()) {
 
     $pages['profile.php'] = 'Profile';
+
+    $pages['achievements.php'] = 'Achievements';
 
     $pages['preferences.php'] = 'Preferences';
 
@@ -92,6 +94,9 @@ $gameplayContext = [
     <link rel="stylesheet" href="assets/css/gameplay.css">
     <link rel="stylesheet" href="assets/css/leaderboard.css">
     <link rel="stylesheet" href="assets/css/player-statistics.css">
+    <link rel="stylesheet" href="assets/css/customization.css">
+    <link rel="stylesheet" href="assets/css/workshop-customization.css">
+    <link rel="stylesheet" href="assets/css/achievements.css">
 
     <script src="assets/js/player-preferences.js" defer></script>
     <script src="assets/js/main.js" defer></script>
@@ -104,6 +109,9 @@ $gameplayContext = [
     <script src="assets/js/game.js" defer></script>
     <script src="assets/js/game-audio.js" defer></script>
     <script src="assets/js/effects-controller.js" defer></script>
+    <script src="assets/js/customization-preview.js" defer></script>
+    <script src="assets/js/theme-customization.js" defer></script>
+    <script src="assets/js/achievements.js" defer></script>
 
 </head>
 

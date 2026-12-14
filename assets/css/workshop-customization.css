@@ -1,0 +1,464 @@
+/* Advanced appearance settings for the actual workshop. */
+
+/* Evergreen accent palette. */
+
+body[data-custom-accent="evergreen"] {
+    --custom-accent: #286447;
+    --custom-accent-dark: #194832;
+    --custom-accent-text: #ffffff;
+    --custom-accent-heading: #286447;
+    --custom-accent-soft: #edf5ef;
+}
+
+/* Cranberry accent palette. */
+
+body[data-custom-accent="cranberry"] {
+    --custom-accent: #9d2449;
+    --custom-accent-dark: #741735;
+    --custom-accent-text: #ffffff;
+    --custom-accent-heading: #9d2449;
+    --custom-accent-soft: #fbeaf0;
+}
+
+/* Gold accent palette. */
+
+body[data-custom-accent="gold"] {
+    --custom-accent: #805800;
+    --custom-accent-dark: #604200;
+    --custom-accent-text: #ffffff;
+    --custom-accent-heading: #805800;
+    --custom-accent-soft: #fff5dc;
+}
+
+/* Ice accent palette. */
+
+body[data-custom-accent="ice"] {
+    --custom-accent: #245e82;
+    --custom-accent-dark: #19445f;
+    --custom-accent-text: #ffffff;
+    --custom-accent-heading: #245e82;
+    --custom-accent-soft: #e5f2fa;
+}
+
+/* Use readable accent colors in night mode. */
+
+body[data-display-mode="night"][data-custom-accent="evergreen"] {
+    --custom-accent: #8ed3a8;
+    --custom-accent-dark: #6eb78b;
+    --custom-accent-text: #14271c;
+    --custom-accent-heading: #8ed3a8;
+    --custom-accent-soft: #193f2b;
+}
+
+body[data-display-mode="night"][data-custom-accent="cranberry"] {
+    --custom-accent: #f3a0b8;
+    --custom-accent-dark: #db809c;
+    --custom-accent-text: #3b1220;
+    --custom-accent-heading: #f3a0b8;
+    --custom-accent-soft: #452332;
+}
+
+body[data-display-mode="night"][data-custom-accent="gold"] {
+    --custom-accent: #efd078;
+    --custom-accent-dark: #d9b958;
+    --custom-accent-text: #392900;
+    --custom-accent-heading: #efd078;
+    --custom-accent-soft: #443a20;
+}
+
+body[data-display-mode="night"][data-custom-accent="ice"] {
+    --custom-accent: #a0d7f4;
+    --custom-accent-dark: #7cbddd;
+    --custom-accent-text: #112d3e;
+    --custom-accent-heading: #a0d7f4;
+    --custom-accent-soft: #203d50;
+}
+
+/* Apply the selected accent to the main interface. */
+
+body[data-custom-accent] .site-header,
+body[data-custom-accent] .site-footer,
+body[data-custom-accent] .hero {
+    background-color: var(--custom-accent);
+    color: var(--custom-accent-text);
+}
+
+body[data-custom-accent] .brand,
+body[data-custom-accent] #main-nav a,
+body[data-custom-accent] .nav-player,
+body[data-custom-accent] .nav-logout,
+body[data-custom-accent] .menu-toggle {
+    color: var(--custom-accent-text);
+}
+
+body[data-custom-accent] .menu-toggle,
+body[data-custom-accent] .nav-logout {
+    border-color: var(--custom-accent-text);
+}
+
+body[data-custom-accent] #main-nav a:hover,
+body[data-custom-accent] #main-nav a.active {
+    background-color: rgba(0, 0, 0, 0.12);
+}
+
+body[data-custom-accent] .hero h1,
+body[data-custom-accent] .hero p {
+    color: var(--custom-accent-text);
+}
+
+body[data-custom-accent] .panel h2,
+body[data-custom-accent] .progress-item strong {
+    color: var(--custom-accent-heading);
+}
+
+/* Primary buttons use the selected accent. */
+
+body[data-custom-accent]
+.button:not(.secondary):not(:disabled) {
+    background-color: var(--custom-accent);
+    border-color: var(--custom-accent);
+    color: var(--custom-accent-text);
+}
+
+body[data-custom-accent]
+.button:not(.secondary):not(:disabled):hover {
+    background-color: var(--custom-accent-dark);
+    border-color: var(--custom-accent-dark);
+    color: var(--custom-accent-text);
+}
+
+/* Secondary buttons remain readable in both display modes. */
+
+body[data-custom-accent]
+.button.secondary:not(:disabled) {
+    background-color: var(--surface, #ffffff);
+    border-color: var(--custom-accent);
+    color: var(--custom-accent-heading);
+}
+
+body[data-custom-accent]
+.button.secondary:not(:disabled):hover {
+    background-color: var(--custom-accent-soft);
+}
+
+body[data-display-mode="night"][data-custom-accent]
+.button.secondary:not(:disabled) {
+    background-color: #263b34;
+    color: var(--custom-accent-heading);
+}
+
+body[data-display-mode="night"][data-custom-accent]
+.button.secondary:not(:disabled):hover {
+    background-color: var(--custom-accent-soft);
+}
+
+/* Match form controls to the selected accent. */
+
+body[data-custom-accent] input[type="checkbox"],
+body[data-custom-accent] input[type="range"],
+body[data-custom-accent] progress {
+    accent-color: var(--custom-accent);
+}
+
+/* Apply the accent to the actual puzzle board. */
+
+body[data-custom-accent] #puzzle-board {
+    background-color: var(--custom-accent);
+}
+
+body[data-custom-accent] #puzzle-board .tile.empty {
+    background-color: var(--custom-accent-dark);
+}
+
+/* Classic tiles have almost square corners. */
+
+body[data-custom-tile-style="classic"]
+#puzzle-board .tile {
+    border-radius: 2px;
+}
+
+/* Rounded tiles use softer corners. */
+
+body[data-custom-tile-style="rounded"]
+#puzzle-board .tile {
+    border-radius: 10px;
+}
+
+/* Festive tiles use decorative asymmetric corners. */
+
+body[data-custom-tile-style="festive"]
+#puzzle-board .tile {
+    border-radius: 12px 3px;
+}
+
+body[data-custom-tile-style="festive"]
+#puzzle-board .tile:not(.empty) {
+    border-color: var(--custom-accent);
+}
+
+/* Do not replace existing hint or movable tile indicators. */
+
+body[data-custom-tile-style="festive"]
+#puzzle-board
+.tile:not(.empty):not(.movable):not(.hinted) {
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Keep tile corners proportional on larger boards. */
+
+body[data-custom-board-size="8"]
+[data-visual-mode] .tile,
+
+body[data-custom-board-size="10"]
+[data-visual-mode] .tile {
+    border-width: 1px;
+}
+
+body[data-custom-board-size="8"][data-custom-tile-style="rounded"]
+#puzzle-board .tile,
+
+body[data-custom-board-size="10"][data-custom-tile-style="rounded"]
+#puzzle-board .tile {
+    border-radius: 4px;
+}
+
+body[data-custom-board-size="8"][data-custom-tile-style="festive"]
+#puzzle-board .tile,
+
+body[data-custom-board-size="10"][data-custom-tile-style="festive"]
+#puzzle-board .tile {
+    border-radius: 5px 2px;
+}
+
+/* Preserve visible keyboard focus. */
+
+body[data-custom-accent]
+.button:focus-visible,
+
+body[data-custom-accent]
+select:focus-visible,
+
+body[data-custom-accent]
+input:focus-visible {
+    outline: 3px solid var(--custom-accent);
+    outline-offset: 3px;
+}
+
+body[data-custom-accent]
+#main-nav a:focus-visible,
+
+body[data-custom-accent]
+.menu-toggle:focus-visible,
+
+body[data-custom-accent]
+.nav-logout:focus-visible {
+    outline: 3px solid var(--custom-accent-text);
+    outline-offset: 3px;
+}
+
+body[data-custom-accent]
+#puzzle-board .tile:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: -4px;
+}
+
+/* Decorative effects are confined to the hero section. */
+
+body[data-custom-accent] .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+body[data-custom-accent]
+.hero > :not(.workshop-snow-layer):not(.workshop-decoration-layer) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Snow particles cannot intercept player interaction. */
+
+.workshop-snow-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+.workshop-snow-particle {
+    position: absolute;
+    top: -20px;
+    width: var(--workshop-snow-size, 5px);
+    height: var(--workshop-snow-size, 5px);
+    border-radius: 50%;
+    background-color: var(--custom-accent-text, #ffffff);
+    opacity: 0.35;
+    pointer-events: none;
+    animation:
+        workshop-snowfall
+        var(--workshop-snow-duration, 7s)
+        linear
+        infinite;
+    animation-delay: var(--workshop-snow-delay, 0s);
+}
+
+@keyframes workshop-snowfall {
+
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(
+            var(--workshop-snow-drift, 18px),
+            400px,
+            0
+        );
+    }
+}
+
+/* Static festive decorations. */
+
+.workshop-decoration-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+    color: var(--custom-accent-text);
+}
+
+.workshop-decoration-layer span {
+    position: absolute;
+    font-size: 1.4rem;
+    opacity: 0.5;
+}
+
+.workshop-decoration-layer span:nth-child(1) {
+    top: 14px;
+    left: 18px;
+}
+
+.workshop-decoration-layer span:nth-child(2) {
+    bottom: 14px;
+    left: 18px;
+}
+
+.workshop-decoration-layer span:nth-child(3) {
+    top: 14px;
+    right: 18px;
+}
+
+.workshop-decoration-layer span:nth-child(4) {
+    bottom: 14px;
+    right: 18px;
+}
+
+.workshop-decoration-layer[hidden],
+body[data-custom-decorations="false"]
+.workshop-decoration-layer {
+    display: none;
+}
+
+/* Enable optional appearance transitions. */
+
+body[data-custom-transitions="true"],
+body[data-custom-transitions="true"] .site-header,
+body[data-custom-transitions="true"] .site-footer,
+body[data-custom-transitions="true"] .hero,
+body[data-custom-transitions="true"] .panel,
+body[data-custom-transitions="true"] .button,
+body[data-custom-transitions="true"] #puzzle-board {
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        color 220ms ease;
+}
+
+body[data-custom-transitions="true"]
+#puzzle-board .tile {
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        border-radius 220ms ease,
+        box-shadow 150ms ease;
+}
+
+/* Disable appearance transitions without changing game logic. */
+
+body[data-custom-transitions="false"],
+body[data-custom-transitions="false"] .site-header,
+body[data-custom-transitions="false"] .site-footer,
+body[data-custom-transitions="false"] .hero,
+body[data-custom-transitions="false"] .panel,
+body[data-custom-transitions="false"] .button,
+body[data-custom-transitions="false"] #puzzle-board,
+body[data-custom-transitions="false"] #puzzle-board .tile {
+    transition: none;
+}
+
+/* Pause snowfall when the browser tab is hidden. */
+
+body[data-custom-paused="true"]
+.workshop-snow-particle {
+    animation-play-state: paused;
+}
+
+/* Reduced motion takes priority over optional effects. */
+
+body[data-custom-motion="reduced"]
+.workshop-snow-layer,
+
+body.reduced-motion
+.workshop-snow-layer {
+    display: none;
+}
+
+body[data-custom-motion="reduced"]
+.workshop-snow-particle {
+    animation: none !important;
+}
+
+body[data-custom-motion="reduced"],
+body[data-custom-motion="reduced"] .site-header,
+body[data-custom-motion="reduced"] .site-footer,
+body[data-custom-motion="reduced"] .hero,
+body[data-custom-motion="reduced"] .panel,
+body[data-custom-motion="reduced"] .button,
+body[data-custom-motion="reduced"] #puzzle-board,
+body[data-custom-motion="reduced"] #puzzle-board .tile {
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .workshop-snow-layer {
+        display: none;
+    }
+
+    .workshop-snow-particle {
+        animation: none !important;
+    }
+}
+
+/* Keep decorations subtle on smaller screens. */
+
+@media (max-width: 600px) {
+
+    .workshop-decoration-layer span {
+        font-size: 0.9rem;
+        opacity: 0.3;
+    }
+
+    .workshop-decoration-layer span:nth-child(1),
+    .workshop-decoration-layer span:nth-child(2) {
+        left: 6px;
+    }
+
+    .workshop-decoration-layer span:nth-child(3),
+    .workshop-decoration-layer span:nth-child(4) {
+        right: 6px;
+    }
+}

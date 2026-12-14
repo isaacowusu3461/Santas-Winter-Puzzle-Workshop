@@ -681,6 +681,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         serverState = state;
 
+        // Allow the achievement controller to display saved rewards.
+        document.dispatchEvent(
+            new CustomEvent("workshop:game-state", {
+                detail: state
+            })
+        );
+
         // Synchronize the selected theme with the server.
         if (theme.value !== state.theme) {
 

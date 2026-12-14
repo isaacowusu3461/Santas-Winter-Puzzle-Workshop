@@ -1,0 +1,459 @@
+/* Advanced festive customization and live appearance preview. */
+
+.customization-section {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border, #aeb9b1);
+}
+
+.customization-section h2 {
+    margin: 8px 0 12px;
+}
+
+.customization-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.customization-form .customization-controls {
+    margin-bottom: 0;
+}
+
+.customization-note,
+.customization-footer-note {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.customization-footer-note {
+    margin-top: 18px;
+}
+
+.customization-preview-panel {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--border, #aeb9b1);
+    border-radius: 10px;
+}
+
+.customization-preview-panel h3 {
+    margin: 0 0 8px;
+}
+
+.customization-preview-panel > .muted {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Keep preview colors separate from the actual workshop. */
+
+.customization-preview {
+    --preview-accent: #286447;
+    --preview-accent-text: #ffffff;
+    --preview-background: #edf5ef;
+    --preview-surface: #ffffff;
+    --preview-text: #20392b;
+    --preview-tile: #ffffff;
+    --preview-tile-text: #20392b;
+    --preview-empty: #b7d0bf;
+    --preview-snow-color: #527b91;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-width: 0;
+    margin-top: 16px;
+    padding: 18px;
+    border: 2px solid var(--preview-accent);
+    border-radius: 12px;
+    background: var(--preview-background);
+    color: var(--preview-text);
+}
+
+/* Festive accent palettes. */
+
+.customization-preview[data-accent="evergreen"] {
+    --preview-accent: #286447;
+    --preview-accent-text: #ffffff;
+}
+
+.customization-preview[data-accent="cranberry"] {
+    --preview-accent: #9d2449;
+    --preview-accent-text: #ffffff;
+}
+
+.customization-preview[data-accent="gold"] {
+    --preview-accent: #805800;
+    --preview-accent-text: #ffffff;
+}
+
+.customization-preview[data-accent="ice"] {
+    --preview-accent: #245e82;
+    --preview-accent-text: #ffffff;
+}
+
+/* Show the selected festive theme in the preview. */
+
+.customization-preview[data-theme="workshop"] {
+    --preview-background: #edf5ef;
+}
+
+.customization-preview[data-theme="village"] {
+    --preview-background: #fbf0e5;
+}
+
+.customization-preview[data-theme="winter"] {
+    --preview-background: #e5f2fa;
+}
+
+/* Night mode uses readable colors and visible tile borders. */
+
+.customization-preview[data-display-mode="night"] {
+    --preview-background: #172724;
+    --preview-surface: #263b34;
+    --preview-text: #f1f5f3;
+    --preview-tile: #dce9e2;
+    --preview-tile-text: #17251e;
+    --preview-empty: #0e1c18;
+    --preview-snow-color: #ffffff;
+}
+
+.customization-preview[data-display-mode="night"]
+[data-unused] {
+    /* Reserved for future preview-specific elements. */
+    color: inherit;
+}
+
+.customization-preview[data-display-mode="night"]
+.preview-board {
+    border: 1px solid #a7bdb1;
+}
+
+/* Use lighter accents against the night background. */
+
+.customization-preview[data-display-mode="night"][data-accent="evergreen"] {
+    --preview-accent: #8ed3a8;
+    --preview-accent-text: #14271c;
+}
+
+.customization-preview[data-display-mode="night"][data-accent="cranberry"] {
+    --preview-accent: #f3a0b8;
+    --preview-accent-text: #3b1220;
+}
+
+.customization-preview[data-display-mode="night"][data-accent="gold"] {
+    --preview-accent: #efd078;
+    --preview-accent-text: #392900;
+}
+
+.customization-preview[data-display-mode="night"][data-accent="ice"] {
+    --preview-accent: #a0d7f4;
+    --preview-accent-text: #112d3e;
+}
+
+/* Preview decorations do not affect the puzzle layout. */
+
+.preview-decoration {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    min-height: 28px;
+    margin-bottom: 12px;
+    color: var(--preview-accent);
+    font-size: 1.2rem;
+}
+
+.customization-preview[data-decorations="false"]
+.preview-decoration {
+    visibility: hidden;
+}
+
+.preview-title {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 6px;
+    padding: 12px 8px;
+    border-radius: 8px;
+    background: var(--preview-surface);
+    color: var(--preview-text);
+    text-align: center;
+}
+
+.preview-title strong {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.preview-title span {
+    font-size: 0.78rem;
+}
+
+/* Sample board used only for appearance customization. */
+
+.preview-board {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    max-width: 240px;
+    box-sizing: border-box;
+    margin: 18px auto;
+    padding: 8px;
+    border-radius: 8px;
+    background: var(--preview-accent);
+}
+
+.preview-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    border: 2px solid transparent;
+    background: var(--preview-tile);
+    color: var(--preview-tile-text);
+    font-size: clamp(0.85rem, 2vw, 1.2rem);
+    font-weight: 700;
+}
+
+.preview-tile.preview-empty {
+    background: var(--preview-empty);
+    border-color: transparent;
+}
+
+/* Each tile style has a distinct appearance. */
+
+.customization-preview[data-tile-style="classic"]
+.preview-tile {
+    border-radius: 2px;
+}
+
+.customization-preview[data-tile-style="rounded"]
+.preview-tile {
+    border-radius: 10px;
+}
+
+.customization-preview[data-tile-style="festive"]
+.preview-tile {
+    border-radius: 12px 3px;
+}
+
+.customization-preview[data-tile-style="festive"]
+.preview-tile:not(.preview-empty) {
+    border-color: var(--preview-accent);
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.12);
+}
+
+.preview-accent-sample {
+    position: relative;
+    z-index: 1;
+    padding: 10px 8px;
+    border-radius: 6px;
+    background: var(--preview-accent);
+    color: var(--preview-accent-text);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Snowfall is confined to the preview. */
+
+.preview-snow {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.preview-snow-particle {
+    position: absolute;
+    top: -24px;
+    width: var(--snow-size, 5px);
+    height: var(--snow-size, 5px);
+    border-radius: 50%;
+    background: var(--preview-snow-color);
+    opacity: 0.55;
+    pointer-events: none;
+    animation: preview-snowfall
+        var(--snow-duration, 8s)
+        linear
+        infinite;
+    animation-delay: var(--snow-delay, 0s);
+}
+
+@keyframes preview-snowfall {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(
+            var(--snow-drift, 12px),
+            520px,
+            0
+        );
+    }
+}
+
+/* Transitions only run when enabled. */
+
+.customization-preview[data-transitions="true"],
+.customization-preview[data-transitions="true"] .preview-title,
+.customization-preview[data-transitions="true"] .preview-board,
+.customization-preview[data-transitions="true"] .preview-tile,
+.customization-preview[data-transitions="true"] .preview-accent-sample,
+.customization-preview[data-transitions="true"] .preview-decoration {
+    transition:
+        background-color 220ms ease,
+        color 220ms ease,
+        border-color 220ms ease,
+        border-radius 220ms ease;
+}
+
+.customization-preview[data-transitions="false"],
+.customization-preview[data-transitions="false"] * {
+    transition: none;
+}
+
+.customization-preview[data-motion="reduced"] *,
+.customization-preview[data-motion="reduced"] {
+    animation: none !important;
+    transition: none !important;
+}
+
+.customization-preview[data-motion="reduced"]
+.preview-snow {
+    display: none;
+}
+
+/* Pause decorative animation when the page is hidden. */
+
+.customization-preview[data-paused="true"]
+.preview-snow-particle {
+    animation-play-state: paused;
+}
+
+/* Preview status and unsaved changes. */
+
+.preview-effects-status {
+    min-height: 2.8em;
+    margin: 12px 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.customization-save-status {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border: 1px solid #8cb49d;
+    border-radius: 6px;
+    background: #edf7ef;
+    color: #245637;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.customization-save-status[data-dirty="true"] {
+    border-color: #c69c45;
+    background: #fff5dc;
+    color: #674800;
+}
+
+body[data-display-mode="night"]
+.customization-save-status {
+    border-color: #76ba8b;
+    background: #193f2b;
+    color: #c4f3d4;
+}
+
+body[data-display-mode="night"]
+.customization-save-status[data-dirty="true"] {
+    border-color: #c69c45;
+    background: #443a20;
+    color: #fff0bb;
+}
+
+#discard-customization-preview {
+    width: 100%;
+    margin-top: 8px;
+}
+
+#discard-customization-preview[hidden] {
+    display: none;
+}
+
+.customization-form select:focus-visible,
+.customization-form input:focus-visible,
+.customization-form button:focus-visible {
+    outline: 3px solid #286447;
+    outline-offset: 3px;
+}
+
+body[data-display-mode="night"]
+.customization-form :focus-visible {
+    outline-color: #e5d39c;
+}
+
+/* Stack the preview below the controls on smaller screens. */
+
+@media (max-width: 700px) {
+
+    .customization-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .customization-preview-panel {
+        padding: 14px;
+    }
+
+    .customization-preview {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .customization-preview {
+        padding: 10px;
+    }
+
+    .preview-board {
+        gap: 4px;
+        padding: 6px;
+    }
+}
+
+/* Respect the operating system's accessibility preference. */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .customization-preview,
+    .customization-preview * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .preview-snow {
+        display: none;
+    }
+}
+
+body.reduced-motion .customization-preview,
+body.reduced-motion .customization-preview * {
+    animation: none !important;
+    transition: none !important;
+}
+
+body.reduced-motion .preview-snow {
+    display: none;
+}

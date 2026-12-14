@@ -277,6 +277,14 @@ require_once "includes/header.php";
             Select Shuffle or New Puzzle to begin.
         </p>
 
+        <!-- Display rewards confirmed by the gameplay server. -->
+        <div
+            id="achievement-notification"
+            class="achievement-notification"
+            role="status"
+            aria-live="polite"
+        ></div>
+
         <!-- JavaScript updates this explanation using server data. -->
         <p id="difficulty-reason"
            class="difficulty-reason muted"
@@ -325,6 +333,20 @@ require_once "includes/header.php";
 
         <h2>Player Progress</h2>
 
+        <?php if (isLoggedIn()): ?>
+
+            <div class="progress-item">
+                <span>Player Level</span>
+                <strong id="player-level">--</strong>
+            </div>
+
+            <div class="progress-item">
+                <span>Experience Points</span>
+                <strong id="experience-points">--</strong>
+            </div>
+
+        <?php endif; ?>
+
         <div class="progress-item">
             <span>Games Played</span>
             <strong id="games-played">0</strong>
@@ -351,18 +373,18 @@ require_once "includes/header.php";
         </div>
 
         <div class="progress-item">
-            <span>Gifts Earned</span>
-            <strong>0</strong>
+            <span>Gift Balance</span>
+            <strong id="gifts-balance"><?= isLoggedIn() ? '--' : '0' ?></strong>
         </div>
 
         <div class="progress-item">
             <span>Magic Resources</span>
-            <strong>0</strong>
+            <strong id="magic-balance"><?= isLoggedIn() ? '--' : '0' ?></strong>
         </div>
 
         <div class="progress-item">
             <span>Achievements</span>
-            <strong>0</strong>
+            <strong id="achievement-count"><?= isLoggedIn() ? '--' : '0' ?></strong>
         </div>
 
         <p class="muted">
@@ -386,6 +408,27 @@ require_once "includes/header.php";
         <hr>
 
         <!-- Explain how completed games influence future puzzles. -->
+        <?php if (isLoggedIn()): ?>
+
+            <p
+                id="reward-connection-status"
+                class="muted"
+                role="status"
+            >
+                Loading account rewards...
+            </p>
+
+            <a
+                href="achievements.php"
+                class="button secondary full-width"
+            >
+                View Achievements
+            </a>
+
+            <hr>
+
+        <?php endif; ?>
+
         <h2>Adaptive Play</h2>
 
         <?php if (isLoggedIn()): ?>
