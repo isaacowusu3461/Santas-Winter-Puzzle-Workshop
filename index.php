@@ -120,6 +120,46 @@ require_once "includes/header.php";
             Undo Move
         </button>
 
+        <?php if (isLoggedIn()): ?>
+
+            <hr>
+
+            <h3>Magic Power-Ups</h3>
+
+            <div class="assistance-counter">
+                <span>Available Magic</span>
+                <strong id="available-magic">--</strong>
+            </div>
+
+            <button
+                id="magic-hint-button"
+                class="button secondary full-width"
+                type="button"
+                disabled
+            >
+                Magic Hint (1 Magic)
+            </button>
+
+            <button
+                id="magic-move-button"
+                class="button secondary full-width"
+                type="button"
+                disabled
+            >
+                Magic Move (2 Magic)
+            </button>
+
+            <p class="assistance-note">
+                Magic hints last five seconds.
+                Magic moves perform a recommended legal move.
+            </p>
+
+            <a href="magic.php" class="button secondary full-width">
+                Manage Magic Resources
+            </a>
+
+        <?php endif; ?>
+
         <!-- Assistance allowances depend on gameplay mode. -->
         <p class="assistance-note">
 

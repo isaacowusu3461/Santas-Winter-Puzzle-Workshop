@@ -96,6 +96,11 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             setCounter(
+                "available-magic",
+                summary.magic_balance
+            );
+
+            setCounter(
                 "achievement-count",
                 summary.achievement_count
             );

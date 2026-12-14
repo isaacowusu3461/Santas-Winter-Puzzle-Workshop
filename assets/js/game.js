@@ -23,6 +23,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const difficulty = document.getElementById("difficulty");
 
     const hintButton = document.getElementById("hint-button");
+
+    const magicHintButton = document.getElementById(
+        "magic-hint-button"
+    );
+
+    const magicMoveButton = document.getElementById(
+        "magic-move-button"
+    );
     const undoButton = document.getElementById("undo-button");
 
     const hintsRemaining = document.getElementById("hints-remaining");
@@ -377,6 +385,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
         undoButton.disabled =
             busy || connectionFailed || !canUndo;
+
+        const magicBalance = Number(
+            serverState?.magic_balance ?? 0
+        );
+
+        const canUseMagic =
+            authenticated &&
+            !busy &&
+            !connectionFailed &&
+            serverState?.status === "playing";
+
+        if (magicHintButton) {
+            magicHintButton.disabled =
+                !canUseMagic || magicBalance < 1;
+        }
+
+        if (magicMoveButton) {
+            magicMoveButton.disabled =
+                !canUseMagic || magicBalance < 2;
+        }
     }
 
     // Display the difficulty explanation supplied by the server.
@@ -681,6 +709,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
         serverState = state;
 
+        const availableMagic = document.getElementById(
+            "available-magic"
+        );
+
+        const magicCounter = document.getElementById(
+            "magic-balance"
+        );
+
+        if (availableMagic) {
+            availableMagic.textContent = state.magic_balance;
+        }
+
+        if (magicCounter) {
+            magicCounter.textContent = state.magic_balance;
+        }
+
         // Allow the achievement controller to display saved rewards.
         document.dispatchEvent(
             new CustomEvent("workshop:game-state", {
@@ -837,7 +881,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 "This attempt has ended. Start a new puzzle."
             );
 
-        } else if (operation.type === "hint") {
+        } else if (
+            operation.type === "hint" ||
+            operation.type === "magic"
+        ) {
 
             const index = state.hint_index;
 
@@ -1360,6 +1407,38 @@ document.addEventListener("DOMContentLoaded", function () {
         "click",
         requestHint
     );
+
+    function requestMagic(type, button) {
+
+        if (
+            !authenticated ||
+            busy ||
+            connectionFailed ||
+            !button ||
+            button.disabled
+        ) {
+            return;
+        }
+
+        executeServerOperation(
+            { type: type },
+            () => api.record(type)
+        );
+    }
+
+    if (magicHintButton) {
+
+        magicHintButton.addEventListener("click", function () {
+            requestMagic("magic", magicHintButton);
+        });
+    }
+
+    if (magicMoveButton) {
+
+        magicMoveButton.addEventListener("click", function () {
+            requestMagic("magic_move", magicMoveButton);
+        });
+    }
 
     undoButton.addEventListener(
         "click",

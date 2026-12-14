@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/adaptive-difficulty.php';
 require_once __DIR__ . '/rewards.php';
+require_once __DIR__ . '/magic.php';
 
 // Handle errors that can safely be returned to the player.
 class GameplayException extends RuntimeException
@@ -589,6 +590,13 @@ final class Gameplay
 
             'end_reason' => $session['end_reason'],
 
+            'magic_balance' => Magic::getBalance(
+                $connection,
+                (int) $session['user_id']
+            ),
+
+            'magic_used' => (int) $session['magic_used'],
+
             'hint_index' => $hintIndex
         ];
     }
@@ -1083,7 +1091,7 @@ final class Gameplay
         if (
             !in_array(
                 $type,
-                ['move', 'invalid', 'hint', 'undo'],
+                ['move', 'invalid', 'hint', 'undo', 'magic', 'magic_move'],
                 true
             )
         ) {
@@ -1125,8 +1133,34 @@ final class Gameplay
 
                 if ($duplicate) {
 
+                    $magicKey =
+                        "magic:spend:$userId:$sessionId:$sequence";
+
+                    $magicTransaction = self::query(
+                        $connection,
+                        'SELECT reason FROM magic_transactions
+                         WHERE user_id = ?
+                         AND transaction_key = ?',
+                        [$userId, $magicKey]
+                    )->fetch();
+
+                    $wasMagicMove = $magicTransaction &&
+                        $magicTransaction['reason'] === 'Magic move';
+
                     if (
-                        $duplicate['action_type'] !== $type
+                        ($type === 'magic_move' && !$wasMagicMove) ||
+                        ($type === 'move' && $wasMagicMove)
+                    ) {
+                        throw new GameplayException(
+                            'Action sequence already used.',
+                            409
+                        );
+                    }
+
+
+                    if (
+                        $duplicate['action_type'] !==
+                            ($type === 'magic_move' ? 'move' : $type)
                     ) {
                         throw new GameplayException(
                             'Action sequence already used.',
@@ -1145,7 +1179,7 @@ final class Gameplay
                         );
                     }
 
-                    $hintIndex = $type === 'hint'
+                    $hintIndex = in_array($type, ['hint', 'magic'], true)
                         ? (int) $duplicate['from_index']
                         : null;
 
@@ -1202,6 +1236,10 @@ final class Gameplay
 
                 $undosUsed =
                     (int) $session['undos_used'];
+
+                $magicUsed = (int) $session['magic_used'];
+
+                $storedType = $type;
 
                 switch ($type) {
 
@@ -1288,6 +1326,69 @@ final class Gameplay
 
                         break;
 
+                    case 'magic':
+                    case 'magic_move':
+
+                        $hintIndex = self::findHint(
+                            $board,
+                            $size
+                        );
+
+                        if ($hintIndex === null) {
+                            throw new GameplayException(
+                                'No magic assistance is available.',
+                                409
+                            );
+                        }
+
+                        try {
+
+                            Magic::spend(
+                                $connection,
+                                $userId,
+                                $sessionId,
+                                $sequence,
+                                $type
+                            );
+
+                        } catch (DomainException $error) {
+
+                            throw new GameplayException(
+                                $error->getMessage(),
+                                409
+                            );
+                        }
+
+                        $magicUsed += Magic::getCost($type);
+
+                        $tileValue = $board[$hintIndex];
+
+                        $fromIndex = $hintIndex;
+
+                        $toIndex = array_search(
+                            0,
+                            $board,
+                            true
+                        );
+
+                        if ($type === 'magic_move') {
+
+                            $board = self::moveTile(
+                                $board,
+                                $size,
+                                $hintIndex
+                            );
+
+                            $moves++;
+
+                            // Preserve compatibility with undo history.
+                            $storedType = 'move';
+
+                            $hintIndex = null;
+                        }
+
+                        break;
+
                     case 'undo':
 
                         // Enforce the difficulty-specific undo limit.
@@ -1341,7 +1442,7 @@ final class Gameplay
                     [
                         $sessionId,
                         $sequence,
-                        $type,
+                        $storedType,
                         $tileValue,
                         $fromIndex,
                         $toIndex,
@@ -1358,6 +1459,7 @@ final class Gameplay
                          invalid_moves = ?,
                          hints_used = ?,
                          undos_used = ?,
+                         magic_used = ?,
                          elapsed_ms = ?
                      WHERE id = ?',
                     [
@@ -1365,6 +1467,7 @@ final class Gameplay
                         $invalidMoves,
                         $hintsUsed,
                         $undosUsed,
+                        $magicUsed,
                         $elapsed,
                         $sessionId
                     ]
@@ -1395,6 +1498,13 @@ final class Gameplay
                     (int) $session['user_id'],
                     (int) $session['id']
                 );
+
+                    // Reward completed puzzles with magic.
+                    Magic::awardCompletion(
+                        $connection,
+                        $userId,
+                        $sessionId
+                    );
                 }
 
                 $session = self::getSession(

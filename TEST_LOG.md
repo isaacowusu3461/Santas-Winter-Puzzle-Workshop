@@ -1913,3 +1913,313 @@ regression tests passed.
 
 Commit 15 is ready for version control.
 
+
+
+---
+
+## Commit 16 - Strategic Magic Resources
+
+**Date:** 2026-12-14
+
+**Status:** All tests passed.
+
+### Objective
+
+Implement a persistent magic resource system that allows
+players to earn, save, purchase and strategically consume
+magic resources during puzzle gameplay.
+
+The system introduces competing power-ups with different
+costs and effects while preserving the existing difficulty-based
+hint and undo allowances.
+
+### Features Implemented
+
+- Persistent account magic balances.
+- Automatic magic rewards after successful puzzle completion.
+- Gift-to-magic resource exchange.
+- Magic Hint power-up.
+- Automatic Magic Move power-up.
+- Five-second magic hint highlighting.
+- Server-side resource validation and consumption.
+- Transaction-safe resource earning and spending.
+- Duplicate completion reward prevention.
+- Duplicate purchase protection.
+- Duplicate gameplay action protection.
+- Persistent magic transaction history.
+- Magic resource shop.
+- Live gameplay magic balance synchronization.
+- Profile magic balance integration.
+- Authenticated magic API with CSRF protection.
+- Magic-assisted completion tracking.
+- Independent achievement eligibility integration.
+- Responsive and accessible magic controls.
+
+### Magic Resource Rules
+
+| Operation | Cost or Reward |
+| --- | --- |
+| Successful authenticated puzzle completion | +1 magic |
+| Purchase one magic resource | -10 gifts |
+| Magic Hint | -1 magic |
+| Magic Move | -2 magic |
+| Magic Hint duration | 5 seconds |
+| Abandoned puzzle | No completion reward |
+| Guest gameplay | No account magic rewards |
+
+Magic Hint highlights a recommended legal move without
+consuming the ordinary hint allowance.
+
+Magic Move automatically performs a recommended legal move
+and increases the gameplay move counter.
+
+Spent magic is not refunded when a player resets or
+abandons a puzzle.
+
+### Automated Magic Resource Tests
+
+**Test file:** tests/magic.test.php
+
+| ID | Test | Result |
+| --- | --- | --- |
+| T1 | Magic service loads | PASS |
+| T2 | Completion earns one magic | PASS |
+| T3 | Magic purchase costs ten gifts | PASS |
+| T4 | Magic hint costs one resource | PASS |
+| T5 | Magic move costs two resources | PASS |
+| T6 | Magic hint duration configuration | PASS |
+| T7 | Unknown magic power rejected | PASS |
+| T8 | Empty magic power rejected | PASS |
+| T9 | Invalid purchase identifier rejected | PASS |
+| T10 | Injection purchase identifier rejected | PASS |
+| T11 | Completion reward requires transaction | PASS |
+| T12 | Magic spending requires transaction | PASS |
+| T13 | Invalid account balance rejected | PASS |
+| T14 | Invalid account history rejected | PASS |
+| T15 | New account starts with zero magic | PASS |
+| T16 | New account has empty magic history | PASS |
+| T17 | Missing completion cannot earn magic | PASS |
+| T18 | Missing gameplay cannot consume magic | PASS |
+| T19 | Invalid sequence rejected | PASS |
+| T20 | Rejected operations preserve balance | PASS |
+| T21 | Disabled account balance rejected | PASS |
+| T22 | Disabled account history rejected | PASS |
+| T23 | Disabled account reward rejected | PASS |
+| T24 | Disabled account spending rejected | PASS |
+
+**Passed:** 24
+
+**Failed:** 0
+
+### Manual Gameplay and Frontend Tests
+
+| ID | Test | Result |
+| --- | --- | --- |
+| T1 | New account starts with zero magic | PASS |
+| T2 | Successful completion earns one magic | PASS |
+| T3 | Home page magic balance updates | PASS |
+| T4 | Profile displays correct magic balance | PASS |
+| T5 | Magic shop displays correct balance | PASS |
+| T6 | Abandoned puzzle earns no magic | PASS |
+| T7 | Refresh does not duplicate magic rewards | PASS |
+| T8 | Magic persists after logout and login | PASS |
+| T9 | Exchange ten gifts for one magic | PASS |
+| T10 | Gift balance decreases by exactly ten | PASS |
+| T11 | Magic balance increases by exactly one | PASS |
+| T12 | Purchase appears in gift history | PASS |
+| T13 | Purchase appears in magic history | PASS |
+| T14 | Insufficient gifts prevents purchase | PASS |
+| T15 | Rejected purchase preserves balances | PASS |
+| T16 | Magic Hint available with sufficient balance | PASS |
+| T17 | Magic Hint consumes exactly one magic | PASS |
+| T18 | Recommended legal tile is highlighted | PASS |
+| T19 | Magic highlight disappears after five seconds | PASS |
+| T20 | Ordinary hint allowance remains unchanged | PASS |
+| T21 | Magic Move requires two resources | PASS |
+| T22 | Magic Move performs a legal move | PASS |
+| T23 | Magic Move consumes exactly two resources | PASS |
+| T24 | Automatic move increases move counter | PASS |
+| T25 | Insufficient magic disables power-ups | PASS |
+| T26 | Reset does not refund spent magic | PASS |
+| T27 | Abandonment does not refund spent magic | PASS |
+| T28 | Magic-assisted solve excludes independent achievement | PASS |
+| T29 | Magic-assisted completion still earns magic | PASS |
+| T30 | Magic Move can complete a puzzle | PASS |
+| T31 | Guest gameplay has no account magic controls | PASS |
+| T32 | Guest cannot access private magic shop | PASS |
+| T33 | Chrome compatibility | PASS |
+| T34 | Safari compatibility | PASS |
+| T35 | Mobile layout compatibility | PASS |
+| T36 | Keyboard navigation | PASS |
+| T37 | Day mode readability | PASS |
+| T38 | Night mode readability | PASS |
+| T39 | Reduced motion compatibility | PASS |
+| T40 | Existing ordinary hints and undos work | PASS |
+
+**Passed:** 40
+
+**Failed:** 0
+
+### API Security and Duplicate Request Tests
+
+| ID | Test | Expected Result | Result |
+| --- | --- | --- | --- |
+| T1 | Authenticated magic balance | HTTP 200 | PASS |
+| T2 | Account ID override rejected | HTTP 400 | PASS |
+| T3 | Player ID override rejected | HTTP 400 | PASS |
+| T4 | Unsupported request method | HTTP 405 | PASS |
+| T5 | Missing CSRF token | HTTP 403 | PASS |
+| T6 | Invalid CSRF token | HTTP 403 | PASS |
+| T7 | Client-supplied amount rejected | HTTP 400 | PASS |
+| T8 | Invalid purchase identifier | HTTP 400 | PASS |
+| T9 | Unknown API action | HTTP 400 | PASS |
+| T10 | Duplicate purchase request | No duplicate charge | PASS |
+| T11 | Unauthenticated API access | HTTP 401 | PASS |
+| T12 | Duplicate magic gameplay request | No duplicate deduction | PASS |
+
+**Passed:** 12
+
+**Failed:** 0
+
+### Issues Encountered During Testing
+
+The initial automated magic test execution encountered
+class-loading errors involving the Magic and Database classes.
+
+The initial exception helper also treated unexpected PHP
+errors as successful rejection tests, producing false-positive
+results for four validation checks.
+
+The class-loading problem was investigated and a narrower
+exception handler was provided to prevent unexpected PHP
+errors from being treated as successful validation tests.
+
+The subsequent automated test execution and full regression
+suite were reported as passing.
+
+The exact underlying cause of the original class-loading
+failure was not separately recorded.
+
+### Security and Data Integrity
+
+- Magic balances are controlled by the server.
+- Clients cannot specify arbitrary purchase or reward amounts.
+- Resource purchases require authenticated accounts.
+- Purchase requests require valid CSRF tokens.
+- Magic spending requires an active owned gameplay session.
+- Database transactions protect resource balance changes.
+- Insufficient resources prevent purchases and power-up usage.
+- Deterministic transaction identifiers prevent duplicate rewards.
+- Repeated purchase requests do not charge gifts again.
+- Repeated gameplay requests do not deduct magic again.
+- Prepared statements protect database queries.
+- Disabled accounts cannot retrieve or consume resources.
+- Guest players cannot access persistent account resources.
+
+### Strategic Gameplay Decisions
+
+Players can save magic resources for more difficult puzzles
+instead of immediately spending them.
+
+Magic Hint provides guidance at a lower resource cost.
+Magic Move provides direct assistance at a higher cost.
+
+Players can also exchange earned gifts for additional magic,
+creating a choice between retaining gifts and purchasing
+gameplay assistance.
+
+Magic-assisted completions remain valid puzzle completions
+but do not qualify as independent solves.
+
+The earning rates, exchange rates and power-up costs are
+project-specific balancing decisions.
+
+### Database Integration
+
+The implementation uses the existing database tables:
+
+- user_profiles
+- game_sessions
+- game_moves
+- magic_transactions
+- gift_transactions
+
+No additional database tables or schema migrations were
+required.
+
+Magic usage is recorded in the gameplay session so that
+achievement eligibility and player statistics can account
+for resource-assisted gameplay.
+
+### Testing Scope
+
+The automated magic tests primarily cover configuration,
+validation, transaction requirements and account restrictions.
+
+Successful resource earning, spending, purchasing and
+duplicate request behavior were additionally verified
+through manual gameplay and API testing.
+
+### Full Automated Regression Results
+
+| Test suite | Passed | Failed |
+| --- | ---: | ---: |
+| Puzzle engine | 15 | 0 |
+| Game session | 20 | 0 |
+| Puzzle assistance | 20 | 0 |
+| Puzzle visuals | 20 | 0 |
+| Game audio | 24 | 0 |
+| Database | 25 | 0 |
+| Authentication | 30 | 0 |
+| Player profiles and preferences | 30 | 0 |
+| Server-side gameplay | 40 | 0 |
+| Gameplay API client | 25 | 0 |
+| Adaptive difficulty | 40 | 0 |
+| Leaderboard | 54 | 0 |
+| Player statistics | 61 | 0 |
+| Theme customization | 40 | 0 |
+| Customization persistence | 30 | 0 |
+| Frontend theme customization | 50 | 0 |
+| Achievement engine | 50 | 0 |
+| Achievement reward persistence | 35 | 0 |
+| Reward integration | 32 | 0 |
+| Magic resources | 24 | 0 |
+| **Total** | **665** | **0** |
+
+### Commit 16 Test Summary
+
+| Category | Passed | Failed |
+| --- | ---: | ---: |
+| New automated magic resource tests | 24 | 0 |
+| Manual gameplay and frontend tests | 40 | 0 |
+| API security and duplicate request tests | 12 | 0 |
+| **Total new tests** | **76** | **0** |
+| Previous automated regression tests | 641 | 0 |
+
+### Cumulative Project Testing
+
+| Category | Total passed |
+| --- | ---: |
+| Automated tests | 665 |
+| Manual, API, setup and database checks | 555 |
+| **Total cumulative tests** | **1220** |
+
+Repeated regression executions, preliminary syntax checks
+and unsuccessful preliminary test runs are not counted
+as additional unique tests.
+
+### Conclusion
+
+The strategic magic resource system was successfully
+implemented and tested.
+
+Players can earn persistent magic resources, exchange
+gifts for additional magic, choose between two power-ups,
+review transaction history and strategically manage
+resources during puzzle gameplay.
+
+All 76 newly counted tests and all 641 previous automated
+regression tests passed.
+
+Commit 16 is ready for version control.
+

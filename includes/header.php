@@ -51,6 +51,7 @@ if (isLoggedIn()) {
     $pages['profile.php'] = 'Profile';
 
     $pages['achievements.php'] = 'Achievements';
+    $pages['magic.php'] = 'Magic';
 
     $pages['preferences.php'] = 'Preferences';
 
@@ -112,6 +113,7 @@ $gameplayContext = [
     <script src="assets/js/customization-preview.js" defer></script>
     <script src="assets/js/theme-customization.js" defer></script>
     <script src="assets/js/achievements.js" defer></script>
+    <script src="assets/js/magic.js" defer></script>
 
 </head>
 
