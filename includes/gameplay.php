@@ -6,6 +6,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/adaptive-difficulty.php';
 require_once __DIR__ . '/rewards.php';
 require_once __DIR__ . '/magic.php';
+require_once __DIR__ . '/challenges.php';
 
 // Handle errors that can safely be returned to the player.
 class GameplayException extends RuntimeException
@@ -529,6 +530,11 @@ final class Gameplay
 
             'id' => (int) $session['id'],
 
+            'challenge_id' =>
+                $session['challenge_id'] === null
+                    ? null
+                    : (int) $session['challenge_id'],
+
             'client_session_id' =>
                 $session['client_session_id'],
 
@@ -723,6 +729,26 @@ final class Gameplay
             );
         }
 
+        $challengeId = $data['challenge_id'] ?? null;
+
+        if (
+            $challengeId !== null &&
+            (!is_int($challengeId) || $challengeId < 1)
+        ) {
+            throw new GameplayException(
+                'Invalid challenge identifier.'
+            );
+        }
+
+        if (
+            $challengeId !== null &&
+            ($data['reason'] ?? 'new-game') !== 'new-game'
+        ) {
+            throw new GameplayException(
+                'Competitive puzzles use fixed settings.'
+            );
+        }
+
         $clientId = $data['client_session_id'] ?? null;
 
         if (
@@ -828,6 +854,21 @@ final class Gameplay
                         );
                     }
 
+                    $existingChallenge =
+                        $existing['challenge_id'] === null
+                            ? null
+                            : (int) $existing['challenge_id'];
+
+                    if (
+                        $existingChallenge !==
+                        ($data['challenge_id'] ?? null)
+                    ) {
+                        throw new GameplayException(
+                            'Session identifier already used.',
+                            409
+                        );
+                    }
+
                     if (($data['reason'] ?? '') === 'reset') {
 
                         $original = self::getSession(
@@ -861,7 +902,65 @@ final class Gameplay
                 $startReason =
                     $data['reason'] ?? 'new-game';
 
-                if ($startReason === 'reset') {
+                $challengeId = $data['challenge_id'] ?? null;
+
+                if ($challengeId !== null) {
+
+                    try {
+
+                        $challenge = Challenges::getPlayable(
+                            $connection,
+                            $userId,
+                            $challengeId
+                        );
+
+                    } catch (DomainException $error) {
+
+                        throw new GameplayException(
+                            $error->getMessage(),
+                            409
+                        );
+                    }
+
+                    if (
+                        (int) $challenge['board_size'] !== $size ||
+                        $challenge['theme'] !== $theme ||
+                        $visualMode !== 'numbers'
+                    ) {
+                        throw new GameplayException(
+                            'Challenge settings cannot be changed.',
+                            409
+                        );
+                    }
+
+                    $puzzleId = (int) $challenge['puzzle_id'];
+
+                    $difficulty = $challenge['difficulty'];
+
+                    $reason =
+                        'Competitive challenge: fixed puzzle and difficulty.';
+
+                    $board = self::decodeBoard(
+                        $challenge['initial_board']
+                    );
+
+                    if (
+                        !self::isSolvable($board, $size) ||
+                        self::isSolved($board, $size)
+                    ) {
+                        throw new GameplayException(
+                            'Challenge puzzle unavailable.',
+                            409
+                        );
+                    }
+
+                    self::abandonExistingGames(
+                        $connection,
+                        $userId,
+                        'new-game'
+                    );
+
+                } elseif ($startReason === 'reset') {
 
                     // Restore the original server-owned puzzle.
                     $original = self::getSession(
@@ -870,6 +969,13 @@ final class Gameplay
                         $data['reset_from'],
                         true
                     );
+
+                    if ($original['challenge_id'] !== null) {
+                        throw new GameplayException(
+                            'Restart competitive puzzles from Challenges.',
+                            409
+                        );
+                    }
 
                     if (
                         (int) $original['board_size'] !== $size ||
@@ -982,6 +1088,7 @@ final class Gameplay
                         client_session_id,
                         user_id,
                         puzzle_id,
+                        challenge_id,
                         board_size,
                         theme,
                         visual_mode,
@@ -991,13 +1098,14 @@ final class Gameplay
                         difficulty_reason,
                         started_at
                      ) VALUES (
-                        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
                         UTC_TIMESTAMP()
                      )',
                     [
                         $data['client_session_id'],
                         $userId,
                         $puzzleId,
+                        $challengeId,
                         $size,
                         $theme,
                         $visualMode,
@@ -1195,6 +1303,36 @@ final class Gameplay
                         'This game is no longer active.',
                         409
                     );
+                }
+
+                if ($session['challenge_id'] !== null) {
+
+                    try {
+
+                        Challenges::assertActive(
+                            $connection,
+                            $userId,
+                            (int) $session['challenge_id']
+                        );
+
+                    } catch (DomainException $error) {
+
+                        throw new GameplayException(
+                            $error->getMessage(),
+                            409
+                        );
+                    }
+
+                    if (in_array(
+                        $type,
+                        ['magic', 'magic_move'],
+                        true
+                    )) {
+                        throw new GameplayException(
+                            'Magic is disabled during challenges.',
+                            409
+                        );
+                    }
                 }
 
                 $lastSequence = self::getSequence(
@@ -1491,6 +1629,16 @@ final class Gameplay
                         'solved',
                         $board
                     );
+
+                // Save the competitive result before awarding achievements.
+                if ($session['challenge_id'] !== null) {
+
+                    Challenges::recordCompletion(
+                        $connection,
+                        $userId,
+                        $sessionId
+                    );
+                }
 
                 // Award achievements within the gameplay transaction.
                 Rewards::awardForCompletion(

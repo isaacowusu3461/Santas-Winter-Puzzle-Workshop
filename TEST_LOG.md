@@ -2584,3 +2584,166 @@ automated regression tests passed.
 
 Commit 17 is ready for version control.
 
+---
+
+## Commit 18 — Friends and Competitive Challenges
+
+### Implementation Summary
+
+- Implemented player search using exact usernames.
+- Added persistent friendship requests, acceptance, rejection, and removal.
+- Added incoming and outgoing friendship request lists.
+- Implemented competitive challenges between accepted friends.
+- Added challenge creation, acceptance, rejection, and expiration.
+- Added a seven-day challenge validity period.
+- Implemented identical starting boards and fixed difficulty for both competitors.
+- Integrated competitive challenges into the existing server-authoritative gameplay system.
+- Disabled magic assistance and configuration changes during competitive gameplay.
+- Implemented server-calculated competitive scores and winner determination.
+- Added draw handling and persistent challenge history.
+- Restricted each participant to one completed result per challenge.
+- Added responsive Friends and Challenges dashboards.
+- Added authentication, CSRF validation, ownership checks, and server-side input validation.
+
+### Database Migration
+
+Added the following database changes:
+
+- Nullable challenge_id column in game_sessions.
+- Composite idx_challenge_player index.
+- Foreign key connecting game_sessions to challenges.
+
+The initial migration attempt failed because the application database
+account did not have ALTER TABLE privileges.
+
+The migration was successfully applied using the MySQL administrator
+account without increasing the application account's privileges.
+
+All four initially failing database structure tests passed after
+the migration.
+
+### Automated Friendship Tests
+
+| Test IDs | Description | Result |
+|----------|-------------|--------|
+| T1-T7 | Service loading and player identifier validation | PASS |
+| T8-T20 | Username validation and malicious input rejection | PASS |
+| T21-T25 | Friendship decision validation | PASS |
+| T26-T30 | Transaction requirements and service-level validation | PASS |
+
+Total: 30/30 passed.
+
+### Automated Challenge Tests
+
+| Test IDs | Description | Result |
+|----------|-------------|--------|
+| T1-T3 | Service loading and challenge validity | PASS |
+| T4-T12 | Supported and unsupported board sizes | PASS |
+| T13-T17 | Theme validation | PASS |
+| T18-T23 | Difficulty validation | PASS |
+| T24-T34 | Winner determination, draws, and score validation | PASS |
+| T35-T42 | Challenge response validation | PASS |
+| T43 | Transaction requirement | PASS |
+| T44-T47 | Database migration and relationship verification | PASS |
+| T48-T50 | Puzzle solvability and challenge access validation | PASS |
+
+Total: 50/50 passed.
+
+### Manual Testing
+
+| Test IDs | Description | Result |
+|----------|-------------|--------|
+| T1-T20 | Friendship management | PASS |
+| T21-T35 | Challenge creation and acceptance | PASS |
+| T36-T55 | Competitive gameplay and result determination | PASS |
+| T56-T65 | Persistence, integration, responsiveness, and accessibility | PASS |
+
+Total: 65/65 passed.
+
+### Security Testing
+
+| Test ID | Description | Result |
+|---------|-------------|--------|
+| S1 | Self friendship request rejected | PASS |
+| S2 | Nonexistent account rejected | PASS |
+| S3 | Duplicate pending request rejected | PASS |
+| S4 | Reverse duplicate request rejected | PASS |
+| S5 | Unauthorized outgoing request acceptance rejected | PASS |
+| S6 | Invalid friendship CSRF token rejected | PASS |
+| S7 | Unsupported friendship action rejected | PASS |
+| S8 | Negative player identifier rejected | PASS |
+| S9 | Challenge against a non-friend rejected | PASS |
+| S10 | Self challenge rejected | PASS |
+| S11 | Duplicate active challenge rejected | PASS |
+| S12 | Accepting own challenge rejected | PASS |
+| S13 | Unauthorized challenge acceptance rejected | PASS |
+| S14 | Invalid challenge board size rejected | PASS |
+| S15 | Invalid challenge difficulty rejected | PASS |
+| S16 | Invalid challenge CSRF token rejected | PASS |
+| S17 | Competitive magic hint rejected | PASS |
+| S18 | Competitive magic move rejected | PASS |
+| S19 | Modified competitive board size rejected | PASS |
+| S20 | Modified competitive theme rejected | PASS |
+| S21 | Modified competitive visual mode rejected | PASS |
+| S22 | Unauthorized competitive participation rejected | PASS |
+| S23 | Second completed competitive attempt rejected | PASS |
+| S24 | Competitive reset into ordinary gameplay rejected | PASS |
+| S25 | Expired challenge rejected | PASS |
+| S26 | Replayed action does not create duplicate moves | PASS |
+| S27 | Guest access redirects to login | PASS |
+| S28 | Unauthorized gameplay session access rejected | PASS |
+
+Total: 28/28 passed.
+
+### Full Automated Regression
+
+All 23 automated test suites passed.
+
+- Previous automated tests: 715
+- New friendship tests: 30
+- New challenge tests: 50
+- Total automated regression tests: 795
+- Failed tests: 0
+
+### Scope Decisions and Remaining Verification
+
+Competitive challenges use asynchronous gameplay. Both participants
+receive the same starting puzzle configuration but complete their
+attempts independently.
+
+Abandoned attempts may be restarted, but each participant is limited
+to one completed result.
+
+Competitive gameplay uses numbers-only visual mode and disables
+magic assistance to maintain consistent competition settings.
+
+Simultaneous completion under concurrent database transactions and
+exact expiration-boundary behavior require additional verification.
+
+The database migration must also be applied to the Codd deployment.
+
+Synchronized collaborative puzzle solving is scheduled for Commit 19.
+
+### Commit 18 Test Summary
+
+| Category | Passed | Failed |
+|----------|--------|--------|
+| Friendship automated tests | 30 | 0 |
+| Challenge automated tests | 50 | 0 |
+| Manual tests | 65 | 0 |
+| Security tests | 28 | 0 |
+| Total new tests | 173 | 0 |
+
+### Cumulative Project Testing
+
+| Category | Total Passed |
+|----------|--------------|
+| Previous cumulative tests | 1327 |
+| New Commit 18 tests | 173 |
+| Cumulative unique tests | 1500 |
+| Cumulative automated tests | 795 |
+| Cumulative manual, security, API, setup, and database checks | 705 |
+
+Regression reruns are not counted as additional unique tests.
+
+Status: PASSED

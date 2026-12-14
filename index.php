@@ -1,7 +1,94 @@
 <?php
+
+require_once __DIR__ . '/includes/session.php';
+require_once __DIR__ . '/includes/challenges.php';
+
 $pageTitle = "Home";
-require_once "includes/header.php";
+$challengeContext = null;
+
+// Validate competitive puzzle access before displaying the game.
+if (isset($_GET['challenge'])) {
+
+    requireLogin();
+
+    $challengeId = filter_var(
+        $_GET['challenge'],
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+
+    if ($challengeId === false) {
+
+        setFlashMessage(
+            'error',
+            'Invalid challenge identifier.'
+        );
+
+        redirectTo('challenges.php');
+    }
+
+    try {
+
+        $challenge = Database::transaction(
+            function (PDO $connection) use ($challengeId) {
+
+                return Challenges::getPlayable(
+                    $connection,
+                    currentUserId(),
+                    $challengeId
+                );
+            }
+        );
+
+        $challengeContext = [
+            'id' => (int) $challenge['id'],
+            'board_size' => (int) $challenge['board_size'],
+            'theme' => $challenge['theme'],
+            'difficulty' => $challenge['difficulty'],
+            'visual_mode' => 'numbers'
+        ];
+
+        $pageTitle = "Competitive Puzzle";
+
+    } catch (DomainException $error) {
+
+        setFlashMessage(
+            'error',
+            $error->getMessage()
+        );
+
+        redirectTo('challenges.php');
+
+    } catch (Throwable $error) {
+
+        error_log(
+            'Challenge access: ' .
+            $error->getMessage()
+        );
+
+        setFlashMessage(
+            'error',
+            'Challenge gameplay is temporarily unavailable.'
+        );
+
+        redirectTo('challenges.php');
+    }
+}
+
+require_once __DIR__ . '/includes/header.php';
+
 ?>
+
+<script
+    id="challenge-context"
+    type="application/json"
+><?= json_encode(
+    $challengeContext,
+    JSON_HEX_TAG |
+    JSON_HEX_AMP |
+    JSON_HEX_APOS |
+    JSON_HEX_QUOT
+) ?></script>
 
 <section class="hero">
 
@@ -20,6 +107,53 @@ require_once "includes/header.php";
     </p>
 
 </section>
+
+<?php if ($challengeContext !== null): ?>
+
+    <section class="panel social-panel">
+
+        <h2>
+            Competitive Challenge
+            #<?= $challengeContext['id'] ?>
+        </h2>
+
+        <p>
+            You and your opponent receive the same starting
+            board, difficulty and assistance allowances.
+        </p>
+
+        <p>
+            Board size:
+            <?= $challengeContext['board_size'] ?>
+            x
+            <?= $challengeContext['board_size'] ?>
+
+            |
+
+            Difficulty:
+            <?= escapeHtml(
+                ucfirst($challengeContext['difficulty'])
+            ) ?>
+        </p>
+
+        <p>
+            Magic assistance and puzzle configuration changes
+            are disabled during competitive gameplay.
+        </p>
+
+        <p>
+            Your completed score is recorded automatically.
+            An abandoned attempt can be restarted from
+            the Challenges page.
+        </p>
+
+        <a href="challenges.php" class="button">
+            Return to Challenges
+        </a>
+
+    </section>
+
+<?php endif; ?>
 
 <div class="game-layout">
 
@@ -125,6 +259,15 @@ require_once "includes/header.php";
             <hr>
 
             <h3>Magic Power-Ups</h3>
+
+            <?php if ($challengeContext !== null): ?>
+
+                <p class="assistance-note">
+                    Magic power-ups are unavailable during
+                    competitive challenges.
+                </p>
+
+            <?php endif; ?>
 
             <div class="assistance-counter">
                 <span>Available Magic</span>

@@ -53,6 +53,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const authenticated = context.authenticated === true;
 
+    const challengeElement = document.getElementById(
+        "challenge-context"
+    );
+
+    const challenge = challengeElement
+        ? JSON.parse(challengeElement.textContent)
+        : null;
+
+    const competitive = authenticated && challenge !== null;
+
+    if (competitive) {
+
+        boardSize.value = String(challenge.board_size);
+
+        theme.value = challenge.theme;
+
+        visualMode.value = challenge.visual_mode;
+
+        shuffleButton.textContent = "Start Challenge";
+
+        resetButton.hidden = true;
+
+        newGameButton.hidden = true;
+
+        theme.dispatchEvent(new Event("change"));
+
+        visualMode.dispatchEvent(new Event("change"));
+    }
+
     const api = authenticated
         ? new GameplayAPI({
             csrfToken: context.csrf_token
@@ -392,6 +421,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const canUseMagic =
             authenticated &&
+            !competitive &&
             !busy &&
             !connectionFailed &&
             serverState?.status === "playing";
@@ -443,9 +473,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         } else if (!serverState) {
 
-            message =
-                "Your difficulty will be selected when " +
-                "you start a new puzzle.";
+            message = competitive
+                ? "This challenge uses fixed " +
+                  challenge.difficulty +
+                  " difficulty for both players."
+                : "Your difficulty will be selected when " +
+                  "you start a new puzzle.";
 
         } else {
 
@@ -467,21 +500,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const locked = busy || connectionFailed;
 
-        shuffleButton.disabled = locked;
+        shuffleButton.disabled =
+            locked ||
+            (competitive && serverState !== null);
 
-        newGameButton.disabled = locked;
+        newGameButton.disabled =
+            locked || competitive;
 
         resetButton.disabled =
-            locked || getStatus() === "ready";
+            locked ||
+            competitive ||
+            getStatus() === "ready";
 
-        boardSize.disabled = locked;
+        boardSize.disabled =
+            locked || competitive;
 
         // Keep the displayed theme consistent with the saved game.
         theme.disabled =
-            authenticated && (locked || isPlaying());
+            competitive ||
+            (authenticated && (locked || isPlaying()));
 
         visualMode.disabled =
-            authenticated && (locked || isPlaying());
+            competitive ||
+            (authenticated && (locked || isPlaying()));
 
         puzzleBoard.setAttribute(
             "aria-busy",
@@ -708,6 +749,44 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         serverState = state;
+
+        if (competitive && state.status === "completed") {
+
+            let result = document.getElementById(
+                "competitive-result"
+            );
+
+            if (!result) {
+
+                result = document.createElement("div");
+
+                result.id = "competitive-result";
+
+                result.className = "challenge-result";
+
+                result.setAttribute("role", "status");
+
+                const message = document.createElement("p");
+
+                message.textContent =
+                    `Challenge completed! Your saved score is ${state.score}.`;
+
+                const link = document.createElement("a");
+
+                link.href = "challenges.php";
+
+                link.className = "button";
+
+                link.textContent = "View Challenge Results";
+
+                result.append(message, link);
+
+                gameMessage.insertAdjacentElement(
+                    "afterend",
+                    result
+                );
+            }
+        }
 
         const availableMagic = document.getElementById(
             "available-magic"
@@ -1273,6 +1352,13 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
+        if (
+            competitive &&
+            (serverState !== null || reason !== "new-game")
+        ) {
+            return;
+        }
+
         clearHint();
 
         const size = Number(boardSize.value);
@@ -1290,17 +1376,23 @@ document.addEventListener("DOMContentLoaded", function () {
             // Reset must preserve the original puzzle settings.
             const configuration = {
 
-                size: resetting
-                    ? serverState.board_size
-                    : size,
+                size: competitive
+                    ? challenge.board_size
+                    : resetting
+                        ? serverState.board_size
+                        : size,
 
-                theme: resetting
-                    ? serverState.theme
-                    : theme.value,
+                theme: competitive
+                    ? challenge.theme
+                    : resetting
+                        ? serverState.theme
+                        : theme.value,
 
-                visualMode: resetting
-                    ? serverState.visual_mode
-                    : visualMode.value
+                visualMode: competitive
+                    ? challenge.visual_mode
+                    : resetting
+                        ? serverState.visual_mode
+                        : visualMode.value
             };
 
             // Preserve the existing API interface while supplying
@@ -1323,6 +1415,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     visual_mode: configuration.visualMode,
 
                     reason,
+
+                    ...(competitive
+                        ? { challenge_id: challenge.id }
+                        : {}),
 
                     ...(resetting
                         ? { reset_from: serverState.id }
@@ -1412,6 +1508,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (
             !authenticated ||
+            competitive ||
             busy ||
             connectionFailed ||
             !button ||
@@ -1579,6 +1676,24 @@ document.addEventListener("DOMContentLoaded", function () {
     // Initialize the correct gameplay mode.
     async function initialize() {
 
+        if (competitive) {
+
+            boardSize.value = String(challenge.board_size);
+
+            theme.value = challenge.theme;
+
+            visualMode.value = challenge.visual_mode;
+
+            engine = new PuzzleEngine(challenge.board_size);
+
+            difficulty.textContent =
+                challenge.difficulty.charAt(0).toUpperCase() +
+                challenge.difficulty.slice(1);
+
+            difficulty.dataset.difficulty =
+                challenge.difficulty;
+        }
+
         if (authenticated) {
 
             busy = true;
@@ -1598,7 +1713,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 setConnection("Connected", "ready");
 
                 showMessage(
-                    "Select Shuffle or New Puzzle to begin."
+                    competitive
+                        ? "Select Start Challenge when you are ready."
+                        : "Select Shuffle or New Puzzle to begin."
                 );
 
             } else {
